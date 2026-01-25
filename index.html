@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialConnect - Share Your World</title>
+    <title>SocialConnect Pro - Complete Social Media Platform</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -13,9 +13,217 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
         }
 
+        :root {
+            --primary-color: #1877f2;
+            --secondary-color: #45bd62;
+            --danger-color: #f02849;
+            --warning-color: #f7b928;
+            --dark-color: #18191a;
+            --dark-secondary: #242526;
+            --dark-tertiary: #3a3b3c;
+            --text-primary: #e4e6eb;
+            --text-secondary: #b0b3b8;
+            --border-color: #3a3b3c;
+        }
+
         body {
             background-color: #f0f2f5;
             color: #1c1e21;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-color);
+            color: var(--text-primary);
+        }
+
+        /* Authentication Pages */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .auth-card {
+            background: var(--dark-secondary);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        body.dark-mode .auth-tabs {
+            border-bottom-color: var(--dark-tertiary);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #65676b;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        body.dark-mode .auth-tab {
+            color: var(--text-secondary);
+        }
+
+        .auth-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1c1e21;
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        body.dark-mode .form-control {
+            background: var(--dark-tertiary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #65676b;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-auth:hover {
+            background: #166fe5;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        body.dark-mode .auth-divider::before {
+            background: var(--border-color);
+        }
+
+        .auth-divider span {
+            background: white;
+            padding: 0 10px;
+            color: #65676b;
+        }
+
+        body.dark-mode .auth-divider span {
+            background: var(--dark-secondary);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
             min-height: 100vh;
         }
 
@@ -33,6 +241,11 @@
             z-index: 1000;
         }
 
+        body.dark-mode .header {
+            background: var(--dark-secondary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
         .logo {
             display: flex;
             align-items: center;
@@ -41,12 +254,12 @@
 
         .logo i {
             font-size: 28px;
-            color: #1877f2;
+            color: var(--primary-color);
         }
 
         .logo h1 {
             font-size: 24px;
-            background: linear-gradient(45deg, #1877f2, #45bd62);
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -61,47 +274,117 @@
             flex: 1;
             padding: 10px 15px;
             border: 1px solid #ddd;
-            border-radius: 20px 0 0 20px;
+            border-radius: 20px;
             font-size: 14px;
+            background: #f0f2f5;
         }
 
-        .search-bar button {
-            padding: 10px 20px;
-            background: #1877f2;
-            color: white;
-            border: none;
-            border-radius: 0 20px 20px 0;
-            cursor: pointer;
+        body.dark-mode .search-bar input {
+            background: var(--dark-tertiary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
         }
 
-        .user-actions {
+        .header-actions {
             display: flex;
             align-items: center;
             gap: 15px;
         }
 
-        .btn-primary {
-            background: #1877f2;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
+        .header-action {
+            position: relative;
             cursor: pointer;
-            font-weight: 600;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .header-action:hover {
+            background: #f0f2f5;
+        }
+
+        body.dark-mode .header-action:hover {
+            background: var(--dark-tertiary);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .user-menu {
+            position: relative;
         }
 
         .user-avatar {
-            width: 40px;
-            height: 40px;
-            background: #e4e6eb;
+            width: 36px;
+            height: 36px;
+            background: var(--primary-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: white;
+            font-weight: bold;
             cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            min-width: 200px;
+            display: none;
+            z-index: 1001;
+        }
+
+        body.dark-mode .dropdown-menu {
+            background: var(--dark-secondary);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        body.dark-mode .dropdown-item {
+            border-bottom-color: var(--dark-tertiary);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: #f0f2f5;
+        }
+
+        body.dark-mode .dropdown-item:hover {
+            background: var(--dark-tertiary);
         }
 
         /* Main Content */
@@ -122,6 +405,13 @@
             padding: 20px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        body.dark-mode .sidebar {
+            background: var(--dark-secondary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
         }
 
         .user-profile {
@@ -130,16 +420,28 @@
             border-bottom: 1px solid #e4e6eb;
         }
 
+        body.dark-mode .user-profile {
+            border-bottom-color: var(--dark-tertiary);
+        }
+
         .avatar-large {
-            font-size: 60px;
-            color: #1877f2;
-            margin-bottom: 10px;
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 15px;
         }
 
         .sidebar-nav {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 5px;
             margin-top: 20px;
         }
 
@@ -154,10 +456,28 @@
             transition: background 0.3s;
         }
 
+        body.dark-mode .sidebar-nav a {
+            color: var(--text-primary);
+        }
+
         .sidebar-nav a:hover,
         .sidebar-nav a.active {
             background: #f0f2f5;
-            color: #1877f2;
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .sidebar-nav a:hover,
+        body.dark-mode .sidebar-nav a.active {
+            background: var(--dark-tertiary);
+        }
+
+        .sidebar-nav a .badge {
+            margin-left: auto;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 12px;
         }
 
         /* Feed */
@@ -166,13 +486,16 @@
             max-width: 680px;
         }
 
-        /* Create Post Card */
         .create-post-card {
             background: white;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .create-post-card {
+            background: var(--dark-secondary);
         }
 
         .post-input {
@@ -184,11 +507,14 @@
         .post-input .avatar {
             width: 40px;
             height: 40px;
-            background: #e4e6eb;
+            background: var(--primary-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
         }
 
         .post-input input {
@@ -198,6 +524,12 @@
             border-radius: 20px;
             font-size: 16px;
             background: #f0f2f5;
+        }
+
+        body.dark-mode .post-input input {
+            background: var(--dark-tertiary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
         }
 
         .post-actions {
@@ -217,20 +549,34 @@
             gap: 8px;
             color: #65676b;
             font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        body.dark-mode .action-btn {
+            color: var(--text-secondary);
         }
 
         .action-btn:hover {
             background: #f0f2f5;
         }
 
+        body.dark-mode .action-btn:hover {
+            background: var(--dark-tertiary);
+        }
+
         .btn-post {
-            background: #1877f2;
+            background: var(--primary-color);
             color: white;
             border: none;
             padding: 10px 30px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-post:hover {
+            background: #166fe5;
         }
 
         /* Posts */
@@ -248,6 +594,10 @@
             animation: slideIn 0.3s ease-out;
         }
 
+        body.dark-mode .post-card {
+            background: var(--dark-secondary);
+        }
+
         @keyframes slideIn {
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -260,14 +610,53 @@
             gap: 12px;
         }
 
+        .post-user-info {
+            flex: 1;
+        }
+
         .post-user-info h4 {
             margin: 0;
             color: #1c1e21;
+            cursor: pointer;
+        }
+
+        body.dark-mode .post-user-info h4 {
+            color: var(--text-primary);
+        }
+
+        .post-user-info h4:hover {
+            text-decoration: underline;
         }
 
         .post-time {
             color: #65676b;
             font-size: 12px;
+        }
+
+        body.dark-mode .post-time {
+            color: var(--text-secondary);
+        }
+
+        .post-options {
+            position: relative;
+        }
+
+        .post-options-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #65676b;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .post-options-btn:hover {
+            background: #f0f2f5;
+        }
+
+        body.dark-mode .post-options-btn:hover {
+            background: var(--dark-tertiary);
         }
 
         .post-content {
@@ -277,24 +666,13 @@
         .post-text {
             margin-bottom: 15px;
             line-height: 1.5;
+            white-space: pre-wrap;
         }
 
         .post-media {
             width: 100%;
             max-height: 500px;
             object-fit: contain;
-            border-radius: 8px;
-            background: #000;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-        }
-
-        video {
-            width: 100%;
-            max-height: 500px;
             border-radius: 8px;
             background: #000;
         }
@@ -307,6 +685,11 @@
             justify-content: space-between;
             color: #65676b;
             font-size: 14px;
+        }
+
+        body.dark-mode .post-stats {
+            border-top-color: var(--dark-tertiary);
+            border-bottom-color: var(--dark-tertiary);
         }
 
         .post-actions-bar {
@@ -327,19 +710,32 @@
             border: none;
             font-size: 14px;
             font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        body.dark-mode .post-action {
+            color: var(--text-secondary);
         }
 
         .post-action:hover {
             background: #f0f2f5;
         }
 
+        body.dark-mode .post-action:hover {
+            background: var(--dark-tertiary);
+        }
+
         .post-action.liked {
-            color: #1877f2;
+            color: var(--primary-color);
         }
 
         .comments-section {
             padding: 15px;
             border-top: 1px solid #e4e6eb;
+        }
+
+        body.dark-mode .comments-section {
+            border-top-color: var(--dark-tertiary);
         }
 
         .comment-input {
@@ -354,52 +750,77 @@
             border: 1px solid #ddd;
             border-radius: 20px;
             font-size: 14px;
-        }
-
-        /* Right Sidebar */
-        .trending ul {
-            list-style: none;
-            margin-top: 15px;
-        }
-
-        .trending li {
-            padding: 10px;
             background: #f0f2f5;
-            margin-bottom: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.3s;
         }
 
-        .trending li:hover {
-            background: #e4e6eb;
+        body.dark-mode .comment-input input {
+            background: var(--dark-tertiary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
         }
 
-        .online-users .user-list {
-            margin-top: 15px;
+        /* Friends Sidebar */
+        .friends-section {
+            margin-top: 20px;
         }
 
-        .user-item {
+        .friend-request-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #f0f2f5;
+        }
+
+        body.dark-mode .friend-request-item {
+            background: var(--dark-tertiary);
+        }
+
+        .friend-info {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 10px;
-            border-radius: 6px;
-            cursor: pointer;
         }
 
-        .user-item:hover {
-            background: #f0f2f5;
-        }
-
-        .online-dot {
-            width: 10px;
-            height: 10px;
-            background: #45bd62;
+        .friend-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
             border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
         }
 
-        /* Modal */
+        .friend-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .friend-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .accept-btn {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .reject-btn {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Modals */
         .modal {
             display: none;
             position: fixed;
@@ -411,6 +832,11 @@
             z-index: 2000;
             justify-content: center;
             align-items: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
         }
 
         .modal-content {
@@ -419,6 +845,12 @@
             max-width: 500px;
             border-radius: 10px;
             overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        body.dark-mode .modal-content {
+            background: var(--dark-secondary);
         }
 
         .modal-header {
@@ -429,60 +861,89 @@
             align-items: center;
         }
 
-        .close-btn {
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #65676b;
+        body.dark-mode .modal-header {
+            border-bottom-color: var(--dark-tertiary);
         }
 
         .modal-body {
             padding: 20px;
         }
 
-        .modal-body textarea {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
-            resize: vertical;
-            margin-bottom: 20px;
-        }
-
-        .file-preview {
-            margin-bottom: 20px;
-        }
-
-        .file-preview img,
-        .file-preview video {
-            width: 100%;
-            max-height: 300px;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-
-        .modal-actions {
+        /* Profile Modal */
+        .profile-info {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .btn-post-large {
-            width: 100%;
-            background: #1877f2;
-            color: white;
-            border: none;
-            padding: 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .profile-details {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        body.dark-mode .detail-item {
+            border-bottom-color: var(--dark-tertiary);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #65676b;
+        }
+
+        body.dark-mode .detail-label {
+            color: var(--text-secondary);
+        }
+
+        /* Friend List Modal */
+        .friend-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .friend-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #f0f2f5;
+            transition: background 0.3s;
+        }
+
+        body.dark-mode .friend-list-item {
+            background: var(--dark-tertiary);
+        }
+
+        .friend-list-item:hover {
+            background: #e4e6eb;
+        }
+
+        body.dark-mode .friend-list-item:hover {
+            background: var(--border-color);
         }
 
         /* Notification */
@@ -490,7 +951,7 @@
             position: fixed;
             top: 80px;
             right: 20px;
-            background: #1877f2;
+            background: var(--primary-color);
             color: white;
             padding: 15px 20px;
             border-radius: 8px;
@@ -522,14 +983,9 @@
                 flex-direction: column;
             }
             
-            .sidebar.left-sidebar {
+            .sidebar {
                 width: 100%;
-                order: 2;
-            }
-            
-            .feed {
-                order: 1;
-                max-width: 100%;
+                position: static;
             }
             
             .search-bar {
@@ -543,429 +999,1313 @@
             .logo h1 {
                 font-size: 20px;
             }
+            
+            .post-actions {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
         }
 
-        /* Live Stream */
-        .live-stream-container {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .live-stream-header {
+        /* Typing Indicator */
+        .typing-indicator {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            color: #f02849;
-        }
-
-        .live-badge {
-            background: #f02849;
-            color: white;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.7; }
-            100% { opacity: 1; }
-        }
-
-        .stream-controls {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .stream-btn {
-            flex: 1;
+            gap: 5px;
             padding: 10px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
+            color: #65676b;
+            font-size: 14px;
         }
 
-        .stream-start {
-            background: #f02849;
-            color: white;
+        .typing-dots {
+            display: flex;
+            gap: 3px;
         }
 
-        .stream-stop {
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
             background: #65676b;
-            color: white;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Online Status */
+        .online-status {
+            width: 10px;
+            height: 10px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border: 2px solid white;
+        }
+
+        body.dark-mode .online-status {
+            border-color: var(--dark-secondary);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f0f2f5;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="logo">
-            <i class="fas fa-globe"></i>
-            <h1>SocialConnect</h1>
-        </div>
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Search posts, people, or topics...">
-            <button onclick="searchPosts()"><i class="fas fa-search"></i></button>
-        </div>
-        <div class="user-actions">
-            <button class="btn-primary" onclick="showCreatePostModal()">
-                <i class="fas fa-plus"></i> Create Post
-            </button>
-            <button class="btn-primary" onclick="toggleLiveStream()">
-                <i class="fas fa-video"></i> Go Live
-            </button>
-            <div class="user-avatar" onclick="toggleUserMenu()">
-                <i class="fas fa-user"></i>
+    <!-- Authentication Container -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-globe"></i> SocialConnect Pro</h1>
+                <p>Connect with friends and the world around you</p>
             </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active" onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email or Phone Number</label>
+                    <input type="text" id="loginEmail" class="form-control" placeholder="Enter email or phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword')"></i>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-auth">Log In</button>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                </div>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form" onsubmit="signup(event)">
+                <div class="form-group">
+                    <label for="signupFullName">Full Name</label>
+                    <input type="text" id="signupFullName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" class="form-control" placeholder="Choose a username" required>
+                    <small style="color: #65676b;">This will be your unique identifier</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" class="form-control" placeholder="Enter phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create password" required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('signupPassword')"></i>
+                    </div>
+                    <small style="color: #65676b;">Must be at least 8 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm password" required>
+                        <i class="fas fa-eye password-toggle" onclick="togglePassword('signupConfirmPassword')"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="termsAgreement" required>
+                        I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-auth">Create Account</button>
+            </form>
         </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Left Sidebar -->
-        <aside class="sidebar left-sidebar">
-            <div class="user-profile">
-                <div class="avatar-large">
-                    <i class="fas fa-user-circle"></i>
-                </div>
-                <h3 id="username">John Doe</h3>
-                <p>@johndoe</p>
-                <button class="btn-primary" style="margin-top: 10px; width: 100%;" onclick="changeUsername()">
-                    <i class="fas fa-edit"></i> Edit Profile
-                </button>
+    <!-- Main App Container -->
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-globe"></i>
+                <h1>SocialConnect</h1>
             </div>
             
-            <nav class="sidebar-nav">
-                <a href="#" class="active" onclick="showSection('feed')">
-                    <i class="fas fa-home"></i> Feed
-                </a>
-                <a href="#" onclick="showSection('videos')">
-                    <i class="fas fa-video"></i> Videos
-                </a>
-                <a href="#" onclick="showSection('live')">
-                    <i class="fas fa-broadcast-tower"></i> Live Streams
-                </a>
-                <a href="#" onclick="showNotifications()">
-                    <i class="fas fa-bell"></i> Notifications
-                    <span id="notificationCount" class="badge" style="background: #f02849; color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; display: none;">0</span>
-                </a>
-                <a href="#" onclick="showSection('saved')">
-                    <i class="fas fa-bookmark"></i> Saved
-                </a>
-                <a href="#" onclick="showSection('trending')">
-                    <i class="fas fa-fire"></i> Trending
-                </a>
-            </nav>
-            
-            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e6eb;">
-                <h4><i class="fas fa-users"></i> Online Friends</h4>
-                <div class="user-list">
-                    <div class="user-item">
-                        <span class="online-dot"></span>
-                        <span>Jane Smith</span>
-                    </div>
-                    <div class="user-item">
-                        <span class="online-dot"></span>
-                        <span>Mike Johnson</span>
-                    </div>
-                    <div class="user-item">
-                        <span class="online-dot"></span>
-                        <span>Sarah Wilson</span>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Feed Section -->
-        <main class="feed" id="mainFeed">
-            <!-- Live Stream Section -->
-            <div class="live-stream-container" id="liveStreamSection" style="display: none;">
-                <div class="live-stream-header">
-                    <i class="fas fa-broadcast-tower fa-lg"></i>
-                    <h2>Live Streaming</h2>
-                    <span class="live-badge">LIVE</span>
-                </div>
-                <div id="streamPreview" style="background: #000; border-radius: 8px; height: 300px; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 15px;">
-                    <div style="text-align: center;">
-                        <i class="fas fa-video fa-3x" style="margin-bottom: 10px;"></i>
-                        <p>Stream preview will appear here</p>
-                    </div>
-                </div>
-                <div class="stream-controls">
-                    <button class="stream-btn stream-start" onclick="startStream()">
-                        <i class="fas fa-broadcast-tower"></i> Start Stream
-                    </button>
-                    <button class="stream-btn stream-stop" onclick="stopStream()" disabled>
-                        <i class="fas fa-stop"></i> Stop Stream
-                    </button>
-                </div>
-                <div style="margin-top: 15px; font-size: 14px; color: #65676b;">
-                    <i class="fas fa-info-circle"></i> Click Start Stream to begin broadcasting live video
-                </div>
-            </div>
-
-            <!-- Create Post Card -->
-            <div class="create-post-card">
-                <div class="post-input">
-                    <div class="avatar">
-                        <i class="fas fa-user" id="userAvatar"></i>
-                    </div>
-                    <input type="text" id="postText" placeholder="What's on your mind?" onkeypress="if(event.key === 'Enter') createPost()">
-                </div>
-                <div class="post-actions">
-                    <button onclick="openFilePicker('video')" class="action-btn">
-                        <i class="fas fa-video" style="color: #f02849;"></i> Live Video
-                    </button>
-                    <button onclick="openFilePicker('image')" class="action-btn">
-                        <i class="fas fa-image" style="color: #45bd62;"></i> Photo/Video
-                    </button>
-                    <button onclick="openFilePicker('audio')" class="action-btn">
-                        <i class="fas fa-music" style="color: #8a3ab9;"></i> Audio
-                    </button>
-                    <button onclick="createPost()" class="btn-post">
-                        <i class="fas fa-paper-plane"></i> Post
-                    </button>
-                </div>
-            </div>
-
-            <!-- File Upload Input (Hidden) -->
-            <input type="file" id="fileInput" accept="image/*,video/*,audio/*" style="display: none;" 
-                   onchange="handleFileUpload(event)">
-
-            <!-- Posts Container -->
-            <div id="postsContainer" class="posts-container">
-                <!-- Posts will be loaded here dynamically -->
-            </div>
-        </main>
-
-        <!-- Right Sidebar -->
-        <aside class="sidebar right-sidebar">
-            <div class="trending">
-                <h3><i class="fas fa-fire"></i> Trending Now</h3>
-                <ul>
-                    <li onclick="searchTrending('#TechInnovation')">#TechInnovation</li>
-                    <li onclick="searchTrending('#DigitalTransformation')">#DigitalTransformation</li>
-                    <li onclick="searchTrending('#AIRevolution')">#AIRevolution</li>
-                    <li onclick="searchTrending('#SustainableFuture')">#SustainableFuture</li>
-                    <li onclick="searchTrending('#WebDevelopment')">#WebDevelopment</li>
-                </ul>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search people, posts, or groups...">
             </div>
             
-            <div style="margin-top: 20px;">
-                <h3><i class="fas fa-chart-line"></i> Platform Stats</h3>
-                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Total Posts:</span>
-                        <span id="totalPosts">0</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Online Users:</span>
-                        <span>127</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Live Streams:</span>
-                        <span id="liveStreams">3</span>
+            <div class="header-actions">
+                <div class="header-action" onclick="showHome()">
+                    <i class="fas fa-home fa-lg"></i>
+                </div>
+                
+                <div class="header-action" onclick="showFriendsModal()">
+                    <i class="fas fa-user-friends fa-lg"></i>
+                    <span id="friendRequestBadge" class="notification-badge" style="display: none;">0</span>
+                </div>
+                
+                <div class="header-action" onclick="showNotifications()">
+                    <i class="fas fa-bell fa-lg"></i>
+                    <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
+                </div>
+                
+                <div class="header-action" onclick="showMessages()">
+                    <i class="fas fa-comments fa-lg"></i>
+                    <span id="messageBadge" class="notification-badge" style="display: none;">0</span>
+                </div>
+                
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()"></div>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <div class="dropdown-item" onclick="showProfile()">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="dropdown-item" onclick="showSettings()">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-item" onclick="toggleDarkMode()">
+                            <i class="fas fa-moon"></i>
+                            <span id="darkModeText">Dark Mode</span>
+                        </div>
+                        <div class="dropdown-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            
-            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e6eb;">
-                <h3><i class="fas fa-cog"></i> Quick Actions</h3>
-                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
-                    <button class="action-btn" onclick="clearAllPosts()" style="width: 100%;">
-                        <i class="fas fa-trash"></i> Clear All Posts
-                    </button>
-                    <button class="action-btn" onclick="exportPosts()" style="width: 100%;">
-                        <i class="fas fa-download"></i> Export Posts
-                    </button>
-                    <button class="action-btn" onclick="toggleDarkMode()" style="width: 100%;">
-                        <i class="fas fa-moon"></i> Dark Mode
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar left-sidebar">
+                <div class="user-profile">
+                    <div class="avatar-large" id="mainUserAvatar"></div>
+                    <h3 id="mainUsername">Loading...</h3>
+                    <p id="mainUserEmail">Loading...</p>
+                    <button class="btn-auth" style="margin-top: 10px; width: 100%;" onclick="showProfile()">
+                        <i class="fas fa-edit"></i> Edit Profile
                     </button>
                 </div>
-            </div>
-        </aside>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="active" onclick="showSection('feed')">
+                        <i class="fas fa-home"></i> News Feed
+                    </a>
+                    <a href="#" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                    <a href="#" onclick="showFriendsModal()">
+                        <i class="fas fa-user-friends"></i> Friends
+                        <span id="sidebarFriendRequestBadge" class="badge" style="display: none;">0</span>
+                    </a>
+                    <a href="#" onclick="showSection('messages')">
+                        <i class="fas fa-comments"></i> Messages
+                        <span id="sidebarMessageBadge" class="badge" style="display: none;">0</span>
+                    </a>
+                    <a href="#" onclick="showSection('groups')">
+                        <i class="fas fa-users"></i> Groups
+                    </a>
+                    <a href="#" onclick="showSection('events')">
+                        <i class="fas fa-calendar"></i> Events
+                    </a>
+                    <a href="#" onclick="showSection('marketplace')">
+                        <i class="fas fa-store"></i> Marketplace
+                    </a>
+                    <a href="#" onclick="showSection('saved')">
+                        <i class="fas fa-bookmark"></i> Saved Posts
+                    </a>
+                </nav>
+                
+                <div class="friends-section">
+                    <h4><i class="fas fa-user-plus"></i> Friend Requests</h4>
+                    <div id="friendRequestsList">
+                        <p style="text-align: center; color: #65676b; padding: 10px;">No friend requests</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Feed Section -->
+            <main class="feed" id="mainFeed">
+                <!-- Create Post Card -->
+                <div class="create-post-card">
+                    <div class="post-input">
+                        <div class="avatar" id="postUserAvatar"></div>
+                        <input type="text" id="postText" placeholder="What's on your mind, ?" onkeypress="if(event.key === 'Enter') createPost()">
+                    </div>
+                    <div class="post-actions">
+                        <button onclick="openFilePicker('video')" class="action-btn">
+                            <i class="fas fa-video" style="color: var(--danger-color);"></i> Live Video
+                        </button>
+                        <button onclick="openFilePicker('image')" class="action-btn">
+                            <i class="fas fa-image" style="color: var(--secondary-color);"></i> Photo
+                        </button>
+                        <button onclick="openFilePicker('video')" class="action-btn">
+                            <i class="fas fa-film" style="color: #8a3ab9;"></i> Video
+                        </button>
+                        <button onclick="createPost()" class="btn-post">
+                            <i class="fas fa-paper-plane"></i> Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File Upload Input (Hidden) -->
+                <input type="file" id="fileInput" accept="image/*,video/*,audio/*" style="display: none;" 
+                       onchange="handleFileUpload(event)">
+
+                <!-- Posts Container -->
+                <div id="postsContainer" class="posts-container">
+                    <div class="spinner" id="loadingSpinner"></div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar right-sidebar">
+                <div class="online-friends">
+                    <h3><i class="fas fa-circle" style="color: var(--secondary-color);"></i> Online Friends</h3>
+                    <div id="onlineFriendsList">
+                        <p style="text-align: center; color: #65676b; padding: 10px;">No friends online</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3><i class="fas fa-birthday-cake"></i> Birthdays</h3>
+                    <div id="birthdaysList" style="margin-top: 10px;">
+                        <p style="text-align: center; color: #65676b; padding: 10px;">No birthdays today</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e6eb;">
+                    <h3><i class="fas fa-ad"></i> Sponsored</h3>
+                    <div style="margin-top: 10px; font-size: 14px; color: #65676b;">
+                        <p>Your ad could be here</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
     </div>
 
-    <!-- Create Post Modal -->
-    <div id="createPostModal" class="modal">
+    <!-- Modals -->
+    
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Create Post</h2>
-                <button class="close-btn" onclick="closeCreatePostModal()">&times;</button>
+                <h2>My Profile</h2>
+                <button class="close-btn" onclick="closeProfileModal()">&times;</button>
             </div>
             <div class="modal-body">
-                <textarea id="modalPostText" placeholder="What's on your mind?" rows="4"></textarea>
-                
-                <div class="file-preview" id="filePreview">
-                    <!-- Preview will appear here -->
-                </div>
-                
-                <div class="modal-actions">
-                    <button onclick="openModalFilePicker('image')" class="action-btn">
-                        <i class="fas fa-image"></i> Photo
-                    </button>
-                    <button onclick="openModalFilePicker('video')" class="action-btn">
-                        <i class="fas fa-video"></i> Video
-                    </button>
-                    <button onclick="openModalFilePicker('audio')" class="action-btn">
-                        <i class="fas fa-music"></i> Audio
-                    </button>
-                    <input type="file" id="modalFileInput" accept="image/*,video/*,audio/*" style="display: none;" 
-                           onchange="handleModalFileUpload(event)">
-                </div>
-                
-                <div style="margin: 15px 0;">
-                    <label style="display: flex; align-items: center; gap: 10px;">
-                        <input type="checkbox" id="schedulePost">
-                        <span>Schedule this post</span>
-                    </label>
-                    <div id="scheduleTime" style="display: none; margin-top: 10px;">
-                        <input type="datetime-local" id="postScheduleTime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px;">
+                <div class="profile-info">
+                    <div class="profile-avatar" id="modalUserAvatar"></div>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Full Name:</span>
+                            <span id="modalFullName"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Username:</span>
+                            <span id="modalUsername"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email:</span>
+                            <span id="modalEmail"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Phone:</span>
+                            <span id="modalPhone"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Joined:</span>
+                            <span id="modalJoined"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Friends:</span>
+                            <span id="modalFriendsCount">0</span>
+                        </div>
                     </div>
                 </div>
-                
-                <button onclick="submitPost()" class="btn-post-large">
-                    <i class="fas fa-paper-plane"></i> Publish Post
-                </button>
             </div>
         </div>
     </div>
 
-    <!-- Notification -->
-    <div class="notification" id="notification">
-        <i class="fas fa-bell" style="margin-right: 10px;"></i>
-        <span id="notificationText">New post added!</span>
+    <!-- Friends Modal -->
+    <div class="modal" id="friendsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Friends</h2>
+                <button class="close-btn" onclick="closeFriendsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="friend-list" id="friendsList">
+                    <p style="text-align: center; color: #65676b; padding: 20px;">Loading friends...</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Audio Player for Audio Posts -->
-    <audio id="audioPlayer" controls style="display: none; position: fixed; bottom: 20px; right: 20px; width: 300px; z-index: 1000;"></audio>
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn" onclick="closeSettingsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Notifications</label>
+                    <label style="display: block; margin: 10px 0;">
+                        <input type="checkbox" id="notifyLikes" checked>
+                        Notify me when someone likes my post
+                    </label>
+                    <label style="display: block; margin: 10px 0;">
+                        <input type="checkbox" id="notifyComments" checked>
+                        Notify me when someone comments on my post
+                    </label>
+                    <label style="display: block; margin: 10px 0;">
+                        <input type="checkbox" id="notifyFriendRequests" checked>
+                        Notify me about friend requests
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Privacy</label>
+                    <select class="form-control" id="privacySetting">
+                        <option value="public">Public</option>
+                        <option value="friends">Friends Only</option>
+                        <option value="private">Private</option>
+                    </select>
+                </div>
+                <button class="btn-auth" onclick="saveSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reset Password</h2>
+                <button class="close-btn" onclick="closeForgotPasswordModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" class="form-control" placeholder="Enter your email">
+                </div>
+                <button class="btn-auth" onclick="resetPassword()">Send Reset Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notificationToast">
+        <i class="fas fa-bell" style="margin-right: 10px;"></i>
+        <span id="notificationMessage">New notification!</span>
+    </div>
 
     <script>
+        // ============ DATABASE & STORAGE ============
+        class SocialMediaDB {
+            constructor() {
+                this.dbName = 'SocialConnectDB';
+                this.version = 3;
+                this.db = null;
+                this.initDB();
+            }
+
+            initDB() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open(this.dbName, this.version);
+
+                    request.onerror = (event) => {
+                        console.error('Database error:', event.target.error);
+                        reject(event.target.error);
+                    };
+
+                    request.onsuccess = (event) => {
+                        this.db = event.target.result;
+                        resolve(this.db);
+                    };
+
+                    request.onupgradeneeded = (event) => {
+                        const db = event.target.result;
+
+                        // Create users store
+                        if (!db.objectStoreNames.contains('users')) {
+                            const usersStore = db.createObjectStore('users', { keyPath: 'id', autoIncrement: true });
+                            usersStore.createIndex('username', 'username', { unique: true });
+                            usersStore.createIndex('email', 'email', { unique: true });
+                            usersStore.createIndex('phone', 'phone', { unique: true });
+                        }
+
+                        // Create posts store
+                        if (!db.objectStoreNames.contains('posts')) {
+                            const postsStore = db.createObjectStore('posts', { keyPath: 'id' });
+                            postsStore.createIndex('userId', 'userId');
+                            postsStore.createIndex('timestamp', 'timestamp');
+                        }
+
+                        // Create friendships store
+                        if (!db.objectStoreNames.contains('friendships')) {
+                            const friendshipsStore = db.createObjectStore('friendships', { keyPath: 'id' });
+                            friendshipsStore.createIndex('userId', 'userId');
+                            friendshipsStore.createIndex('friendId', 'friendId');
+                            friendshipsStore.createIndex('status', 'status');
+                        }
+
+                        // Create friend requests store
+                        if (!db.objectStoreNames.contains('friendRequests')) {
+                            const requestsStore = db.createObjectStore('friendRequests', { keyPath: 'id' });
+                            requestsStore.createIndex('fromUserId', 'fromUserId');
+                            requestsStore.createIndex('toUserId', 'toUserId');
+                            requestsStore.createIndex('status', 'status');
+                        }
+
+                        // Create messages store
+                        if (!db.objectStoreNames.contains('messages')) {
+                            const messagesStore = db.createObjectStore('messages', { keyPath: 'id' });
+                            messagesStore.createIndex('conversationId', 'conversationId');
+                            messagesStore.createIndex('timestamp', 'timestamp');
+                        }
+
+                        // Create notifications store
+                        if (!db.objectStoreNames.contains('notifications')) {
+                            const notificationsStore = db.createObjectStore('notifications', { keyPath: 'id' });
+                            notificationsStore.createIndex('userId', 'userId');
+                            notificationsStore.createIndex('read', 'read');
+                        }
+                    };
+                });
+            }
+
+            // User methods
+            async createUser(userData) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['users'], 'readwrite');
+                    const store = transaction.objectStore('users');
+                    const request = store.add({
+                        ...userData,
+                        createdAt: new Date().toISOString(),
+                        profilePic: null,
+                        bio: '',
+                        friends: [],
+                        settings: {
+                            darkMode: false,
+                            notifications: true,
+                            privacy: 'friends'
+                        }
+                    });
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async getUserByEmailOrPhone(identifier) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['users'], 'readonly');
+                    const store = transaction.objectStore('users');
+                    const index = store.index('email');
+                    const phoneIndex = store.index('phone');
+
+                    let user = null;
+
+                    const emailRequest = index.get(identifier);
+                    emailRequest.onsuccess = () => {
+                        if (emailRequest.result) {
+                            user = emailRequest.result;
+                        } else {
+                            const phoneRequest = phoneIndex.get(identifier);
+                            phoneRequest.onsuccess = () => {
+                                user = phoneRequest.result;
+                                resolve(user);
+                            };
+                            phoneRequest.onerror = () => reject(phoneRequest.error);
+                        }
+                    };
+                    emailRequest.onerror = () => reject(emailRequest.error);
+                });
+            }
+
+            async getUserById(id) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['users'], 'readonly');
+                    const store = transaction.objectStore('users');
+                    const request = store.get(id);
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async updateUser(id, updates) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['users'], 'readwrite');
+                    const store = transaction.objectStore('users');
+                    const getRequest = store.get(id);
+
+                    getRequest.onsuccess = () => {
+                        const user = getRequest.result;
+                        const updatedUser = { ...user, ...updates };
+                        const updateRequest = store.put(updatedUser);
+
+                        updateRequest.onsuccess = () => resolve(updatedUser);
+                        updateRequest.onerror = () => reject(updateRequest.error);
+                    };
+
+                    getRequest.onerror = () => reject(getRequest.error);
+                });
+            }
+
+            // Post methods
+            async createPost(postData) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['posts'], 'readwrite');
+                    const store = transaction.objectStore('posts');
+                    const request = store.add({
+                        ...postData,
+                        id: Date.now().toString(),
+                        timestamp: new Date().toISOString(),
+                        likes: [],
+                        comments: [],
+                        shares: 0
+                    });
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async getPosts(userId = null) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['posts'], 'readonly');
+                    const store = transaction.objectStore('posts');
+                    const request = store.getAll();
+
+                    request.onsuccess = async () => {
+                        let posts = request.result.sort((a, b) => 
+                            new Date(b.timestamp) - new Date(a.timestamp)
+                        );
+
+                        if (userId) {
+                            // Get user's friends
+                            const user = await this.getUserById(userId);
+                            const friends = user.friends || [];
+                            
+                            // Show posts from user and their friends
+                            posts = posts.filter(post => 
+                                post.userId === userId || 
+                                friends.includes(post.userId)
+                            );
+                        }
+
+                        // Get user info for each post
+                        for (let post of posts) {
+                            try {
+                                const user = await this.getUserById(post.userId);
+                                post.user = user;
+                            } catch (error) {
+                                console.error('Error getting user:', error);
+                            }
+                        }
+
+                        resolve(posts);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async likePost(postId, userId) {
+                return new Promise(async (resolve, reject) => {
+                    const transaction = this.db.transaction(['posts'], 'readwrite');
+                    const store = transaction.objectStore('posts');
+                    const request = store.get(postId);
+
+                    request.onsuccess = () => {
+                        const post = request.result;
+                        const likeIndex = post.likes.indexOf(userId);
+
+                        if (likeIndex === -1) {
+                            post.likes.push(userId);
+                        } else {
+                            post.likes.splice(likeIndex, 1);
+                        }
+
+                        const updateRequest = store.put(post);
+                        updateRequest.onsuccess = () => resolve(post);
+                        updateRequest.onerror = () => reject(updateRequest.error);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async addComment(postId, commentData) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['posts'], 'readwrite');
+                    const store = transaction.objectStore('posts');
+                    const request = store.get(postId);
+
+                    request.onsuccess = () => {
+                        const post = request.result;
+                        post.comments.push({
+                            id: Date.now().toString(),
+                            ...commentData,
+                            timestamp: new Date().toISOString()
+                        });
+
+                        const updateRequest = store.put(post);
+                        updateRequest.onsuccess = () => resolve(post);
+                        updateRequest.onerror = () => reject(updateRequest.error);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            // Friendship methods
+            async sendFriendRequest(fromUserId, toUserId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['friendRequests'], 'readwrite');
+                    const store = transaction.objectStore('friendRequests');
+                    
+                    // Check if request already exists
+                    const index = store.index('toUserId');
+                    const request = index.getAll(toUserId);
+
+                    request.onsuccess = () => {
+                        const existingRequest = request.result.find(req => 
+                            req.fromUserId === fromUserId && req.status === 'pending'
+                        );
+
+                        if (existingRequest) {
+                            reject(new Error('Friend request already sent'));
+                            return;
+                        }
+
+                        const addRequest = store.add({
+                            id: `${fromUserId}_${toUserId}_${Date.now()}`,
+                            fromUserId,
+                            toUserId,
+                            status: 'pending',
+                            timestamp: new Date().toISOString()
+                        });
+
+                        addRequest.onsuccess = () => resolve(addRequest.result);
+                        addRequest.onerror = () => reject(addRequest.error);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async getFriendRequests(userId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['friendRequests'], 'readonly');
+                    const store = transaction.objectStore('friendRequests');
+                    const index = store.index('toUserId');
+                    const request = index.getAll(userId);
+
+                    request.onsuccess = async () => {
+                        const requests = request.result.filter(req => req.status === 'pending');
+                        
+                        // Get user info for each request
+                        for (let req of requests) {
+                            try {
+                                const user = await this.getUserById(req.fromUserId);
+                                req.fromUser = user;
+                            } catch (error) {
+                                console.error('Error getting user:', error);
+                            }
+                        }
+
+                        resolve(requests);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async acceptFriendRequest(requestId, userId) {
+                return new Promise(async (resolve, reject) => {
+                    const transaction = this.db.transaction(['friendRequests', 'users'], 'readwrite');
+                    const requestStore = transaction.objectStore('friendRequests');
+                    const userStore = transaction.objectStore('users');
+
+                    // Update request status
+                    const getRequest = requestStore.get(requestId);
+                    
+                    getRequest.onsuccess = async () => {
+                        const friendRequest = getRequest.result;
+                        friendRequest.status = 'accepted';
+                        
+                        const updateRequest = requestStore.put(friendRequest);
+                        
+                        // Add to each other's friends list
+                        const fromUser = await this.getUserById(friendRequest.fromUserId);
+                        const toUser = await this.getUserById(friendRequest.toUserId);
+                        
+                        if (!fromUser.friends) fromUser.friends = [];
+                        if (!toUser.friends) toUser.friends = [];
+                        
+                        if (!fromUser.friends.includes(friendRequest.toUserId)) {
+                            fromUser.friends.push(friendRequest.toUserId);
+                        }
+                        
+                        if (!toUser.friends.includes(friendRequest.fromUserId)) {
+                            toUser.friends.push(friendRequest.fromUserId);
+                        }
+                        
+                        const updateFromUser = userStore.put(fromUser);
+                        const updateToUser = userStore.put(toUser);
+                        
+                        updateRequest.onsuccess = () => {
+                            updateFromUser.onsuccess = () => {
+                                updateToUser.onsuccess = () => resolve(friendRequest);
+                                updateToUser.onerror = () => reject(updateToUser.error);
+                            };
+                            updateFromUser.onerror = () => reject(updateFromUser.error);
+                        };
+                        updateRequest.onerror = () => reject(updateRequest.error);
+                    };
+
+                    getRequest.onerror = () => reject(getRequest.error);
+                });
+            }
+
+            async rejectFriendRequest(requestId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['friendRequests'], 'readwrite');
+                    const store = transaction.objectStore('friendRequests');
+                    const request = store.get(requestId);
+
+                    request.onsuccess = () => {
+                        const friendRequest = request.result;
+                        friendRequest.status = 'rejected';
+                        
+                        const updateRequest = store.put(friendRequest);
+                        updateRequest.onsuccess = () => resolve(friendRequest);
+                        updateRequest.onerror = () => reject(updateRequest.error);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async getFriends(userId) {
+                return new Promise(async (resolve, reject) => {
+                    const user = await this.getUserById(userId);
+                    const friends = [];
+                    
+                    for (let friendId of (user.friends || [])) {
+                        try {
+                            const friend = await this.getUserById(friendId);
+                            friends.push(friend);
+                        } catch (error) {
+                            console.error('Error getting friend:', error);
+                        }
+                    }
+                    
+                    resolve(friends);
+                });
+            }
+
+            // Notification methods
+            async createNotification(notificationData) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['notifications'], 'readwrite');
+                    const store = transaction.objectStore('notifications');
+                    const request = store.add({
+                        ...notificationData,
+                        id: Date.now().toString(),
+                        read: false,
+                        timestamp: new Date().toISOString()
+                    });
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async getNotifications(userId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['notifications'], 'readonly');
+                    const store = transaction.objectStore('notifications');
+                    const index = store.index('userId');
+                    const request = index.getAll(userId);
+
+                    request.onsuccess = () => {
+                        const notifications = request.result.sort((a, b) => 
+                            new Date(b.timestamp) - new Date(a.timestamp)
+                        );
+                        resolve(notifications);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async markNotificationAsRead(notificationId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['notifications'], 'readwrite');
+                    const store = transaction.objectStore('notifications');
+                    const request = store.get(notificationId);
+
+                    request.onsuccess = () => {
+                        const notification = request.result;
+                        notification.read = true;
+                        
+                        const updateRequest = store.put(notification);
+                        updateRequest.onsuccess = () => resolve(notification);
+                        updateRequest.onerror = () => reject(updateRequest.error);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            // Message methods
+            async sendMessage(messageData) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['messages'], 'readwrite');
+                    const store = transaction.objectStore('messages');
+                    const request = store.add({
+                        ...messageData,
+                        id: Date.now().toString(),
+                        timestamp: new Date().toISOString(),
+                        read: false
+                    });
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error);
+                });
+            }
+
+            async getMessages(conversationId) {
+                return new Promise((resolve, reject) => {
+                    const transaction = this.db.transaction(['messages'], 'readonly');
+                    const store = transaction.objectStore('messages');
+                    const index = store.index('conversationId');
+                    const request = index.getAll(conversationId);
+
+                    request.onsuccess = () => {
+                        const messages = request.result.sort((a, b) => 
+                            new Date(a.timestamp) - new Date(b.timestamp)
+                        );
+                        resolve(messages);
+                    };
+
+                    request.onerror = () => reject(request.error);
+                });
+            }
+        }
+
         // ============ GLOBAL VARIABLES ============
-        let posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-        let currentFile = null;
-        let currentFileType = null;
-        let currentFileData = null;
-        let currentStream = null;
-        let isStreaming = false;
-        let scheduledPosts = JSON.parse(localStorage.getItem('scheduledPosts')) || [];
-        let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
-        let username = localStorage.getItem('username') || 'John Doe';
-        let darkMode = localStorage.getItem('darkMode') === 'true';
+        let db = new SocialMediaDB();
+        let currentUser = null;
+        let posts = [];
+        let notifications = [];
+        let friendRequests = [];
+        let friends = [];
+        let isDarkMode = false;
+        let typingTimeouts = {};
 
         // ============ INITIALIZATION ============
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set username
-            document.getElementById('username').textContent = username;
-            document.getElementById('userAvatar').textContent = username.charAt(0);
-            
-            // Apply dark mode if enabled
-            if (darkMode) {
-                enableDarkMode();
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize database
+            try {
+                await db.initDB();
+                console.log('Database initialized');
+            } catch (error) {
+                console.error('Failed to initialize database:', error);
+                showError('Failed to initialize database. Please refresh the page.');
             }
-            
-            // Load initial posts
-            loadPosts();
-            
-            // Load scheduled posts
-            checkScheduledPosts();
-            
-            // Load notifications
-            updateNotificationCount();
-            
-            // Update stats
-            updateStats();
-            
-            // Simulate real-time updates
-            setInterval(simulateRealTimeUpdate, 10000);
-            setInterval(checkScheduledPosts, 60000);
-            
-            // Add some initial posts if none exist
-            if (posts.length === 0) {
-                createInitialPosts();
+
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    showApp();
+                    loadUserData();
+                } catch (error) {
+                    localStorage.removeItem('currentUser');
+                }
             }
+
+            // Set up event listeners
+            setupEventListeners();
         });
 
+        // ============ AUTHENTICATION FUNCTIONS ============
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.querySelector('.auth-tab:nth-child(1)').classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelector('.auth-tab:nth-child(2)').classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+            }
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.parentElement.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        async function login(event) {
+            event.preventDefault();
+            
+            const identifier = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!identifier || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            try {
+                // In a real app, you would hash the password and verify it
+                const user = await db.getUserByEmailOrPhone(identifier);
+                
+                if (!user) {
+                    showNotification('User not found', 'error');
+                    return;
+                }
+                
+                // Simple password check (in real app, use proper hashing)
+                if (user.password !== password) {
+                    showNotification('Incorrect password', 'error');
+                    return;
+                }
+                
+                // Login successful
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showApp();
+                loadUserData();
+                showNotification('Login successful!', 'success');
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showNotification('Login failed. Please try again.', 'error');
+            }
+        }
+
+        async function signup(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('signupFullName').value.trim();
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validation
+            if (!fullName || !username || !email || !phone || !password || !confirmPassword) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('Password must be at least 8 characters', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Check if username/email/phone already exists
+            try {
+                const existingUser = await db.getUserByEmailOrPhone(email) || 
+                                    await db.getUserByEmailOrPhone(phone);
+                
+                if (existingUser) {
+                    showNotification('Email or phone number already registered', 'error');
+                    return;
+                }
+                
+                // Create user
+                const userData = {
+                    fullName,
+                    username,
+                    email,
+                    phone,
+                    password, // In real app, hash this!
+                    profilePic: null,
+                    bio: '',
+                    friends: [],
+                    settings: {
+                        darkMode: false,
+                        notifications: true,
+                        privacy: 'friends'
+                    },
+                    createdAt: new Date().toISOString()
+                };
+                
+                const userId = await db.createUser(userData);
+                userData.id = userId;
+                
+                // Auto-login
+                currentUser = userData;
+                localStorage.setItem('currentUser', JSON.stringify(userData));
+                showApp();
+                loadUserData();
+                
+                // Create welcome notification
+                await db.createNotification({
+                    userId: userData.id,
+                    type: 'welcome',
+                    title: 'Welcome to SocialConnect!',
+                    message: 'Thanks for joining our community. Start by updating your profile!',
+                    link: '#profile'
+                });
+                
+                showNotification('Account created successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                showNotification('Signup failed. Please try again.', 'error');
+            }
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showAuth();
+            showNotification('Logged out successfully', 'success');
+        }
+
+        // ============ UI FUNCTIONS ============
+        function showAuth() {
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('appContainer').style.display = 'none';
+        }
+
+        function showApp() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            updateUserUI();
+        }
+
+        function updateUserUI() {
+            if (!currentUser) return;
+            
+            const avatarText = getAvatarText(currentUser.fullName || currentUser.username);
+            
+            // Update avatars
+            document.getElementById('userAvatar').textContent = avatarText;
+            document.getElementById('mainUserAvatar').textContent = avatarText;
+            document.getElementById('postUserAvatar').textContent = avatarText;
+            document.getElementById('modalUserAvatar').textContent = avatarText;
+            
+            // Update text
+            document.getElementById('mainUsername').textContent = currentUser.fullName || currentUser.username;
+            document.getElementById('mainUserEmail').textContent = currentUser.email;
+            document.getElementById('postText').placeholder = `What's on your mind, ${currentUser.fullName?.split(' ')[0] || currentUser.username}?`;
+            
+            // Update modal
+            document.getElementById('modalFullName').textContent = currentUser.fullName;
+            document.getElementById('modalUsername').textContent = currentUser.username;
+            document.getElementById('modalEmail').textContent = currentUser.email;
+            document.getElementById('modalPhone').textContent = currentUser.phone;
+            document.getElementById('modalJoined').textContent = new Date(currentUser.createdAt).toLocaleDateString();
+            
+            // Apply dark mode if enabled
+            if (currentUser.settings?.darkMode) {
+                toggleDarkMode(true);
+            }
+        }
+
+        function getAvatarText(name) {
+            if (!name) return '?';
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        }
+
+        function toggleUserMenu() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+
+        function showSection(section) {
+            // Update active nav
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            event?.target?.closest('a')?.classList.add('active');
+            
+            // In a full app, you would load different content based on section
+            if (section === 'feed') {
+                loadPosts();
+            }
+        }
+
         // ============ POST FUNCTIONS ============
-        function loadPosts() {
+        async function loadPosts() {
             const container = document.getElementById('postsContainer');
+            container.innerHTML = '<div class="spinner"></div>';
+            
+            try {
+                posts = await db.getPosts(currentUser?.id);
+                renderPosts();
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">Error loading posts</p>';
+            }
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            
+            if (posts.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
+                        <i class="fas fa-newspaper fa-3x" style="color: #65676b; margin-bottom: 20px;"></i>
+                        <h3>No posts yet</h3>
+                        <p>Be the first to post something!</p>
+                    </div>
+                `;
+                return;
+            }
+            
             container.innerHTML = '';
             
-            // Sort posts by timestamp (newest first)
-            const sortedPosts = [...posts].sort((a, b) => 
-                new Date(b.timestamp) - new Date(a.timestamp)
-            );
-            
-            sortedPosts.forEach(post => {
+            posts.forEach(post => {
                 const postElement = createPostElement(post);
                 container.appendChild(postElement);
             });
-            
-            updateStats();
         }
 
         function createPostElement(post) {
-            const postElement = document.createElement('div');
-            postElement.className = 'post-card';
-            postElement.setAttribute('data-post-id', post.id);
+            const div = document.createElement('div');
+            div.className = 'post-card';
+            div.dataset.postId = post.id;
             
-            // Format timestamp
-            const timeAgo = formatTimeAgo(post.timestamp);
+            const user = post.user || {};
+            const avatarText = getAvatarText(user.fullName || user.username);
+            const timeAgo = getTimeAgo(post.timestamp);
+            const isLiked = post.likes?.includes(currentUser?.id);
             
-            // Create media HTML based on type
+            // Build media HTML if exists
             let mediaHtml = '';
-            if (post.mediaType === 'image' && post.mediaData) {
-                mediaHtml = `<img src="${post.mediaData}" alt="Post image" class="post-media" onclick="enlargeMedia('${post.id}')">`;
-            } else if (post.mediaType === 'video' && post.mediaData) {
-                mediaHtml = `
-                    <div class="video-container">
-                        <video controls class="post-media">
-                            <source src="${post.mediaData}" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>`;
-            } else if (post.mediaType === 'audio' && post.mediaData) {
-                mediaHtml = `
-                    <div style="background: #f0f2f5; padding: 15px; border-radius: 8px; margin-top: 10px;">
-                        <audio controls style="width: 100%;">
-                            <source src="${post.mediaData}" type="audio/mpeg">
-                            Your browser does not support the audio element.
-                        </audio>
-                    </div>`;
+            if (post.media) {
+                if (post.mediaType === 'image') {
+                    mediaHtml = `<img src="${post.media}" class="post-media" onclick="enlargeImage('${post.media}')">`;
+                } else if (post.mediaType === 'video') {
+                    mediaHtml = `
+                        <div class="video-container">
+                            <video controls class="post-media">
+                                <source src="${post.media}" type="video/mp4">
+                            </video>
+                        </div>
+                    `;
+                }
             }
             
-            postElement.innerHTML = `
+            div.innerHTML = `
                 <div class="post-header">
-                    <div class="avatar">
-                        <i class="fas fa-user"></i>
-                    </div>
+                    <div class="avatar" style="background: ${stringToColor(user.username)};">${avatarText}</div>
                     <div class="post-user-info">
-                        <h4>${post.username || username}</h4>
-                        <span class="post-time">${timeAgo}</span>
+                        <h4 onclick="viewUserProfile('${user.id}')">${user.fullName || user.username}</h4>
+                        <div class="post-time">${timeAgo}</div>
+                    </div>
+                    <div class="post-options">
+                        <button class="post-options-btn" onclick="togglePostOptions('${post.id}')">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
                     </div>
                 </div>
                 <div class="post-content">
-                    ${post.text ? `<p class="post-text">${post.text}</p>` : ''}
+                    ${post.text ? `<div class="post-text">${post.text}</div>` : ''}
                     ${mediaHtml}
                 </div>
                 <div class="post-stats">
-                    <span class="likes">${post.likes || 0} likes</span>
-                    <span class="comments">${post.comments ? post.comments.length : 0} comments</span>
-                    <span class="shares">${post.shares || 0} shares</span>
+                    <span>${post.likes?.length || 0} likes</span>
+                    <span>${post.comments?.length || 0} comments</span>
+                    <span>${post.shares || 0} shares</span>
                 </div>
                 <div class="post-actions-bar">
-                    <button class="post-action ${post.liked ? 'liked' : ''}" onclick="likePost('${post.id}')">
+                    <button class="post-action ${isLiked ? 'liked' : ''}" onclick="toggleLike('${post.id}')">
                         <i class="fas fa-thumbs-up"></i>
                         <span>Like</span>
-                        <span class="like-count">${post.likes || 0}</span>
                     </button>
                     <button class="post-action" onclick="toggleComments('${post.id}')">
                         <i class="fas fa-comment"></i>
@@ -975,141 +2315,462 @@
                         <i class="fas fa-share"></i>
                         <span>Share</span>
                     </button>
-                    <button class="post-action" onclick="savePost('${post.id}')">
-                        <i class="fas fa-bookmark"></i>
-                        <span>Save</span>
-                    </button>
                 </div>
                 <div class="comments-section" id="comments-${post.id}" style="display: none;">
                     <div class="comment-input">
-                        <input type="text" id="comment-input-${post.id}" placeholder="Write a comment..." onkeypress="if(event.key === 'Enter') addComment('${post.id}')">
-                        <button class="btn-primary" onclick="addComment('${post.id}')">Post</button>
+                        <input type="text" id="comment-input-${post.id}" placeholder="Write a comment..." 
+                               onkeypress="if(event.key === 'Enter') addComment('${post.id}')">
+                        <button class="btn-post" onclick="addComment('${post.id}')" style="padding: 8px 15px;">Post</button>
                     </div>
-                    <div id="comment-list-${post.id}" style="margin-top: 10px;">
-                        ${post.comments ? post.comments.map(comment => `
+                    <div id="comment-list-${post.id}">
+                        ${post.comments?.map(comment => `
                             <div style="padding: 8px 0; border-bottom: 1px solid #f0f2f5;">
-                                <strong>${comment.username || 'User'}:</strong> ${comment.text}
-                                <div style="font-size: 12px; color: #65676b;">${formatTimeAgo(comment.timestamp)}</div>
+                                <strong>${comment.userName || 'User'}:</strong> ${comment.text}
+                                <div style="font-size: 12px; color: #65676b;">${getTimeAgo(comment.timestamp)}</div>
                             </div>
-                        `).join('') : ''}
+                        `).join('') || ''}
                     </div>
                 </div>
             `;
             
-            return postElement;
+            return div;
         }
 
-        function createPost() {
+        async function createPost() {
             const text = document.getElementById('postText').value.trim();
+            
             if (!text && !currentFileData) {
-                showNotification('Please add some text or a file');
+                showNotification('Please add some text or a file', 'error');
                 return;
             }
             
-            const post = {
-                id: Date.now().toString(),
-                text: text,
-                username: username,
-                timestamp: new Date().toISOString(),
-                mediaType: currentFileType,
-                mediaData: currentFileData,
-                likes: 0,
-                liked: false,
-                comments: [],
-                shares: 0,
-                saved: false
-            };
-            
-            posts.unshift(post);
-            savePosts();
-            loadPosts();
-            
-            document.getElementById('postText').value = '';
-            currentFileData = null;
-            currentFileType = null;
-            
-            showNotification('Post published successfully!');
-            
-            // Simulate real-time update for other users
-            setTimeout(() => {
-                simulateNewPostFromOthers();
-            }, 3000);
-        }
-
-        function submitPost() {
-            const text = document.getElementById('modalPostText').value.trim();
-            const schedulePost = document.getElementById('schedulePost').checked;
-            const scheduleTime = document.getElementById('postScheduleTime').value;
-            
-            if (!text && !currentFileData) {
-                showNotification('Please add some text or a file');
-                return;
-            }
-            
-            if (schedulePost && scheduleTime) {
-                // Schedule the post
-                const scheduledPost = {
-                    id: Date.now().toString(),
-                    text: text,
-                    username: username,
-                    timestamp: scheduleTime,
+            try {
+                const postData = {
+                    userId: currentUser.id,
+                    text,
+                    media: currentFileData,
                     mediaType: currentFileType,
-                    mediaData: currentFileData,
-                    likes: 0,
-                    liked: false,
-                    comments: [],
-                    shares: 0,
-                    saved: false
+                    userName: currentUser.fullName || currentUser.username
                 };
                 
-                scheduledPosts.push(scheduledPost);
-                localStorage.setItem('scheduledPosts', JSON.stringify(scheduledPosts));
-                showNotification(`Post scheduled for ${new Date(scheduleTime).toLocaleString()}`);
+                await db.createPost(postData);
+                
+                // Clear form
+                document.getElementById('postText').value = '';
+                currentFileData = null;
+                currentFileType = null;
+                
+                // Reload posts
+                await loadPosts();
+                
+                // Create notification for friends
+                const friends = await db.getFriends(currentUser.id);
+                for (let friend of friends) {
+                    await db.createNotification({
+                        userId: friend.id,
+                        type: 'new_post',
+                        title: 'New post from friend',
+                        message: `${currentUser.fullName || currentUser.username} posted something new`,
+                        link: '#feed'
+                    });
+                }
+                
+                showNotification('Post created successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error creating post:', error);
+                showNotification('Failed to create post', 'error');
+            }
+        }
+
+        async function toggleLike(postId) {
+            if (!currentUser) return;
+            
+            try {
+                await db.likePost(postId, currentUser.id);
+                await loadPosts();
+            } catch (error) {
+                console.error('Error toggling like:', error);
+            }
+        }
+
+        async function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const text = input.value.trim();
+            
+            if (!text || !currentUser) return;
+            
+            try {
+                const commentData = {
+                    userId: currentUser.id,
+                    userName: currentUser.fullName || currentUser.username,
+                    text
+                };
+                
+                await db.addComment(postId, commentData);
+                input.value = '';
+                await loadPosts();
+                
+                // Notify post owner
+                const post = posts.find(p => p.id === postId);
+                if (post && post.userId !== currentUser.id) {
+                    await db.createNotification({
+                        userId: post.userId,
+                        type: 'new_comment',
+                        title: 'New comment on your post',
+                        message: `${currentUser.fullName || currentUser.username} commented on your post`,
+                        link: '#post-' + postId
+                    });
+                }
+                
+            } catch (error) {
+                console.error('Error adding comment:', error);
+            }
+        }
+
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            if (commentsSection.style.display === 'none') {
+                commentsSection.style.display = 'block';
+                document.getElementById(`comment-input-${postId}`).focus();
             } else {
-                // Post immediately
-                const post = {
-                    id: Date.now().toString(),
-                    text: text,
-                    username: username,
-                    timestamp: new Date().toISOString(),
-                    mediaType: currentFileType,
-                    mediaData: currentFileData,
-                    likes: 0,
-                    liked: false,
-                    comments: [],
-                    shares: 0,
-                    saved: false
-                };
-                
-                posts.unshift(post);
-                savePosts();
-                loadPosts();
-                showNotification('Post published successfully!');
+                commentsSection.style.display = 'none';
             }
-            
-            closeCreatePostModal();
-            document.getElementById('modalPostText').value = '';
-            document.getElementById('filePreview').innerHTML = '';
-            currentFileData = null;
-            currentFileType = null;
-            document.getElementById('schedulePost').checked = false;
-            document.getElementById('scheduleTime').style.display = 'none';
         }
 
-        // ============ FILE UPLOAD FUNCTIONS ============
+        // ============ FRIEND SYSTEM ============
+        async function loadFriendRequests() {
+            try {
+                friendRequests = await db.getFriendRequests(currentUser.id);
+                updateFriendRequestUI();
+            } catch (error) {
+                console.error('Error loading friend requests:', error);
+            }
+        }
+
+        function updateFriendRequestUI() {
+            const badge = document.getElementById('friendRequestBadge');
+            const sidebarBadge = document.getElementById('sidebarFriendRequestBadge');
+            const list = document.getElementById('friendRequestsList');
+            
+            if (friendRequests.length === 0) {
+                badge.style.display = 'none';
+                sidebarBadge.style.display = 'none';
+                list.innerHTML = '<p style="text-align: center; color: #65676b; padding: 10px;">No friend requests</p>';
+                return;
+            }
+            
+            badge.textContent = friendRequests.length;
+            badge.style.display = 'flex';
+            sidebarBadge.textContent = friendRequests.length;
+            sidebarBadge.style.display = 'inline';
+            
+            // Update list
+            list.innerHTML = '';
+            friendRequests.forEach(request => {
+                const user = request.fromUser;
+                if (!user) return;
+                
+                const item = document.createElement('div');
+                item.className = 'friend-request-item';
+                item.innerHTML = `
+                    <div class="friend-info">
+                        <div class="friend-avatar" style="background: ${stringToColor(user.username)};">
+                            ${getAvatarText(user.fullName || user.username)}
+                        </div>
+                        <div>
+                            <strong>${user.fullName || user.username}</strong>
+                            <div style="font-size: 12px; color: #65676b;">Friend Request</div>
+                        </div>
+                    </div>
+                    <div class="friend-actions">
+                        <button class="friend-btn accept-btn" onclick="acceptFriendRequest('${request.id}')">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="friend-btn reject-btn" onclick="rejectFriendRequest('${request.id}')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        async function sendFriendRequest(userId) {
+            try {
+                await db.sendFriendRequest(currentUser.id, userId);
+                showNotification('Friend request sent!', 'success');
+                
+                // Notify the user
+                await db.createNotification({
+                    userId: userId,
+                    type: 'friend_request',
+                    title: 'New friend request',
+                    message: `${currentUser.fullName || currentUser.username} sent you a friend request`,
+                    link: '#friends'
+                });
+                
+            } catch (error) {
+                console.error('Error sending friend request:', error);
+                showNotification(error.message || 'Failed to send friend request', 'error');
+            }
+        }
+
+        async function acceptFriendRequest(requestId) {
+            try {
+                await db.acceptFriendRequest(requestId, currentUser.id);
+                
+                // Remove from local list
+                friendRequests = friendRequests.filter(req => req.id !== requestId);
+                updateFriendRequestUI();
+                
+                // Reload friends
+                await loadFriends();
+                
+                showNotification('Friend request accepted!', 'success');
+                
+            } catch (error) {
+                console.error('Error accepting friend request:', error);
+                showNotification('Failed to accept friend request', 'error');
+            }
+        }
+
+        async function rejectFriendRequest(requestId) {
+            try {
+                await db.rejectFriendRequest(requestId);
+                
+                // Remove from local list
+                friendRequests = friendRequests.filter(req => req.id !== requestId);
+                updateFriendRequestUI();
+                
+                showNotification('Friend request rejected', 'info');
+                
+            } catch (error) {
+                console.error('Error rejecting friend request:', error);
+            }
+        }
+
+        async function loadFriends() {
+            try {
+                friends = await db.getFriends(currentUser.id);
+                updateFriendsUI();
+            } catch (error) {
+                console.error('Error loading friends:', error);
+            }
+        }
+
+        function updateFriendsUI() {
+            const onlineList = document.getElementById('onlineFriendsList');
+            const friendsList = document.getElementById('friendsList');
+            
+            // Update friends count in profile
+            document.getElementById('modalFriendsCount').textContent = friends.length;
+            
+            // Update online friends (simulate some online)
+            const onlineFriends = friends.slice(0, Math.min(3, friends.length));
+            
+            if (onlineFriends.length === 0) {
+                onlineList.innerHTML = '<p style="text-align: center; color: #65676b; padding: 10px;">No friends online</p>';
+            } else {
+                onlineList.innerHTML = '';
+                onlineFriends.forEach(friend => {
+                    const item = document.createElement('div');
+                    item.className = 'friend-list-item';
+                    item.style.background = 'transparent';
+                    item.style.padding = '8px';
+                    item.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 10px; position: relative;">
+                            <div class="friend-avatar" style="width: 32px; height: 32px; background: ${stringToColor(friend.username)};">
+                                ${getAvatarText(friend.fullName || friend.username)}
+                            </div>
+                            <span>${friend.fullName || friend.username}</span>
+                            <span class="online-status"></span>
+                        </div>
+                    `;
+                    onlineList.appendChild(item);
+                });
+            }
+            
+            // Update friends modal list
+            if (friendsList) {
+                if (friends.length === 0) {
+                    friendsList.innerHTML = '<p style="text-align: center; color: #65676b; padding: 20px;">No friends yet</p>';
+                } else {
+                    friendsList.innerHTML = '';
+                    friends.forEach(friend => {
+                        const item = document.createElement('div');
+                        item.className = 'friend-list-item';
+                        item.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="friend-avatar">
+                                    ${getAvatarText(friend.fullName || friend.username)}
+                                </div>
+                                <span>${friend.fullName || friend.username}</span>
+                            </div>
+                            <button class="action-btn" onclick="messageFriend('${friend.id}')">
+                                <i class="fas fa-comment"></i> Message
+                            </button>
+                        `;
+                        friendsList.appendChild(item);
+                    });
+                }
+            }
+        }
+
+        // ============ NOTIFICATION SYSTEM ============
+        async function loadNotifications() {
+            try {
+                notifications = await db.getNotifications(currentUser.id);
+                updateNotificationUI();
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+
+        function updateNotificationUI() {
+            const badge = document.getElementById('notificationBadge');
+            const unreadCount = notifications.filter(n => !n.read).length;
+            
+            if (unreadCount === 0) {
+                badge.style.display = 'none';
+            } else {
+                badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+                badge.style.display = 'flex';
+            }
+        }
+
+        function showNotifications() {
+            if (notifications.length === 0) {
+                showNotification('No new notifications', 'info');
+                return;
+            }
+            
+            let notificationList = 'Recent Notifications:\n\n';
+            notifications.slice(0, 5).forEach(notif => {
+                const time = getTimeAgo(notif.timestamp);
+                notificationList += `• ${notif.message} (${time})\n`;
+            });
+            
+            alert(notificationList);
+            
+            // Mark as read
+            notifications.forEach(async notif => {
+                if (!notif.read) {
+                    try {
+                        await db.markNotificationAsRead(notif.id);
+                        notif.read = true;
+                    } catch (error) {
+                        console.error('Error marking notification as read:', error);
+                    }
+                }
+            });
+            
+            updateNotificationUI();
+        }
+
+        // ============ MESSAGING SYSTEM ============
+        async function messageFriend(friendId) {
+            const friend = friends.find(f => f.id === friendId);
+            if (!friend) return;
+            
+            const message = prompt(`Message to ${friend.fullName || friend.username}:`);
+            if (!message) return;
+            
+            try {
+                const conversationId = [currentUser.id, friendId].sort().join('_');
+                
+                await db.sendMessage({
+                    conversationId,
+                    senderId: currentUser.id,
+                    receiverId: friendId,
+                    message,
+                    senderName: currentUser.fullName || currentUser.username
+                });
+                
+                // Notify friend
+                await db.createNotification({
+                    userId: friendId,
+                    type: 'new_message',
+                    title: 'New message',
+                    message: `${currentUser.fullName || currentUser.username} sent you a message`,
+                    link: '#messages'
+                });
+                
+                showNotification('Message sent!', 'success');
+                
+            } catch (error) {
+                console.error('Error sending message:', error);
+                showNotification('Failed to send message', 'error');
+            }
+        }
+
+        // ============ PROFILE FUNCTIONS ============
+        function showProfile() {
+            document.getElementById('profileModal').classList.add('show');
+            closeUserMenu();
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('show');
+        }
+
+        function showFriendsModal() {
+            loadFriends(); // Refresh friends list
+            document.getElementById('friendsModal').classList.add('show');
+        }
+
+        function closeFriendsModal() {
+            document.getElementById('friendsModal').classList.remove('show');
+        }
+
+        function showSettings() {
+            document.getElementById('settingsModal').classList.add('show');
+            closeUserMenu();
+            
+            // Load current settings
+            if (currentUser?.settings) {
+                document.getElementById('notifyLikes').checked = currentUser.settings.notifyLikes !== false;
+                document.getElementById('notifyComments').checked = currentUser.settings.notifyComments !== false;
+                document.getElementById('notifyFriendRequests').checked = currentUser.settings.notifyFriendRequests !== false;
+                document.getElementById('privacySetting').value = currentUser.settings.privacy || 'friends';
+            }
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.remove('show');
+        }
+
+        async function saveSettings() {
+            try {
+                const settings = {
+                    darkMode: isDarkMode,
+                    notifyLikes: document.getElementById('notifyLikes').checked,
+                    notifyComments: document.getElementById('notifyComments').checked,
+                    notifyFriendRequests: document.getElementById('notifyFriendRequests').checked,
+                    privacy: document.getElementById('privacySetting').value
+                };
+                
+                await db.updateUser(currentUser.id, { settings });
+                currentUser.settings = settings;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                showNotification('Settings saved!', 'success');
+                closeSettingsModal();
+                
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                showNotification('Failed to save settings', 'error');
+            }
+        }
+
+        // ============ FILE UPLOAD ============
+        let currentFileData = null;
+        let currentFileType = null;
+
         function openFilePicker(type) {
             const input = document.getElementById('fileInput');
             input.accept = type === 'image' ? 'image/*' : 
-                          type === 'video' ? 'video/*' : 
-                          type === 'audio' ? 'audio/*' : '*/*';
-            input.click();
-        }
-
-        function openModalFilePicker(type) {
-            const input = document.getElementById('modalFileInput');
-            input.accept = type === 'image' ? 'image/*' : 
-                          type === 'video' ? 'video/*' : 
-                          type === 'audio' ? 'audio/*' : '*/*';
+                          type === 'video' ? 'video/*' : '*/*';
             input.click();
         }
 
@@ -1121,701 +2782,295 @@
             reader.onload = function(e) {
                 currentFileData = e.target.result;
                 currentFileType = file.type.startsWith('image') ? 'image' : 
-                                 file.type.startsWith('video') ? 'video' : 'audio';
+                                 file.type.startsWith('video') ? 'video' : null;
                 
                 // Auto-create post with file
-                if (currentFileData) {
-                    document.getElementById('postText').focus();
-                }
+                document.getElementById('postText').focus();
+                showNotification('File ready to post!', 'success');
             };
             reader.readAsDataURL(file);
-        }
-
-        function handleModalFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                currentFileData = e.target.result;
-                currentFileType = file.type.startsWith('image') ? 'image' : 
-                                 file.type.startsWith('video') ? 'video' : 'audio';
-                
-                // Show preview
-                const preview = document.getElementById('filePreview');
-                if (currentFileType === 'image') {
-                    preview.innerHTML = `
-                        <img src="${currentFileData}" alt="Preview" style="width: 100%; max-height: 300px; object-fit: contain; border-radius: 8px;">
-                        <button onclick="clearFilePreview()" style="margin-top: 10px; background: #f02849; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
-                            Remove
-                        </button>
-                    `;
-                } else if (currentFileType === 'video') {
-                    preview.innerHTML = `
-                        <video controls style="width: 100%; max-height: 300px; border-radius: 8px;">
-                            <source src="${currentFileData}" type="${file.type}">
-                        </video>
-                        <button onclick="clearFilePreview()" style="margin-top: 10px; background: #f02849; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
-                            Remove
-                        </button>
-                    `;
-                } else {
-                    preview.innerHTML = `
-                        <div style="background: #f0f2f5; padding: 15px; border-radius: 8px; text-align: center;">
-                            <i class="fas fa-music fa-2x" style="color: #8a3ab9;"></i>
-                            <p style="margin-top: 10px;">${file.name}</p>
-                            <button onclick="clearFilePreview()" style="margin-top: 10px; background: #f02849; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
-                                Remove
-                            </button>
-                        </div>
-                    `;
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearFilePreview() {
-            document.getElementById('filePreview').innerHTML = '';
-            currentFileData = null;
-            currentFileType = null;
-            document.getElementById('modalFileInput').value = '';
-        }
-
-        // ============ INTERACTION FUNCTIONS ============
-        function likePost(postId) {
-            const post = posts.find(p => p.id === postId);
-            if (post) {
-                if (post.liked) {
-                    post.likes--;
-                    post.liked = false;
-                } else {
-                    post.likes++;
-                    post.liked = true;
-                    addNotification(`${post.username || 'Someone'}'s post was liked`);
-                }
-                savePosts();
-                loadPosts();
-            }
-        }
-
-        function toggleComments(postId) {
-            const commentsSection = document.getElementById(`comments-${postId}`);
-            if (commentsSection.style.display === 'none') {
-                commentsSection.style.display = 'block';
-            } else {
-                commentsSection.style.display = 'none';
-            }
-        }
-
-        function addComment(postId) {
-            const input = document.getElementById(`comment-input-${postId}`);
-            const commentText = input.value.trim();
-            
-            if (!commentText) return;
-            
-            const post = posts.find(p => p.id === postId);
-            if (post) {
-                if (!post.comments) post.comments = [];
-                
-                post.comments.push({
-                    username: username,
-                    text: commentText,
-                    timestamp: new Date().toISOString()
-                });
-                
-                savePosts();
-                loadPosts();
-                
-                // Show comments section
-                document.getElementById(`comments-${postId}`).style.display = 'block';
-                input.value = '';
-                
-                addNotification(`${username} commented on your post`);
-            }
-        }
-
-        function sharePost(postId) {
-            const post = posts.find(p => p.id === postId);
-            if (post) {
-                post.shares = (post.shares || 0) + 1;
-                savePosts();
-                loadPosts();
-                
-                showNotification('Post shared successfully!');
-                addNotification(`${username} shared your post`);
-            }
-        }
-
-        function savePost(postId) {
-            const post = posts.find(p => p.id === postId);
-            if (post) {
-                post.saved = !post.saved;
-                savePosts();
-                loadPosts();
-                
-                showNotification(post.saved ? 'Post saved!' : 'Post unsaved!');
-            }
-        }
-
-        function enlargeMedia(postId) {
-            const post = posts.find(p => p.id === postId);
-            if (post && post.mediaData) {
-                const modal = document.createElement('div');
-                modal.style.cssText = `
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    background: rgba(0,0,0,0.9);
-                    z-index: 3000;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                `;
-                
-                modal.innerHTML = `
-                    <div style="position: relative; max-width: 90%; max-height: 90%;">
-                        ${post.mediaType === 'image' ? 
-                            `<img src="${post.mediaData}" style="max-width: 100%; max-height: 90vh;">` : 
-                          post.mediaType === 'video' ?
-                            `<video controls autoplay style="max-width: 100%; max-height: 90vh;">
-                                <source src="${post.mediaData}" type="video/mp4">
-                            </video>` : ''}
-                        <button onclick="this.parentElement.parentElement.remove()" 
-                                style="position: absolute; top: -40px; right: 0; background: none; border: none; color: white; font-size: 30px; cursor: pointer;">
-                            &times;
-                        </button>
-                    </div>
-                `;
-                
-                document.body.appendChild(modal);
-                
-                // Close on click outside
-                modal.addEventListener('click', function(e) {
-                    if (e.target === modal) {
-                        modal.remove();
-                    }
-                });
-            }
-        }
-
-        // ============ MODAL FUNCTIONS ============
-        function showCreatePostModal() {
-            document.getElementById('createPostModal').style.display = 'flex';
-            document.getElementById('modalPostText').focus();
-        }
-
-        function closeCreatePostModal() {
-            document.getElementById('createPostModal').style.display = 'none';
-            clearFilePreview();
-            document.getElementById('modalPostText').value = '';
-            document.getElementById('schedulePost').checked = false;
-            document.getElementById('scheduleTime').style.display = 'none';
-        }
-
-        // Toggle schedule time input
-        document.getElementById('schedulePost').addEventListener('change', function() {
-            document.getElementById('scheduleTime').style.display = this.checked ? 'block' : 'none';
-            
-            // Set min date/time to now
-            const now = new Date();
-            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-            document.getElementById('postScheduleTime').min = localDateTime;
-        });
-
-        // ============ LIVE STREAM FUNCTIONS ============
-        function toggleLiveStream() {
-            const streamSection = document.getElementById('liveStreamSection');
-            if (streamSection.style.display === 'none') {
-                streamSection.style.display = 'block';
-                streamSection.scrollIntoView({ behavior: 'smooth' });
-            } else {
-                streamSection.style.display = 'none';
-            }
-        }
-
-        function startStream() {
-            if (!isStreaming) {
-                isStreaming = true;
-                document.querySelector('.stream-start').disabled = true;
-                document.querySelector('.stream-stop').disabled = false;
-                
-                const streamPreview = document.getElementById('streamPreview');
-                streamPreview.innerHTML = `
-                    <div style="text-align: center; color: white;">
-                        <i class="fas fa-broadcast-tower fa-3x" style="color: #f02849; margin-bottom: 10px;"></i>
-                        <h3>Streaming Live Now</h3>
-                        <p>${username}'s Live Stream</p>
-                        <p style="font-size: 12px; margin-top: 10px;">Viewers: ${Math.floor(Math.random() * 100) + 1}</p>
-                    </div>
-                `;
-                streamPreview.style.background = '#000';
-                
-                showNotification('Live stream started!');
-                
-                // Simulate new viewers joining
-                setInterval(() => {
-                    if (isStreaming) {
-                        const viewerCount = Math.floor(Math.random() * 10);
-                        if (viewerCount > 5) {
-                            addNotification(`${viewerCount} new viewers joined your stream`);
-                        }
-                    }
-                }, 15000);
-            }
-        }
-
-        function stopStream() {
-            if (isStreaming) {
-                isStreaming = false;
-                document.querySelector('.stream-start').disabled = false;
-                document.querySelector('.stream-stop').disabled = true;
-                
-                const streamPreview = document.getElementById('streamPreview');
-                streamPreview.innerHTML = `
-                    <div style="text-align: center;">
-                        <i class="fas fa-video fa-3x" style="margin-bottom: 10px;"></i>
-                        <p>Stream preview will appear here</p>
-                    </div>
-                `;
-                streamPreview.style.background = '#000';
-                
-                showNotification('Live stream ended');
-            }
         }
 
         // ============ UTILITY FUNCTIONS ============
-        function formatTimeAgo(timestamp) {
+        function getTimeAgo(timestamp) {
             const now = new Date();
-            const postTime = new Date(timestamp);
-            const diffInSeconds = Math.floor((now - postTime) / 1000);
+            const date = new Date(timestamp);
+            const diff = Math.floor((now - date) / 1000);
             
-            if (diffInSeconds < 60) return 'Just now';
-            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
-            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
-            if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)}d ago`;
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+            if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
             
-            return postTime.toLocaleDateString();
+            return date.toLocaleDateString();
         }
 
-        function savePosts() {
-            localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
-            updateStats();
+        function stringToColor(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            
+            const colors = [
+                '#1877f2', '#45bd62', '#f02849', '#f7b928', 
+                '#8a3ab9', '#ff7a00', '#00a400', '#ff0080'
+            ];
+            
+            return colors[Math.abs(hash) % colors.length];
         }
 
-        function updateStats() {
-            document.getElementById('totalPosts').textContent = posts.length;
-            document.getElementById('liveStreams').textContent = isStreaming ? '4' : '3';
-        }
-
-        function showNotification(message) {
-            const notification = document.getElementById('notification');
-            document.getElementById('notificationText').textContent = message;
-            notification.style.display = 'flex';
+        function showNotification(message, type = 'info') {
+            const toast = document.getElementById('notificationToast');
+            const messageEl = document.getElementById('notificationMessage');
+            
+            // Set color based on type
+            let backgroundColor = 'var(--primary-color)';
+            if (type === 'error') backgroundColor = 'var(--danger-color)';
+            if (type === 'success') backgroundColor = 'var(--secondary-color)';
+            if (type === 'warning') backgroundColor = 'var(--warning-color)';
+            
+            toast.style.background = backgroundColor;
+            messageEl.textContent = message;
+            toast.style.display = 'flex';
             
             setTimeout(() => {
-                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                toast.style.animation = 'slideOutRight 0.3s ease-out';
                 setTimeout(() => {
-                    notification.style.display = 'none';
-                    notification.style.animation = 'slideInRight 0.3s ease-out';
+                    toast.style.display = 'none';
+                    toast.style.animation = 'slideInRight 0.3s ease-out';
                 }, 300);
             }, 3000);
         }
 
-        function addNotification(message) {
-            notifications.unshift({
-                id: Date.now().toString(),
-                message: message,
-                timestamp: new Date().toISOString(),
-                read: false
-            });
-            
-            localStorage.setItem('notifications', JSON.stringify(notifications));
-            updateNotificationCount();
+        function showError(message) {
+            showNotification(message, 'error');
         }
 
-        function updateNotificationCount() {
-            const unreadCount = notifications.filter(n => !n.read).length;
-            const badge = document.getElementById('notificationCount');
-            
-            if (unreadCount > 0) {
-                badge.textContent = unreadCount;
-                badge.style.display = 'inline';
+        function toggleDarkMode(force = null) {
+            if (force !== null) {
+                isDarkMode = force;
             } else {
-                badge.style.display = 'none';
+                isDarkMode = !isDarkMode;
+            }
+            
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            document.getElementById('darkModeText').textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+            
+            // Save preference
+            if (currentUser) {
+                currentUser.settings = currentUser.settings || {};
+                currentUser.settings.darkMode = isDarkMode;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update in database
+                if (db && currentUser.id) {
+                    db.updateUser(currentUser.id, { 
+                        settings: currentUser.settings 
+                    }).catch(console.error);
+                }
             }
         }
 
-        function showNotifications() {
-            let notificationList = 'Unread Notifications:\n\n';
-            notifications.filter(n => !n.read).slice(0, 5).forEach(n => {
-                notificationList += `• ${n.message}\n`;
-            });
-            
-            if (notificationList === 'Unread Notifications:\n\n') {
-                notificationList = 'No new notifications';
-            }
-            
-            alert(notificationList);
-            
-            // Mark as read
-            notifications.forEach(n => n.read = true);
-            localStorage.setItem('notifications', JSON.stringify(notifications));
-            updateNotificationCount();
+        // ============ FORGOT PASSWORD ============
+        function showForgotPassword() {
+            document.getElementById('forgotPasswordModal').classList.add('show');
         }
 
-        // ============ SEARCH FUNCTIONS ============
-        function searchPosts() {
-            const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            if (!query) {
-                loadPosts();
+        function closeForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.remove('show');
+        }
+
+        function resetPassword() {
+            const email = document.getElementById('resetEmail').value;
+            
+            if (!isValidEmail(email)) {
+                showNotification('Please enter a valid email', 'error');
                 return;
             }
             
-            const filteredPosts = posts.filter(post => 
-                post.text.toLowerCase().includes(query) ||
-                (post.username && post.username.toLowerCase().includes(query))
-            );
-            
-            const container = document.getElementById('postsContainer');
-            container.innerHTML = '';
-            
-            if (filteredPosts.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
-                        <i class="fas fa-search fa-3x" style="color: #65676b; margin-bottom: 20px;"></i>
-                        <h3>No posts found</h3>
-                        <p>Try different keywords or create a new post!</p>
-                    </div>
-                `;
-            } else {
-                filteredPosts.forEach(post => {
-                    const postElement = createPostElement(post);
-                    container.appendChild(postElement);
-                });
-            }
+            // In a real app, you would send a reset email
+            showNotification(`Password reset link sent to ${email}`, 'success');
+            closeForgotPasswordModal();
         }
 
-        function searchTrending(tag) {
-            document.getElementById('searchInput').value = tag;
-            searchPosts();
-        }
-
-        // ============ SECTION FUNCTIONS ============
-        function showSection(section) {
-            const feed = document.getElementById('mainFeed');
-            const liveSection = document.getElementById('liveStreamSection');
+        // ============ EVENT LISTENERS ============
+        function setupEventListeners() {
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.user-menu')) {
+                    closeAllDropdowns();
+                }
+            });
             
-            if (section === 'feed') {
-                liveSection.style.display = 'none';
-                document.querySelector('.create-post-card').style.display = 'block';
-                loadPosts();
-            } else if (section === 'live') {
-                liveSection.style.display = 'block';
-                document.querySelector('.create-post-card').style.display = 'none';
-                feed.scrollTop = 0;
-            } else if (section === 'videos') {
-                // Filter to show only video posts
-                const videoPosts = posts.filter(p => p.mediaType === 'video');
-                const container = document.getElementById('postsContainer');
-                container.innerHTML = '';
-                
-                if (videoPosts.length === 0) {
-                    container.innerHTML = `
-                        <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
-                            <i class="fas fa-video fa-3x" style="color: #65676b; margin-bottom: 20px;"></i>
-                            <h3>No videos yet</h3>
-                            <p>Upload your first video!</p>
-                        </div>
-                    `;
-                } else {
-                    videoPosts.forEach(post => {
-                        const postElement = createPostElement(post);
-                        container.appendChild(postElement);
+            // Close modals when clicking outside
+            document.addEventListener('click', (event) => {
+                if (event.target.classList.contains('modal')) {
+                    event.target.classList.remove('show');
+                }
+            });
+            
+            // Escape key closes modals and dropdowns
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeAllDropdowns();
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.classList.remove('show');
                     });
                 }
-                
-                liveSection.style.display = 'none';
-                document.querySelector('.create-post-card').style.display = 'block';
-            }
-            
-            // Update active nav
-            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
-            event.target.classList.add('active');
-        }
-
-        // ============ USER FUNCTIONS ============
-        function changeUsername() {
-            const newUsername = prompt('Enter your new username:', username);
-            if (newUsername && newUsername.trim()) {
-                username = newUsername.trim();
-                localStorage.setItem('username', username);
-                document.getElementById('username').textContent = username;
-                document.getElementById('userAvatar').textContent = username.charAt(0);
-                
-                // Update posts with new username
-                posts.forEach(post => {
-                    if (post.username === localStorage.getItem('oldUsername') || post.username === 'John Doe') {
-                        post.username = username;
-                    }
-                });
-                localStorage.setItem('oldUsername', username);
-                savePosts();
-                
-                showNotification('Username updated!');
-            }
-        }
-
-        function toggleUserMenu() {
-            const menu = confirm(`Logged in as: ${username}\n\nOptions:\n1. Change Username\n2. Clear All Posts\n3. Export Data\n4. Toggle Dark Mode\n\nChoose an option number or Cancel to dismiss.`);
-            
-            if (menu === true) {
-                const option = prompt('Enter option number (1-4):');
-                if (option === '1') changeUsername();
-                if (option === '2') clearAllPosts();
-                if (option === '3') exportPosts();
-                if (option === '4') toggleDarkMode();
-            }
-        }
-
-        // ============ DATA MANAGEMENT ============
-        function clearAllPosts() {
-            if (confirm('Are you sure you want to delete all posts? This cannot be undone.')) {
-                posts = [];
-                savePosts();
-                loadPosts();
-                showNotification('All posts cleared');
-            }
-        }
-
-        function exportPosts() {
-            const dataStr = JSON.stringify(posts, null, 2);
-            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-            
-            const exportFileDefaultName = `socialconnect-posts-${new Date().toISOString().split('T')[0]}.json`;
-            
-            const linkElement = document.createElement('a');
-            linkElement.setAttribute('href', dataUri);
-            linkElement.setAttribute('download', exportFileDefaultName);
-            linkElement.click();
-            
-            showNotification('Posts exported successfully!');
-        }
-
-        function toggleDarkMode() {
-            darkMode = !darkMode;
-            localStorage.setItem('darkMode', darkMode.toString());
-            
-            if (darkMode) {
-                enableDarkMode();
-            } else {
-                disableDarkMode();
-            }
-            
-            showNotification(`Dark mode ${darkMode ? 'enabled' : 'disabled'}`);
-        }
-
-        function enableDarkMode() {
-            document.body.style.backgroundColor = '#18191a';
-            document.body.style.color = '#e4e6eb';
-            
-            // Update all white backgrounds
-            const elements = document.querySelectorAll('.sidebar, .create-post-card, .post-card, .modal-content, .live-stream-container');
-            elements.forEach(el => {
-                el.style.backgroundColor = '#242526';
-                el.style.color = '#e4e6eb';
             });
             
-            // Update inputs
-            const inputs = document.querySelectorAll('input, textarea');
-            inputs.forEach(input => {
-                input.style.backgroundColor = '#3a3b3c';
-                input.style.color = '#e4e6eb';
-                input.style.borderColor = '#3a3b3c';
-            });
-        }
-
-        function disableDarkMode() {
-            document.body.style.backgroundColor = '#f0f2f5';
-            document.body.style.color = '#1c1e21';
-            
-            const elements = document.querySelectorAll('.sidebar, .create-post-card, .post-card, .modal-content, .live-stream-container');
-            elements.forEach(el => {
-                el.style.backgroundColor = 'white';
-                el.style.color = '#1c1e21';
-            });
-            
-            const inputs = document.querySelectorAll('input, textarea');
-            inputs.forEach(input => {
-                input.style.backgroundColor = '#f0f2f5';
-                input.style.color = '#1c1e21';
-                input.style.borderColor = '#ddd';
-            });
-        }
-
-        // ============ SCHEDULED POSTS ============
-        function checkScheduledPosts() {
-            const now = new Date();
-            let newPostsAdded = false;
-            
-            for (let i = scheduledPosts.length - 1; i >= 0; i--) {
-                const post = scheduledPosts[i];
-                const postTime = new Date(post.timestamp);
-                
-                if (postTime <= now) {
-                    // Time to post!
-                    post.timestamp = now.toISOString();
-                    posts.unshift(post);
-                    scheduledPosts.splice(i, 1);
-                    newPostsAdded = true;
-                    
-                    addNotification(`Scheduled post published: "${post.text.substring(0, 50)}..."`);
-                }
-            }
-            
-            if (newPostsAdded) {
-                savePosts();
-                localStorage.setItem('scheduledPosts', JSON.stringify(scheduledPosts));
-                loadPosts();
-            }
-        }
-
-        // ============ SIMULATION FUNCTIONS ============
-        function simulateRealTimeUpdate() {
-            // Simulate occasional likes and comments from other users
-            if (posts.length > 0 && Math.random() > 0.7) {
-                const randomPost = posts[Math.floor(Math.random() * posts.length)];
-                if (!randomPost.liked && Math.random() > 0.5) {
-                    randomPost.likes++;
-                    savePosts();
-                    loadPosts();
-                    
-                    if (Math.random() > 0.8) {
-                        addNotification(`${randomPost.username || 'Someone'}'s post got a new like`);
+            // Search functionality
+            document.getElementById('searchInput')?.addEventListener('keypress', (event) => {
+                if (event.key === 'Enter') {
+                    const query = event.target.value.trim();
+                    if (query) {
+                        showNotification(`Searching for "${query}"...`, 'info');
+                        // In a full app, you would implement search
                     }
                 }
-            }
+            });
         }
 
-        function simulateNewPostFromOthers() {
-            const otherUsers = ['Alice Johnson', 'Bob Smith', 'Charlie Brown', 'Diana Prince', 'Ethan Hunt'];
-            const randomUser = otherUsers[Math.floor(Math.random() * otherUsers.length)];
+        // ============ LOAD USER DATA ============
+        async function loadUserData() {
+            if (!currentUser) return;
             
-            if (Math.random() > 0.5) {
-                const newPost = {
-                    id: (Date.now() + Math.random()).toString(),
-                    text: getRandomPostText(),
-                    username: randomUser,
-                    timestamp: new Date().toISOString(),
-                    likes: Math.floor(Math.random() * 10),
-                    liked: false,
-                    comments: Math.random() > 0.7 ? [{
-                        username: otherUsers[Math.floor(Math.random() * otherUsers.length)],
-                        text: getRandomComment(),
-                        timestamp: new Date(Date.now() - Math.random() * 3600000).toISOString()
-                    }] : [],
-                    shares: Math.floor(Math.random() * 5),
-                    saved: false
-                };
-                
-                posts.unshift(newPost);
-                savePosts();
-                loadPosts();
-                
-                addNotification(`${randomUser} just posted: "${newPost.text.substring(0, 30)}..."`);
-            }
+            updateUserUI();
+            
+            // Load all data in parallel
+            await Promise.all([
+                loadPosts(),
+                loadFriendRequests(),
+                loadFriends(),
+                loadNotifications()
+            ]);
+            
+            // Simulate real-time updates
+            simulateRealTimeUpdates();
+        }
+
+        // ============ REAL-TIME SIMULATION ============
+        function simulateRealTimeUpdates() {
+            // Simulate new posts from friends
+            setInterval(async () => {
+                if (Math.random() > 0.7 && currentUser) { // 30% chance
+                    try {
+                        // Get a random friend
+                        if (friends.length > 0) {
+                            const randomFriend = friends[Math.floor(Math.random() * friends.length)];
+                            
+                            // Simulate post from friend
+                            const postData = {
+                                userId: randomFriend.id,
+                                text: getRandomPostText(),
+                                userName: randomFriend.fullName || randomFriend.username,
+                                timestamp: new Date().toISOString()
+                            };
+                            
+                            await db.createPost(postData);
+                            await loadPosts();
+                            
+                            // Create notification
+                            await db.createNotification({
+                                userId: currentUser.id,
+                                type: 'new_post',
+                                title: 'New post from friend',
+                                message: `${randomFriend.fullName || randomFriend.username} posted something new`,
+                                link: '#feed'
+                            });
+                            
+                            updateNotificationUI();
+                        }
+                    } catch (error) {
+                        console.error('Error simulating post:', error);
+                    }
+                }
+            }, 30000); // Every 30 seconds
+            
+            // Simulate friend requests
+            setInterval(async () => {
+                if (Math.random() > 0.8 && currentUser) { // 20% chance
+                    try {
+                        // Create a mock user
+                        const mockUsers = [
+                            { id: 'mock1', fullName: 'Alex Johnson', username: 'alexj' },
+                            { id: 'mock2', fullName: 'Taylor Smith', username: 'taylors' },
+                            { id: 'mock3', fullName: 'Morgan Lee', username: 'morganl' }
+                        ];
+                        
+                        const mockUser = mockUsers[Math.floor(Math.random() * mockUsers.length)];
+                        
+                        await db.sendFriendRequest(mockUser.id, currentUser.id);
+                        await loadFriendRequests();
+                        
+                    } catch (error) {
+                        // Ignore duplicate request errors
+                    }
+                }
+            }, 45000); // Every 45 seconds
         }
 
         function getRandomPostText() {
             const posts = [
-                "Just had the most amazing coffee! ☕",
-                "Working on my new project, excited to share soon!",
-                "Beautiful sunset today! 🌅",
-                "Learning new things every day! #NeverStopLearning",
-                "Just finished my morning workout! 💪",
-                "Can't wait for the weekend!",
-                "Working from home today, productivity level: 100%",
-                "Just read an amazing book, highly recommend!",
-                "The future is digital! #TechTrends",
-                "Creating content that matters! 📱"
+                "Just finished an amazing workout! 💪",
+                "Beautiful day outside! ☀️",
+                "Working on something exciting! Stay tuned!",
+                "Just read a great book! 📚",
+                "Coffee is life! ☕",
+                "Weekend vibes! 🎉",
+                "Learning new things every day!",
+                "Grateful for good friends and family! ❤️",
+                "The future is digital! 🌐",
+                "Just watched an amazing movie! 🎬"
             ];
             return posts[Math.floor(Math.random() * posts.length)];
         }
 
-        function getRandomComment() {
-            const comments = [
-                "Great post!",
-                "I totally agree!",
-                "Thanks for sharing!",
-                "This is amazing!",
-                "Keep up the good work!",
-                "Nice!",
-                "Well said!",
-                "Interesting perspective!",
-                "Love this!",
-                "So true!"
-            ];
-            return comments[Math.floor(Math.random() * comments.length)];
-        }
-
-        function createInitialPosts() {
-            const initialPosts = [
-                {
-                    id: '1',
-                    text: "Welcome to SocialConnect! Share your ideas, photos, and videos with the world! 🚀",
-                    username: "Admin",
-                    timestamp: new Date(Date.now() - 3600000).toISOString(),
-                    likes: 42,
-                    liked: false,
-                    comments: [
-                        { username: "Jane", text: "Great platform!", timestamp: new Date(Date.now() - 1800000).toISOString() },
-                        { username: "Mike", text: "Excited to be here!", timestamp: new Date(Date.now() - 900000).toISOString() }
-                    ],
-                    shares: 5,
-                    saved: false
-                },
-                {
-                    id: '2',
-                    text: "Just uploaded my first video tutorial! Check it out! #WebDevelopment",
-                    username: "Sarah Wilson",
-                    timestamp: new Date(Date.now() - 7200000).toISOString(),
-                    mediaType: 'video',
-                    mediaData: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-                    likes: 28,
-                    liked: false,
-                    comments: [
-                        { username: "John", text: "Awesome tutorial!", timestamp: new Date(Date.now() - 3600000).toISOString() }
-                    ],
-                    shares: 3,
-                    saved: false
-                },
-                {
-                    id: '3',
-                    text: "Morning view from my home office! 🌄",
-                    username: "Mike Johnson",
-                    timestamp: new Date(Date.now() - 10800000).toISOString(),
-                    mediaType: 'image',
-                    mediaData: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
-                    likes: 56,
-                    liked: true,
-                    comments: [],
-                    shares: 7,
-                    saved: true
+        // ============ INITIAL DEMO DATA ============
+        async function createDemoData() {
+            // Check if we need to create demo users
+            try {
+                const demoUsers = [
+                    {
+                        fullName: "John Doe",
+                        username: "johndoe",
+                        email: "john@example.com",
+                        phone: "1234567890",
+                        password: "password123"
+                    },
+                    {
+                        fullName: "Jane Smith",
+                        username: "janesmith",
+                        email: "jane@example.com",
+                        phone: "0987654321",
+                        password: "password123"
+                    },
+                    {
+                        fullName: "Bob Johnson",
+                        username: "bobj",
+                        email: "bob@example.com",
+                        phone: "5551234567",
+                        password: "password123"
+                    }
+                ];
+                
+                for (let userData of demoUsers) {
+                    try {
+                        await db.getUserByEmailOrPhone(userData.email);
+                    } catch (error) {
+                        // User doesn't exist, create them
+                        await db.createUser(userData);
+                    }
                 }
-            ];
-            
-            posts.push(...initialPosts);
-            savePosts();
-            loadPosts();
+                
+                console.log('Demo data created');
+            } catch (error) {
+                console.error('Error creating demo data:', error);
+            }
         }
 
-        // Initialize
-        window.onload = function() {
-            document.getElementById('searchInput').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') searchPosts();
-            });
-        };
+        // Create demo data on page load
+        setTimeout(createDemoData, 1000);
     </script>
 </body>
 </html>
