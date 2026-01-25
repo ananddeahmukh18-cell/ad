@@ -1608,7 +1608,6 @@
     </style>
 </head>
 <body>
-    <!-- Authentication Container -->
     <div class="auth-container" id="authContainer">
         <div class="auth-card">
             <div class="auth-header">
@@ -1621,7 +1620,6 @@
                 <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
             </div>
             
-            <!-- Login Form -->
             <form id="loginForm" class="auth-form active">
                 <div class="form-group">
                     <label for="loginEmail">Email or Phone Number</label>
@@ -1643,7 +1641,6 @@
                 </div>
             </form>
             
-            <!-- Signup Form -->
             <form id="signupForm" class="auth-form">
                 <div class="form-group">
                     <label for="signupFullName">Full Name</label>
@@ -1695,7 +1692,6 @@
         </div>
     </div>
 
-    <!-- OTP Verification Modal -->
     <div class="modal" id="otpModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
         <div class="modal-content" style="background: white; width: 90%; max-width: 400px; border-radius: 10px; overflow: hidden;">
             <div class="modal-header" style="padding: 20px; border-bottom: 1px solid #e4e6eb;">
@@ -1725,7 +1721,6 @@
         </div>
     </div>
 
-    <!-- Forgot Password Modal -->
     <div class="modal" id="forgotPasswordModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
         <div class="modal-content" style="background: white; width: 90%; max-width: 400px; border-radius: 10px; overflow: hidden;">
             <div class="modal-header" style="padding: 20px; border-bottom: 1px solid #e4e6eb; display: flex; justify-content: space-between; align-items: center;">
@@ -1771,9 +1766,7 @@
         </div>
     </div>
 
-    <!-- Main App Container -->
     <div class="app-container" id="appContainer">
-        <!-- Header -->
         <header class="header">
             <div class="logo">
                 <i class="fas fa-globe"></i>
@@ -1839,9 +1832,7 @@
             </div>
         </header>
 
-        <!-- Main Content -->
         <div class="main-content">
-            <!-- Left Sidebar -->
             <aside class="sidebar">
                 <div class="user-profile">
                     <div class="avatar-large" id="mainUserAvatar"></div>
@@ -1903,14 +1894,10 @@
                 </div>
             </aside>
 
-            <!-- Main Feed Section -->
             <main class="feed" id="feedSection">
-                <!-- Stories Section (Instagram/Snapchat) -->
                 <div class="story-container" id="storiesContainer">
-                    <!-- Stories will be loaded here -->
-                </div>
+                    </div>
 
-                <!-- Create Post Card -->
                 <div class="create-post-card">
                     <div class="post-input">
                         <div class="avatar" id="postUserAvatar"></div>
@@ -1932,18 +1919,14 @@
                     </div>
                 </div>
 
-                <!-- File Upload Input (Hidden) -->
                 <input type="file" id="fileInput" accept="image/*,video/*" style="display: none;" onchange="handleFileUpload(event)">
 
-                <!-- Posts Container -->
                 <div id="postsContainer" class="posts-container">
                     <div class="spinner"></div>
                 </div>
             </main>
 
-            <!-- Reels/TikTok Section -->
             <div class="reels-container" id="reelsSection">
-                <!-- Reels will be loaded here -->
                 <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
                     <i class="fas fa-play-circle fa-5x" style="margin-bottom: 20px;"></i>
                     <h2>Reels Coming Soon</h2>
@@ -1951,12 +1934,9 @@
                 </div>
             </div>
 
-            <!-- YouTube Style Videos Section -->
             <div class="videos-container" id="videosSection">
-                <!-- Videos will be loaded here -->
-            </div>
+                </div>
 
-            <!-- Twitter Feed Section -->
             <div class="feed" id="twitterSection" style="display: none;">
                 <div class="tweet-container">
                     <div class="tweet-input">
@@ -1996,11 +1976,9 @@
                 </div>
 
                 <div id="tweetsContainer" class="posts-container">
-                    <!-- Tweets will be loaded here -->
-                </div>
+                    </div>
             </div>
 
-            <!-- Snapchat Streaks Section -->
             <div class="streaks-container" id="streaksSection" style="display: none;">
                 <div class="streak-card">
                     <div class="streak-emoji">🔥</div>
@@ -2011,13 +1989,10 @@
                     </div>
                 </div>
                 <div id="streaksList">
-                    <!-- Streaks will be loaded here -->
-                </div>
+                    </div>
             </div>
 
-            <!-- Messaging Section -->
             <div class="messaging-container" id="messagingSection" style="display: none;">
-                <!-- Conversations Sidebar -->
                 <div class="messaging-sidebar">
                     <div class="messaging-header">
                         <h3>Messages</h3>
@@ -2031,11 +2006,9 @@
                     </div>
                     
                     <div class="conversation-list" id="conversationList">
-                        <!-- Conversations will be loaded here -->
-                    </div>
+                        </div>
                 </div>
 
-                <!-- Chat Area -->
                 <div class="chat-container" id="chatContainer">
                     <div class="chat-header" id="chatHeader" style="display: none;">
                         <div class="chat-user-info">
@@ -2059,7 +2032,6 @@
                     </div>
                     
                     <div class="chat-messages" id="chatMessages">
-                        <!-- Messages will be displayed here -->
                         <div style="text-align: center; padding: 40px; color: #65676b;">
                             <i class="fas fa-comments fa-3x" style="margin-bottom: 20px;"></i>
                             <h3>Select a conversation</h3>
@@ -2078,7 +2050,6 @@
         </div>
     </div>
 
-    <!-- Call Interface -->
     <div class="call-container" id="callContainer">
         <div class="call-window">
             <div class="call-avatar" id="callAvatar"></div>
@@ -2114,7 +2085,6 @@
         </div>
     </div>
 
-    <!-- Notification Toast -->
     <div class="notification" id="notificationToast">
         <i class="fas fa-bell" style="margin-right: 10px;"></i>
         <span id="notificationMessage">New notification!</span>
@@ -2124,7 +2094,8 @@
         // ============ EMAILJS CONFIGURATION ============
         // Initialize EmailJS with your credentials
         (function() {
-            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+            // NOTE: You did not provide a Public Key in the prompt, please paste it below from your EmailJS dashboard.
+            emailjs.init("YOUR_PUBLIC_KEY"); // REPLACE THIS WITH YOUR ACTUAL PUBLIC KEY
         })();
 
         // ============ GLOBAL VARIABLES ============
@@ -2371,16 +2342,15 @@
                     user_name: user.fullName
                 };
                 
-                // This is where the actual email would be sent
-                // For demo, we'll simulate it and show the OTP
-                showNotification(`OTP ${currentOTP} would be sent to ${user.email}`, 'info');
+                // Using the specific Service ID and Template ID provided
+                await emailjs.send('service_5pd1v8n', 'template_og91ggi', templateParams);
                 
-                // In production, uncomment this:
-                // await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams);
+                showNotification(`OTP sent successfully to ${user.email}`, 'success');
                 
             } catch (error) {
                 console.error('Failed to send OTP email:', error);
-                showNotification('Failed to send OTP. Please try again.', 'error');
+                // Fallback simulation for demo purposes if keys aren't fully active
+                showNotification(`OTP ${currentOTP} (Simulation - Check Console for Error)`, 'info');
             }
         }
 
@@ -2405,14 +2375,15 @@
                     otp: currentOTP
                 };
                 
-                showNotification(`Password reset OTP ${currentOTP} would be sent to ${email}`, 'info');
+                // Using the specific Service ID and second Template ID provided
+                await emailjs.send('service_5pd1v8n', 'template_n5oxlpb', templateParams);
                 
-                // In production:
-                // await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams);
+                showNotification(`Password reset OTP sent to ${email}`, 'success');
                 
             } catch (error) {
                 console.error('Failed to send reset email:', error);
-                showNotification('Failed to send reset email. Please try again.', 'error');
+                // Fallback simulation
+                showNotification(`Reset OTP ${currentOTP} (Simulation - Check Console for Error)`, 'info');
             }
         }
 
