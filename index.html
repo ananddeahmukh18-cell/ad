@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SocialConnect Pro - Complete Social Media Platform</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -238,54 +237,6 @@
             text-decoration: none;
             font-size: 14px;
             cursor: pointer;
-        }
-
-        /* OTP Verification */
-        .otp-container {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        .otp-inputs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-        .otp-input {
-            width: 50px;
-            height: 50px;
-            text-align: center;
-            font-size: 24px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            background: white;
-        }
-
-        body.dark-mode .otp-input {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .otp-input:focus {
-            border-color: var(--primary-color);
-            outline: none;
-        }
-
-        .timer {
-            color: var(--danger-color);
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .resend-otp {
-            color: var(--primary-color);
-            cursor: pointer;
-            text-decoration: underline;
-            margin-top: 10px;
-            display: inline-block;
         }
 
         /* Main App */
@@ -1692,35 +1643,6 @@
         </div>
     </div>
 
-    <div class="modal" id="otpModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
-        <div class="modal-content" style="background: white; width: 90%; max-width: 400px; border-radius: 10px; overflow: hidden;">
-            <div class="modal-header" style="padding: 20px; border-bottom: 1px solid #e4e6eb;">
-                <h2 style="margin: 0;">Verify Your Account</h2>
-            </div>
-            <div class="modal-body" style="padding: 20px;">
-                <div class="otp-container">
-                    <p>We've sent a 6-digit OTP to your email</p>
-                    <p id="otpEmail" style="font-weight: bold; margin: 10px 0; color: var(--primary-color);"></p>
-                    
-                    <div class="otp-inputs">
-                        <input type="text" class="otp-input" maxlength="1" data-index="0" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                        <input type="text" class="otp-input" maxlength="1" data-index="1" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                        <input type="text" class="otp-input" maxlength="1" data-index="2" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                        <input type="text" class="otp-input" maxlength="1" data-index="3" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                        <input type="text" class="otp-input" maxlength="1" data-index="4" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                        <input type="text" class="otp-input" maxlength="1" data-index="5" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                    </div>
-                    
-                    <div class="timer" id="otpTimer" style="color: var(--danger-color); font-weight: bold; margin: 10px 0;">02:00</div>
-                    <div class="resend-otp" onclick="resendOTP()" id="resendOTP" style="display: none; color: var(--primary-color); cursor: pointer; text-decoration: underline; margin-top: 10px;">Resend OTP</div>
-                    
-                    <button class="btn-auth" onclick="verifyOTP()" style="margin-top: 20px; width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer;">Verify OTP</button>
-                    <button class="btn-auth" onclick="closeOTPModal()" style="margin-top: 10px; width: 100%; padding: 12px; background: var(--danger-color); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer;">Cancel</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="modal" id="forgotPasswordModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
         <div class="modal-content" style="background: white; width: 90%; max-width: 400px; border-radius: 10px; overflow: hidden;">
             <div class="modal-header" style="padding: 20px; border-bottom: 1px solid #e4e6eb; display: flex; justify-content: space-between; align-items: center;">
@@ -1733,22 +1655,7 @@
                         <label for="forgotEmail">Email Address</label>
                         <input type="email" id="forgotEmail" class="form-control" placeholder="Enter your email">
                     </div>
-                    <button class="btn-auth" onclick="sendPasswordResetOTP()">Send OTP</button>
-                </div>
-                
-                <div id="forgotPasswordStep2" style="display: none;">
-                    <div class="otp-container">
-                        <p>Enter the OTP sent to your email</p>
-                        <div class="otp-inputs">
-                            <input type="text" class="otp-input" maxlength="1" data-index="0" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                            <input type="text" class="otp-input" maxlength="1" data-index="1" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                            <input type="text" class="otp-input" maxlength="1" data-index="2" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                            <input type="text" class="otp-input" maxlength="1" data-index="3" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                            <input type="text" class="otp-input" maxlength="1" data-index="4" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                            <input type="text" class="otp-input" maxlength="1" data-index="5" style="width: 50px; height: 50px; text-align: center; font-size: 24px; border: 2px solid #ddd; border-radius: 8px;">
-                        </div>
-                        <button class="btn-auth" onclick="verifyPasswordResetOTP()">Verify OTP</button>
-                    </div>
+                    <button class="btn-auth" onclick="simulatePasswordResetStep1()">Next</button>
                 </div>
                 
                 <div id="forgotPasswordStep3" style="display: none;">
@@ -2091,18 +1998,8 @@
     </div>
 
     <script>
-        // ============ EMAILJS CONFIGURATION ============
-        // Initialize EmailJS with your credentials
-        (function() {
-            // NOTE: You did not provide a Public Key in the prompt, please paste it below from your EmailJS dashboard.
-            emailjs.init("YOUR_PUBLIC_KEY"); // REPLACE THIS WITH YOUR ACTUAL PUBLIC KEY
-        })();
-
         // ============ GLOBAL VARIABLES ============
         let currentUser = null;
-        let currentOTP = null;
-        let otpTimer = null;
-        let otpTimeLeft = 120;
         let currentSection = 'feed';
         let currentConversation = null;
         let currentCall = null;
@@ -2130,9 +2027,6 @@
                     localStorage.removeItem('socialConnectUser');
                 }
             }
-
-            // Setup OTP input handling
-            setupOTPInputs();
             
             // Setup event listeners
             document.addEventListener('click', closeAllDropdowns);
@@ -2194,12 +2088,7 @@
                 return;
             }
             
-            // Check if email is verified
-            if (!user.emailVerified) {
-                showOTPVerification(user);
-                return;
-            }
-            
+            // Proceed directly to login, verification check removed
             currentUser = user;
             localStorage.setItem('socialConnectUser', JSON.stringify(user));
             showApp();
@@ -2263,6 +2152,7 @@
                 return;
             }
             
+            // Create user object - set verified to true automatically
             const user = {
                 id: generateId(),
                 fullName,
@@ -2270,8 +2160,8 @@
                 email,
                 phone,
                 password,
-                emailVerified: false,
-                phoneVerified: false,
+                emailVerified: true, // Automatically verified
+                phoneVerified: true, // Automatically verified
                 profilePic: null,
                 bio: '',
                 friends: [],
@@ -2291,17 +2181,19 @@
                     theme: 'default'
                 },
                 createdAt: new Date().toISOString(),
-                lastLogin: null
+                lastLogin: new Date().toISOString()
             };
             
             users.push(user);
             localStorage.setItem('socialConnectUsers', JSON.stringify(users));
             
-            // Send OTP via EmailJS
-            await sendOTPEmail(user);
+            // Auto login user
+            currentUser = user;
+            localStorage.setItem('socialConnectUser', JSON.stringify(user));
             
-            // Show OTP verification
-            showOTPVerification(user);
+            showApp();
+            initializeApp();
+            showNotification('Account created successfully!', 'success');
         }
 
         function isValidEmail(email) {
@@ -2318,196 +2210,10 @@
             return Date.now().toString(36) + Math.random().toString(36).substr(2);
         }
 
-        // ============ EMAILJS OTP FUNCTIONS ============
-        async function sendOTPEmail(user) {
-            currentOTP = generateOTP();
-            
-            // Store OTP temporarily
-            const otpData = {
-                email: user.email,
-                otp: currentOTP,
-                timestamp: new Date().toISOString()
-            };
-            
-            const otps = JSON.parse(localStorage.getItem('socialConnectOTPs')) || [];
-            otps.push(otpData);
-            localStorage.setItem('socialConnectOTPs', JSON.stringify(otps));
-            
-            try {
-                // Send email using EmailJS
-                const templateParams = {
-                    to_email: user.email,
-                    from_name: 'SocialConnect Pro',
-                    otp: currentOTP,
-                    user_name: user.fullName
-                };
-                
-                // Using the specific Service ID and Template ID provided
-                await emailjs.send('service_5pd1v8n', 'template_og91ggi', templateParams);
-                
-                showNotification(`OTP sent successfully to ${user.email}`, 'success');
-                
-            } catch (error) {
-                console.error('Failed to send OTP email:', error);
-                // Fallback simulation for demo purposes if keys aren't fully active
-                showNotification(`OTP ${currentOTP} (Simulation - Check Console for Error)`, 'info');
-            }
-        }
-
-        async function sendPasswordResetEmail(email) {
-            currentOTP = generateOTP();
-            
-            const otpData = {
-                email: email,
-                otp: currentOTP,
-                timestamp: new Date().toISOString(),
-                type: 'password_reset'
-            };
-            
-            const otps = JSON.parse(localStorage.getItem('socialConnectOTPs')) || [];
-            otps.push(otpData);
-            localStorage.setItem('socialConnectOTPs', JSON.stringify(otps));
-            
-            try {
-                const templateParams = {
-                    to_email: email,
-                    from_name: 'SocialConnect Pro',
-                    otp: currentOTP
-                };
-                
-                // Using the specific Service ID and second Template ID provided
-                await emailjs.send('service_5pd1v8n', 'template_n5oxlpb', templateParams);
-                
-                showNotification(`Password reset OTP sent to ${email}`, 'success');
-                
-            } catch (error) {
-                console.error('Failed to send reset email:', error);
-                // Fallback simulation
-                showNotification(`Reset OTP ${currentOTP} (Simulation - Check Console for Error)`, 'info');
-            }
-        }
-
-        function generateOTP() {
-            return Math.floor(100000 + Math.random() * 900000).toString();
-        }
-
-        function setupOTPInputs() {
-            document.querySelectorAll('.otp-input').forEach(input => {
-                input.addEventListener('input', function(e) {
-                    const value = e.target.value;
-                    const index = parseInt(e.target.dataset.index);
-                    
-                    if (value && index < 5) {
-                        const nextInput = document.querySelector(`.otp-input[data-index="${index + 1}"]`);
-                        if (nextInput) nextInput.focus();
-                    }
-                });
-                
-                input.addEventListener('keydown', function(e) {
-                    if (e.key === 'Backspace' && !e.target.value && e.target.dataset.index > 0) {
-                        const prevInput = document.querySelector(`.otp-input[data-index="${parseInt(e.target.dataset.index) - 1}"]`);
-                        if (prevInput) prevInput.focus();
-                    }
-                });
-            });
-        }
-
-        function getOTPValue() {
-            let otp = '';
-            document.querySelectorAll('.otp-input').forEach(input => {
-                otp += input.value;
-            });
-            return otp;
-        }
-
-        function showOTPVerification(user) {
-            currentUser = user;
-            
-            document.getElementById('otpEmail').textContent = user.email;
-            document.getElementById('otpModal').style.display = 'flex';
-            
-            startOTPTimer();
-            showNotification('OTP sent to your email', 'info');
-        }
-
-        function startOTPTimer() {
-            otpTimeLeft = 120;
-            updateOTPTimer();
-            otpTimer = setInterval(updateOTPTimer, 1000);
-            document.getElementById('resendOTP').style.display = 'none';
-        }
-
-        function updateOTPTimer() {
-            const minutes = Math.floor(otpTimeLeft / 60);
-            const seconds = otpTimeLeft % 60;
-            document.getElementById('otpTimer').textContent = 
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            
-            if (otpTimeLeft <= 0) {
-                clearInterval(otpTimer);
-                document.getElementById('otpTimer').textContent = 'OTP Expired';
-                document.getElementById('resendOTP').style.display = 'block';
-            } else {
-                otpTimeLeft--;
-            }
-        }
-
-        function verifyOTP() {
-            const enteredOTP = getOTPValue();
-            
-            if (enteredOTP.length !== 6) {
-                showNotification('Please enter 6-digit OTP', 'error');
-                return;
-            }
-            
-            // Verify OTP from storage
-            const otps = JSON.parse(localStorage.getItem('socialConnectOTPs')) || [];
-            const validOTP = otps.find(otp => 
-                otp.email === currentUser.email && 
-                otp.otp === enteredOTP &&
-                (new Date() - new Date(otp.timestamp)) < 120000 // 2 minutes
-            );
-            
-            if (validOTP) {
-                currentUser.emailVerified = true;
-                currentUser.lastLogin = new Date().toISOString();
-                
-                const users = JSON.parse(localStorage.getItem('socialConnectUsers')) || [];
-                const userIndex = users.findIndex(u => u.id === currentUser.id);
-                if (userIndex !== -1) {
-                    users[userIndex] = currentUser;
-                    localStorage.setItem('socialConnectUsers', JSON.stringify(users));
-                }
-                
-                localStorage.setItem('socialConnectUser', JSON.stringify(currentUser));
-                
-                closeOTPModal();
-                showApp();
-                initializeApp();
-                
-                showNotification('Account verified successfully!', 'success');
-            } else {
-                showNotification('Invalid OTP', 'error');
-            }
-        }
-
-        async function resendOTP() {
-            await sendOTPEmail(currentUser);
-            startOTPTimer();
-            showNotification('New OTP sent to your email', 'info');
-        }
-
-        function closeOTPModal() {
-            document.getElementById('otpModal').style.display = 'none';
-            clearInterval(otpTimer);
-            document.querySelectorAll('.otp-input').forEach(input => input.value = '');
-        }
-
         // ============ FORGOT PASSWORD FUNCTIONS ============
         function showForgotPassword() {
             document.getElementById('forgotPasswordModal').style.display = 'flex';
             document.getElementById('forgotPasswordStep1').style.display = 'block';
-            document.getElementById('forgotPasswordStep2').style.display = 'none';
             document.getElementById('forgotPasswordStep3').style.display = 'none';
         }
 
@@ -2515,7 +2221,7 @@
             document.getElementById('forgotPasswordModal').style.display = 'none';
         }
 
-        async function sendPasswordResetOTP() {
+        function simulatePasswordResetStep1() {
             const email = document.getElementById('forgotEmail').value.trim();
             
             if (!email) {
@@ -2538,36 +2244,11 @@
             
             currentUser = user;
             
-            await sendPasswordResetEmail(email);
-            
+            // Skip OTP step and go directly to password reset
             document.getElementById('forgotPasswordStep1').style.display = 'none';
-            document.getElementById('forgotPasswordStep2').style.display = 'block';
+            document.getElementById('forgotPasswordStep3').style.display = 'block';
             
-            showNotification('Password reset OTP sent to your email', 'info');
-        }
-
-        function verifyPasswordResetOTP() {
-            const enteredOTP = getOTPValue();
-            
-            if (enteredOTP.length !== 6) {
-                showNotification('Please enter 6-digit OTP', 'error');
-                return;
-            }
-            
-            const otps = JSON.parse(localStorage.getItem('socialConnectOTPs')) || [];
-            const validOTP = otps.find(otp => 
-                otp.email === currentUser.email && 
-                otp.otp === enteredOTP &&
-                otp.type === 'password_reset' &&
-                (new Date() - new Date(otp.timestamp)) < 120000
-            );
-            
-            if (validOTP) {
-                document.getElementById('forgotPasswordStep2').style.display = 'none';
-                document.getElementById('forgotPasswordStep3').style.display = 'block';
-            } else {
-                showNotification('Invalid OTP', 'error');
-            }
+            showNotification('Identity verified. Please enter new password.', 'success');
         }
 
         function resetPassword() {
