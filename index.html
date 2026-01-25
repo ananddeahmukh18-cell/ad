@@ -3,252 +3,1819 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialConnect</title>
+    <title>SocialConnect - Share Your World</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="/socket.io/socket.io.js"></script>
     <style>
-        :root { --primary: #1877f2; --bg: #f0f2f5; --white: #ffffff; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: var(--bg); color: #1c1e21; height: 100vh; overflow-y: scroll; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
 
-        /* AUTH OVERLAY */
-        #authOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.98); z-index: 5000; display: flex; justify-content: center; align-items: center; }
-        .auth-box { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); width: 350px; text-align: center; border: 1px solid #ddd; }
-        .auth-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; background: #f5f6f7; }
-        .auth-btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; }
-        .auth-btn:hover { background: #166fe5; }
-        .auth-btn.green { background: #42b72a; }
-        .toggle-link { color: var(--primary); cursor: pointer; display: block; margin-top: 20px; font-size: 14px; text-decoration: underline; }
+        body {
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            min-height: 100vh;
+        }
 
-        /* MAIN APP */
-        .header { background: var(--white); padding: 0 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; height: 60px; position: sticky; top: 0; z-index: 1000; }
-        .logo { color: var(--primary); font-size: 24px; font-weight: bold; display: flex; gap: 10px; align-items: center; }
-        
-        .container { display: flex; max-width: 1200px; margin: 20px auto; gap: 20px; padding: 0 10px; }
-        .sidebar { width: 250px; display: none; } /* Hidden on mobile */
-        .feed { flex: 1; max-width: 600px; margin: 0 auto; }
-        
-        /* Create Post */
-        .create-post { background: var(--white); padding: 15px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        .input-wrap { display: flex; gap: 10px; margin-bottom: 10px; }
-        .avatar { width: 40px; height: 40px; background: #e4e6eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #666; }
-        textarea { flex: 1; border: none; background: #f0f2f5; padding: 10px; border-radius: 20px; resize: none; font-family: inherit; }
-        textarea:focus { outline: none; background: #e4e6eb; }
-        .tools { display: flex; justify-content: space-between; border-top: 1px solid #f0f2f5; padding-top: 10px; }
-        .file-label { cursor: pointer; color: #45bd62; display: flex; align-items: center; gap: 5px; font-weight: 600; }
-        
+        /* Header */
+        .header {
+            background: white;
+            padding: 0 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            color: #1877f2;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(45deg, #1877f2, #45bd62);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 0.5;
+            max-width: 600px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px 0 0 20px;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            padding: 10px 20px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #e4e6eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Sidebars */
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e4e6eb;
+        }
+
+        .avatar-large {
+            font-size: 60px;
+            color: #1877f2;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .sidebar-nav a {
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #1c1e21;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #f0f2f5;
+            color: #1877f2;
+        }
+
+        /* Feed */
+        .feed {
+            flex: 1;
+            max-width: 680px;
+        }
+
+        /* Create Post Card */
+        .create-post-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .post-input {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .post-input .avatar {
+            width: 40px;
+            height: 40px;
+            background: #e4e6eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .post-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 16px;
+            background: #f0f2f5;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #65676b;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            background: #f0f2f5;
+        }
+
+        .btn-post {
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
         /* Posts */
-        .post { background: var(--white); border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 20px; padding: 15px; animation: fadeIn 0.3s; }
-        .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .username { font-weight: bold; color: #050505; }
-        .time { font-size: 12px; color: #65676b; }
-        .post-media { width: 100%; border-radius: 8px; margin-top: 10px; max-height: 500px; object-fit: contain; background: black; }
-        .actions { margin-top: 10px; border-top: 1px solid #f0f2f5; padding-top: 10px; display: flex; gap: 20px; }
-        .action-btn { background: none; border: none; cursor: pointer; color: #65676b; font-weight: 600; display: flex; align-items: center; gap: 5px; font-size: 14px; }
-        .action-btn:hover { color: var(--primary); }
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
-        @media(min-width: 900px) { .sidebar { display: block; } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .post-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .post-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .post-user-info h4 {
+            margin: 0;
+            color: #1c1e21;
+        }
+
+        .post-time {
+            color: #65676b;
+            font-size: 12px;
+        }
+
+        .post-content {
+            padding: 0 15px 15px;
+        }
+
+        .post-text {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .post-media {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+        }
+
+        video {
+            width: 100%;
+            max-height: 500px;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .post-stats {
+            padding: 10px 15px;
+            border-top: 1px solid #e4e6eb;
+            border-bottom: 1px solid #e4e6eb;
+            display: flex;
+            justify-content: space-between;
+            color: #65676b;
+            font-size: 14px;
+        }
+
+        .post-actions-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 15px;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #65676b;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .post-action:hover {
+            background: #f0f2f5;
+        }
+
+        .post-action.liked {
+            color: #1877f2;
+        }
+
+        .comments-section {
+            padding: 15px;
+            border-top: 1px solid #e4e6eb;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* Right Sidebar */
+        .trending ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .trending li {
+            padding: 10px;
+            background: #f0f2f5;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .trending li:hover {
+            background: #e4e6eb;
+        }
+
+        .online-users .user-list {
+            margin-top: 15px;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .user-item:hover {
+            background: #f0f2f5;
+        }
+
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #45bd62;
+            border-radius: 50%;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e4e6eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #65676b;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-body textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        .file-preview {
+            margin-bottom: 20px;
+        }
+
+        .file-preview img,
+        .file-preview video {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-post-large {
+            width: 100%;
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #1877f2;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 3000;
+            animation: slideInRight 0.3s ease-out;
+            display: none;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar.left-sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .feed {
+                order: 1;
+                max-width: 100%;
+            }
+            
+            .search-bar {
+                display: none;
+            }
+            
+            .header {
+                padding: 0 10px;
+            }
+            
+            .logo h1 {
+                font-size: 20px;
+            }
+        }
+
+        /* Live Stream */
+        .live-stream-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .live-stream-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #f02849;
+        }
+
+        .live-badge {
+            background: #f02849;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .stream-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stream-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .stream-start {
+            background: #f02849;
+            color: white;
+        }
+
+        .stream-stop {
+            background: #65676b;
+            color: white;
+        }
     </style>
 </head>
 <body>
-
-    <div id="authOverlay">
-        <div id="loginBox" class="auth-box">
-            <div class="logo" style="justify-content:center; margin-bottom:20px;">
-                <i class="fas fa-globe"></i> SocialConnect
-            </div>
-            <input type="text" id="loginContact" placeholder="Username, Email or Phone">
-            <input type="password" id="loginPass" placeholder="Password">
-            <button class="auth-btn" onclick="login()">Log In</button>
-            <span class="toggle-link" onclick="toggleAuth()">Create New Account</span>
-        </div>
-
-        <div id="regBox" class="auth-box" style="display:none;">
-            <h2>Sign Up</h2>
-            <input type="text" id="regUser" placeholder="Username (Unique)">
-            <input type="text" id="regContact" placeholder="Email or Phone">
-            <input type="password" id="regPass" placeholder="Password">
-            <button class="auth-btn green" onclick="register()">Sign Up</button>
-            <span class="toggle-link" onclick="toggleAuth()">Back to Login</span>
-        </div>
-    </div>
-
+    <!-- Header -->
     <div class="header">
-        <div class="logo"><i class="fas fa-globe"></i> SocialConnect</div>
-        <div style="display:flex; gap:15px; align-items:center;">
-            <span id="displayUser" style="font-weight:600;"></span>
-            <button onclick="logout()" style="padding: 5px 10px; cursor:pointer;">Logout</button>
+        <div class="logo">
+            <i class="fas fa-globe"></i>
+            <h1>SocialConnect</h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search posts, people, or topics...">
+            <button onclick="searchPosts()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="user-actions">
+            <button class="btn-primary" onclick="showCreatePostModal()">
+                <i class="fas fa-plus"></i> Create Post
+            </button>
+            <button class="btn-primary" onclick="toggleLiveStream()">
+                <i class="fas fa-video"></i> Go Live
+            </button>
+            <div class="user-avatar" onclick="toggleUserMenu()">
+                <i class="fas fa-user"></i>
+            </div>
         </div>
     </div>
 
-    <div class="container">
-        <div class="sidebar">
-            <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);">
-                <h3><i class="fas fa-bars"></i> Menu</h3>
-                <p style="padding:10px 0; cursor:pointer;"><i class="fas fa-home"></i> Feed</p>
-                <p style="padding:10px 0; cursor:pointer;"><i class="fas fa-user-friends"></i> Friends</p>
-                <p style="padding:10px 0; cursor:pointer;"><i class="fas fa-bookmark"></i> Saved</p>
-            </div>
-        </div>
-
-        <div class="feed">
-            <div class="create-post">
-                <div class="input-wrap">
-                    <div class="avatar"><i class="fas fa-user"></i></div>
-                    <textarea id="postText" rows="2" placeholder="What's on your mind?"></textarea>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Left Sidebar -->
+        <aside class="sidebar left-sidebar">
+            <div class="user-profile">
+                <div class="avatar-large">
+                    <i class="fas fa-user-circle"></i>
                 </div>
-                <div class="tools">
-                    <label class="file-label">
-                        <i class="fas fa-photo-video"></i> Photo/Video
-                        <input type="file" id="fileInput" hidden accept="image/*,video/*">
+                <h3 id="username">John Doe</h3>
+                <p>@johndoe</p>
+                <button class="btn-primary" style="margin-top: 10px; width: 100%;" onclick="changeUsername()">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showSection('feed')">
+                    <i class="fas fa-home"></i> Feed
+                </a>
+                <a href="#" onclick="showSection('videos')">
+                    <i class="fas fa-video"></i> Videos
+                </a>
+                <a href="#" onclick="showSection('live')">
+                    <i class="fas fa-broadcast-tower"></i> Live Streams
+                </a>
+                <a href="#" onclick="showNotifications()">
+                    <i class="fas fa-bell"></i> Notifications
+                    <span id="notificationCount" class="badge" style="background: #f02849; color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; display: none;">0</span>
+                </a>
+                <a href="#" onclick="showSection('saved')">
+                    <i class="fas fa-bookmark"></i> Saved
+                </a>
+                <a href="#" onclick="showSection('trending')">
+                    <i class="fas fa-fire"></i> Trending
+                </a>
+            </nav>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e6eb;">
+                <h4><i class="fas fa-users"></i> Online Friends</h4>
+                <div class="user-list">
+                    <div class="user-item">
+                        <span class="online-dot"></span>
+                        <span>Jane Smith</span>
+                    </div>
+                    <div class="user-item">
+                        <span class="online-dot"></span>
+                        <span>Mike Johnson</span>
+                    </div>
+                    <div class="user-item">
+                        <span class="online-dot"></span>
+                        <span>Sarah Wilson</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Feed Section -->
+        <main class="feed" id="mainFeed">
+            <!-- Live Stream Section -->
+            <div class="live-stream-container" id="liveStreamSection" style="display: none;">
+                <div class="live-stream-header">
+                    <i class="fas fa-broadcast-tower fa-lg"></i>
+                    <h2>Live Streaming</h2>
+                    <span class="live-badge">LIVE</span>
+                </div>
+                <div id="streamPreview" style="background: #000; border-radius: 8px; height: 300px; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 15px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-video fa-3x" style="margin-bottom: 10px;"></i>
+                        <p>Stream preview will appear here</p>
+                    </div>
+                </div>
+                <div class="stream-controls">
+                    <button class="stream-btn stream-start" onclick="startStream()">
+                        <i class="fas fa-broadcast-tower"></i> Start Stream
+                    </button>
+                    <button class="stream-btn stream-stop" onclick="stopStream()" disabled>
+                        <i class="fas fa-stop"></i> Stop Stream
+                    </button>
+                </div>
+                <div style="margin-top: 15px; font-size: 14px; color: #65676b;">
+                    <i class="fas fa-info-circle"></i> Click Start Stream to begin broadcasting live video
+                </div>
+            </div>
+
+            <!-- Create Post Card -->
+            <div class="create-post-card">
+                <div class="post-input">
+                    <div class="avatar">
+                        <i class="fas fa-user" id="userAvatar"></i>
+                    </div>
+                    <input type="text" id="postText" placeholder="What's on your mind?" onkeypress="if(event.key === 'Enter') createPost()">
+                </div>
+                <div class="post-actions">
+                    <button onclick="openFilePicker('video')" class="action-btn">
+                        <i class="fas fa-video" style="color: #f02849;"></i> Live Video
+                    </button>
+                    <button onclick="openFilePicker('image')" class="action-btn">
+                        <i class="fas fa-image" style="color: #45bd62;"></i> Photo/Video
+                    </button>
+                    <button onclick="openFilePicker('audio')" class="action-btn">
+                        <i class="fas fa-music" style="color: #8a3ab9;"></i> Audio
+                    </button>
+                    <button onclick="createPost()" class="btn-post">
+                        <i class="fas fa-paper-plane"></i> Post
+                    </button>
+                </div>
+            </div>
+
+            <!-- File Upload Input (Hidden) -->
+            <input type="file" id="fileInput" accept="image/*,video/*,audio/*" style="display: none;" 
+                   onchange="handleFileUpload(event)">
+
+            <!-- Posts Container -->
+            <div id="postsContainer" class="posts-container">
+                <!-- Posts will be loaded here dynamically -->
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar right-sidebar">
+            <div class="trending">
+                <h3><i class="fas fa-fire"></i> Trending Now</h3>
+                <ul>
+                    <li onclick="searchTrending('#TechInnovation')">#TechInnovation</li>
+                    <li onclick="searchTrending('#DigitalTransformation')">#DigitalTransformation</li>
+                    <li onclick="searchTrending('#AIRevolution')">#AIRevolution</li>
+                    <li onclick="searchTrending('#SustainableFuture')">#SustainableFuture</li>
+                    <li onclick="searchTrending('#WebDevelopment')">#WebDevelopment</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h3><i class="fas fa-chart-line"></i> Platform Stats</h3>
+                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Total Posts:</span>
+                        <span id="totalPosts">0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Online Users:</span>
+                        <span>127</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Live Streams:</span>
+                        <span id="liveStreams">3</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e6eb;">
+                <h3><i class="fas fa-cog"></i> Quick Actions</h3>
+                <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                    <button class="action-btn" onclick="clearAllPosts()" style="width: 100%;">
+                        <i class="fas fa-trash"></i> Clear All Posts
+                    </button>
+                    <button class="action-btn" onclick="exportPosts()" style="width: 100%;">
+                        <i class="fas fa-download"></i> Export Posts
+                    </button>
+                    <button class="action-btn" onclick="toggleDarkMode()" style="width: 100%;">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Post</h2>
+                <button class="close-btn" onclick="closeCreatePostModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="modalPostText" placeholder="What's on your mind?" rows="4"></textarea>
+                
+                <div class="file-preview" id="filePreview">
+                    <!-- Preview will appear here -->
+                </div>
+                
+                <div class="modal-actions">
+                    <button onclick="openModalFilePicker('image')" class="action-btn">
+                        <i class="fas fa-image"></i> Photo
+                    </button>
+                    <button onclick="openModalFilePicker('video')" class="action-btn">
+                        <i class="fas fa-video"></i> Video
+                    </button>
+                    <button onclick="openModalFilePicker('audio')" class="action-btn">
+                        <i class="fas fa-music"></i> Audio
+                    </button>
+                    <input type="file" id="modalFileInput" accept="image/*,video/*,audio/*" style="display: none;" 
+                           onchange="handleModalFileUpload(event)">
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="schedulePost">
+                        <span>Schedule this post</span>
                     </label>
-                    <button class="auth-btn" style="width:auto; margin:0; padding: 5px 20px;" onclick="createPost()">Post</button>
+                    <div id="scheduleTime" style="display: none; margin-top: 10px;">
+                        <input type="datetime-local" id="postScheduleTime" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px;">
+                    </div>
                 </div>
+                
+                <button onclick="submitPost()" class="btn-post-large">
+                    <i class="fas fa-paper-plane"></i> Publish Post
+                </button>
             </div>
-
-            <div id="feedContainer">
-                </div>
         </div>
     </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-bell" style="margin-right: 10px;"></i>
+        <span id="notificationText">New post added!</span>
+    </div>
+
+    <!-- Audio Player for Audio Posts -->
+    <audio id="audioPlayer" controls style="display: none; position: fixed; bottom: 20px; right: 20px; width: 300px; z-index: 1000;"></audio>
 
     <script>
-        const socket = io();
-        
-        // --- AUTH LOGIC ---
-        async function checkSession() {
-            const res = await fetch('/api/me');
-            if(res.ok) {
-                const data = await res.json();
-                document.getElementById('authOverlay').style.display = 'none';
-                document.getElementById('displayUser').innerText = data.username;
+        // ============ GLOBAL VARIABLES ============
+        let posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
+        let currentFile = null;
+        let currentFileType = null;
+        let currentFileData = null;
+        let currentStream = null;
+        let isStreaming = false;
+        let scheduledPosts = JSON.parse(localStorage.getItem('scheduledPosts')) || [];
+        let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+        let username = localStorage.getItem('username') || 'John Doe';
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+
+        // ============ INITIALIZATION ============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set username
+            document.getElementById('username').textContent = username;
+            document.getElementById('userAvatar').textContent = username.charAt(0);
+            
+            // Apply dark mode if enabled
+            if (darkMode) {
+                enableDarkMode();
+            }
+            
+            // Load initial posts
+            loadPosts();
+            
+            // Load scheduled posts
+            checkScheduledPosts();
+            
+            // Load notifications
+            updateNotificationCount();
+            
+            // Update stats
+            updateStats();
+            
+            // Simulate real-time updates
+            setInterval(simulateRealTimeUpdate, 10000);
+            setInterval(checkScheduledPosts, 60000);
+            
+            // Add some initial posts if none exist
+            if (posts.length === 0) {
+                createInitialPosts();
+            }
+        });
+
+        // ============ POST FUNCTIONS ============
+        function loadPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '';
+            
+            // Sort posts by timestamp (newest first)
+            const sortedPosts = [...posts].sort((a, b) => 
+                new Date(b.timestamp) - new Date(a.timestamp)
+            );
+            
+            sortedPosts.forEach(post => {
+                const postElement = createPostElement(post);
+                container.appendChild(postElement);
+            });
+            
+            updateStats();
+        }
+
+        function createPostElement(post) {
+            const postElement = document.createElement('div');
+            postElement.className = 'post-card';
+            postElement.setAttribute('data-post-id', post.id);
+            
+            // Format timestamp
+            const timeAgo = formatTimeAgo(post.timestamp);
+            
+            // Create media HTML based on type
+            let mediaHtml = '';
+            if (post.mediaType === 'image' && post.mediaData) {
+                mediaHtml = `<img src="${post.mediaData}" alt="Post image" class="post-media" onclick="enlargeMedia('${post.id}')">`;
+            } else if (post.mediaType === 'video' && post.mediaData) {
+                mediaHtml = `
+                    <div class="video-container">
+                        <video controls class="post-media">
+                            <source src="${post.mediaData}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>`;
+            } else if (post.mediaType === 'audio' && post.mediaData) {
+                mediaHtml = `
+                    <div style="background: #f0f2f5; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <audio controls style="width: 100%;">
+                            <source src="${post.mediaData}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>`;
+            }
+            
+            postElement.innerHTML = `
+                <div class="post-header">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="post-user-info">
+                        <h4>${post.username || username}</h4>
+                        <span class="post-time">${timeAgo}</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    ${post.text ? `<p class="post-text">${post.text}</p>` : ''}
+                    ${mediaHtml}
+                </div>
+                <div class="post-stats">
+                    <span class="likes">${post.likes || 0} likes</span>
+                    <span class="comments">${post.comments ? post.comments.length : 0} comments</span>
+                    <span class="shares">${post.shares || 0} shares</span>
+                </div>
+                <div class="post-actions-bar">
+                    <button class="post-action ${post.liked ? 'liked' : ''}" onclick="likePost('${post.id}')">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span>Like</span>
+                        <span class="like-count">${post.likes || 0}</span>
+                    </button>
+                    <button class="post-action" onclick="toggleComments('${post.id}')">
+                        <i class="fas fa-comment"></i>
+                        <span>Comment</span>
+                    </button>
+                    <button class="post-action" onclick="sharePost('${post.id}')">
+                        <i class="fas fa-share"></i>
+                        <span>Share</span>
+                    </button>
+                    <button class="post-action" onclick="savePost('${post.id}')">
+                        <i class="fas fa-bookmark"></i>
+                        <span>Save</span>
+                    </button>
+                </div>
+                <div class="comments-section" id="comments-${post.id}" style="display: none;">
+                    <div class="comment-input">
+                        <input type="text" id="comment-input-${post.id}" placeholder="Write a comment..." onkeypress="if(event.key === 'Enter') addComment('${post.id}')">
+                        <button class="btn-primary" onclick="addComment('${post.id}')">Post</button>
+                    </div>
+                    <div id="comment-list-${post.id}" style="margin-top: 10px;">
+                        ${post.comments ? post.comments.map(comment => `
+                            <div style="padding: 8px 0; border-bottom: 1px solid #f0f2f5;">
+                                <strong>${comment.username || 'User'}:</strong> ${comment.text}
+                                <div style="font-size: 12px; color: #65676b;">${formatTimeAgo(comment.timestamp)}</div>
+                            </div>
+                        `).join('') : ''}
+                    </div>
+                </div>
+            `;
+            
+            return postElement;
+        }
+
+        function createPost() {
+            const text = document.getElementById('postText').value.trim();
+            if (!text && !currentFileData) {
+                showNotification('Please add some text or a file');
+                return;
+            }
+            
+            const post = {
+                id: Date.now().toString(),
+                text: text,
+                username: username,
+                timestamp: new Date().toISOString(),
+                mediaType: currentFileType,
+                mediaData: currentFileData,
+                likes: 0,
+                liked: false,
+                comments: [],
+                shares: 0,
+                saved: false
+            };
+            
+            posts.unshift(post);
+            savePosts();
+            loadPosts();
+            
+            document.getElementById('postText').value = '';
+            currentFileData = null;
+            currentFileType = null;
+            
+            showNotification('Post published successfully!');
+            
+            // Simulate real-time update for other users
+            setTimeout(() => {
+                simulateNewPostFromOthers();
+            }, 3000);
+        }
+
+        function submitPost() {
+            const text = document.getElementById('modalPostText').value.trim();
+            const schedulePost = document.getElementById('schedulePost').checked;
+            const scheduleTime = document.getElementById('postScheduleTime').value;
+            
+            if (!text && !currentFileData) {
+                showNotification('Please add some text or a file');
+                return;
+            }
+            
+            if (schedulePost && scheduleTime) {
+                // Schedule the post
+                const scheduledPost = {
+                    id: Date.now().toString(),
+                    text: text,
+                    username: username,
+                    timestamp: scheduleTime,
+                    mediaType: currentFileType,
+                    mediaData: currentFileData,
+                    likes: 0,
+                    liked: false,
+                    comments: [],
+                    shares: 0,
+                    saved: false
+                };
+                
+                scheduledPosts.push(scheduledPost);
+                localStorage.setItem('scheduledPosts', JSON.stringify(scheduledPosts));
+                showNotification(`Post scheduled for ${new Date(scheduleTime).toLocaleString()}`);
+            } else {
+                // Post immediately
+                const post = {
+                    id: Date.now().toString(),
+                    text: text,
+                    username: username,
+                    timestamp: new Date().toISOString(),
+                    mediaType: currentFileType,
+                    mediaData: currentFileData,
+                    likes: 0,
+                    liked: false,
+                    comments: [],
+                    shares: 0,
+                    saved: false
+                };
+                
+                posts.unshift(post);
+                savePosts();
+                loadPosts();
+                showNotification('Post published successfully!');
+            }
+            
+            closeCreatePostModal();
+            document.getElementById('modalPostText').value = '';
+            document.getElementById('filePreview').innerHTML = '';
+            currentFileData = null;
+            currentFileType = null;
+            document.getElementById('schedulePost').checked = false;
+            document.getElementById('scheduleTime').style.display = 'none';
+        }
+
+        // ============ FILE UPLOAD FUNCTIONS ============
+        function openFilePicker(type) {
+            const input = document.getElementById('fileInput');
+            input.accept = type === 'image' ? 'image/*' : 
+                          type === 'video' ? 'video/*' : 
+                          type === 'audio' ? 'audio/*' : '*/*';
+            input.click();
+        }
+
+        function openModalFilePicker(type) {
+            const input = document.getElementById('modalFileInput');
+            input.accept = type === 'image' ? 'image/*' : 
+                          type === 'video' ? 'video/*' : 
+                          type === 'audio' ? 'audio/*' : '*/*';
+            input.click();
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentFileData = e.target.result;
+                currentFileType = file.type.startsWith('image') ? 'image' : 
+                                 file.type.startsWith('video') ? 'video' : 'audio';
+                
+                // Auto-create post with file
+                if (currentFileData) {
+                    document.getElementById('postText').focus();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleModalFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentFileData = e.target.result;
+                currentFileType = file.type.startsWith('image') ? 'image' : 
+                                 file.type.startsWith('video') ? 'video' : 'audio';
+                
+                // Show preview
+                const preview = document.getElementById('filePreview');
+                if (currentFileType === 'image') {
+                    preview.innerHTML = `
+                        <img src="${currentFileData}" alt="Preview" style="width: 100%; max-height: 300px; object-fit: contain; border-radius: 8px;">
+                        <button onclick="clearFilePreview()" style="margin-top: 10px; background: #f02849; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                            Remove
+                        </button>
+                    `;
+                } else if (currentFileType === 'video') {
+                    preview.innerHTML = `
+                        <video controls style="width: 100%; max-height: 300px; border-radius: 8px;">
+                            <source src="${currentFileData}" type="${file.type}">
+                        </video>
+                        <button onclick="clearFilePreview()" style="margin-top: 10px; background: #f02849; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                            Remove
+                        </button>
+                    `;
+                } else {
+                    preview.innerHTML = `
+                        <div style="background: #f0f2f5; padding: 15px; border-radius: 8px; text-align: center;">
+                            <i class="fas fa-music fa-2x" style="color: #8a3ab9;"></i>
+                            <p style="margin-top: 10px;">${file.name}</p>
+                            <button onclick="clearFilePreview()" style="margin-top: 10px; background: #f02849; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                                Remove
+                            </button>
+                        </div>
+                    `;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearFilePreview() {
+            document.getElementById('filePreview').innerHTML = '';
+            currentFileData = null;
+            currentFileType = null;
+            document.getElementById('modalFileInput').value = '';
+        }
+
+        // ============ INTERACTION FUNCTIONS ============
+        function likePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                if (post.liked) {
+                    post.likes--;
+                    post.liked = false;
+                } else {
+                    post.likes++;
+                    post.liked = true;
+                    addNotification(`${post.username || 'Someone'}'s post was liked`);
+                }
+                savePosts();
                 loadPosts();
             }
         }
 
-        function toggleAuth() {
-            const login = document.getElementById('loginBox');
-            const reg = document.getElementById('regBox');
-            if(login.style.display === 'none') {
-                login.style.display = 'block';
-                reg.style.display = 'none';
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            if (commentsSection.style.display === 'none') {
+                commentsSection.style.display = 'block';
             } else {
-                login.style.display = 'none';
-                reg.style.display = 'block';
+                commentsSection.style.display = 'none';
             }
         }
 
-        async function register() {
-            const username = document.getElementById('regUser').value;
-            const contact = document.getElementById('regContact').value;
-            const password = document.getElementById('regPass').value;
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const commentText = input.value.trim();
             
-            const res = await fetch('/api/register', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({username, contact, password})
-            });
-            const data = await res.json();
-            if(res.ok) location.reload();
-            else alert(data.error);
-        }
-
-        async function login() {
-            const contact = document.getElementById('loginContact').value;
-            const password = document.getElementById('loginPass').value;
-
-            const res = await fetch('/api/login', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({contact, password})
-            });
-            const data = await res.json();
-            if(res.ok) location.reload();
-            else alert(data.error);
-        }
-
-        async function logout() {
-            await fetch('/api/logout', {method: 'POST'});
-            location.reload();
-        }
-
-        // --- POST LOGIC ---
-        async function loadPosts() {
-            const res = await fetch('/api/posts');
-            const posts = await res.json();
-            const container = document.getElementById('feedContainer');
-            container.innerHTML = '';
-            posts.forEach(addPostToDom);
-        }
-
-        async function createPost() {
-            const text = document.getElementById('postText').value;
-            const file = document.getElementById('fileInput').files[0];
+            if (!commentText) return;
             
-            const formData = new FormData();
-            formData.append('text', text);
-            if(file) {
-                formData.append('file', file);
-                formData.append('mediaType', file.type.startsWith('video') ? 'video' : 'image');
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                if (!post.comments) post.comments = [];
+                
+                post.comments.push({
+                    username: username,
+                    text: commentText,
+                    timestamp: new Date().toISOString()
+                });
+                
+                savePosts();
+                loadPosts();
+                
+                // Show comments section
+                document.getElementById(`comments-${postId}`).style.display = 'block';
+                input.value = '';
+                
+                addNotification(`${username} commented on your post`);
             }
-
-            await fetch('/api/upload', { method: 'POST', body: formData });
-            document.getElementById('postText').value = '';
-            document.getElementById('fileInput').value = '';
         }
 
-        async function likePost(id) {
-            await fetch(`/api/like/${id}`, { method: 'POST' });
-        }
-
-        function addPostToDom(post) {
-            const container = document.getElementById('feedContainer');
-            const div = document.createElement('div');
-            div.className = 'post';
-            div.id = `post-${post._id}`;
-            
-            let mediaHtml = '';
-            if(post.mediaUrl) {
-                mediaHtml = post.mediaType === 'video' 
-                    ? `<video controls class="post-media" src="${post.mediaUrl}"></video>` 
-                    : `<img class="post-media" src="${post.mediaUrl}">`;
+        function sharePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.shares = (post.shares || 0) + 1;
+                savePosts();
+                loadPosts();
+                
+                showNotification('Post shared successfully!');
+                addNotification(`${username} shared your post`);
             }
+        }
 
-            div.innerHTML = `
-                <div class="post-header">
-                    <div class="avatar">${post.username[0].toUpperCase()}</div>
-                    <div>
-                        <div class="username">${post.username}</div>
-                        <div class="time">${new Date(post.createdAt).toLocaleString()}</div>
+        function savePost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.saved = !post.saved;
+                savePosts();
+                loadPosts();
+                
+                showNotification(post.saved ? 'Post saved!' : 'Post unsaved!');
+            }
+        }
+
+        function enlargeMedia(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (post && post.mediaData) {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.9);
+                    z-index: 3000;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="position: relative; max-width: 90%; max-height: 90%;">
+                        ${post.mediaType === 'image' ? 
+                            `<img src="${post.mediaData}" style="max-width: 100%; max-height: 90vh;">` : 
+                          post.mediaType === 'video' ?
+                            `<video controls autoplay style="max-width: 100%; max-height: 90vh;">
+                                <source src="${post.mediaData}" type="video/mp4">
+                            </video>` : ''}
+                        <button onclick="this.parentElement.parentElement.remove()" 
+                                style="position: absolute; top: -40px; right: 0; background: none; border: none; color: white; font-size: 30px; cursor: pointer;">
+                            &times;
+                        </button>
                     </div>
-                </div>
-                <div class="content">${post.text || ''}</div>
-                ${mediaHtml}
-                <div class="actions">
-                    <button class="action-btn" onclick="likePost('${post._id}')">
-                        <i class="fas fa-thumbs-up"></i> <span id="likes-${post._id}">${post.likes}</span> Likes
-                    </button>
-                    <button class="action-btn"><i class="fas fa-comment"></i> Comment</button>
-                    <button class="action-btn"><i class="fas fa-share"></i> Share</button>
-                </div>
-            `;
-            // Add to top of feed
-            container.insertBefore(div, container.firstChild); 
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Close on click outside
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+            }
         }
 
-        // --- REAL TIME LISTENERS ---
-        socket.on('new_post', (post) => {
-            // Remove if exists to prevent dupe (rare), then add
-            const existing = document.getElementById(`post-${post._id}`);
-            if(!existing) addPostToDom(post);
+        // ============ MODAL FUNCTIONS ============
+        function showCreatePostModal() {
+            document.getElementById('createPostModal').style.display = 'flex';
+            document.getElementById('modalPostText').focus();
+        }
+
+        function closeCreatePostModal() {
+            document.getElementById('createPostModal').style.display = 'none';
+            clearFilePreview();
+            document.getElementById('modalPostText').value = '';
+            document.getElementById('schedulePost').checked = false;
+            document.getElementById('scheduleTime').style.display = 'none';
+        }
+
+        // Toggle schedule time input
+        document.getElementById('schedulePost').addEventListener('change', function() {
+            document.getElementById('scheduleTime').style.display = this.checked ? 'block' : 'none';
+            
+            // Set min date/time to now
+            const now = new Date();
+            const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            document.getElementById('postScheduleTime').min = localDateTime;
         });
 
-        socket.on('update_like', (data) => {
-            const span = document.getElementById(`likes-${data.id}`);
-            if(span) span.innerText = data.likes;
-        });
+        // ============ LIVE STREAM FUNCTIONS ============
+        function toggleLiveStream() {
+            const streamSection = document.getElementById('liveStreamSection');
+            if (streamSection.style.display === 'none') {
+                streamSection.style.display = 'block';
+                streamSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                streamSection.style.display = 'none';
+            }
+        }
 
-        checkSession();
+        function startStream() {
+            if (!isStreaming) {
+                isStreaming = true;
+                document.querySelector('.stream-start').disabled = true;
+                document.querySelector('.stream-stop').disabled = false;
+                
+                const streamPreview = document.getElementById('streamPreview');
+                streamPreview.innerHTML = `
+                    <div style="text-align: center; color: white;">
+                        <i class="fas fa-broadcast-tower fa-3x" style="color: #f02849; margin-bottom: 10px;"></i>
+                        <h3>Streaming Live Now</h3>
+                        <p>${username}'s Live Stream</p>
+                        <p style="font-size: 12px; margin-top: 10px;">Viewers: ${Math.floor(Math.random() * 100) + 1}</p>
+                    </div>
+                `;
+                streamPreview.style.background = '#000';
+                
+                showNotification('Live stream started!');
+                
+                // Simulate new viewers joining
+                setInterval(() => {
+                    if (isStreaming) {
+                        const viewerCount = Math.floor(Math.random() * 10);
+                        if (viewerCount > 5) {
+                            addNotification(`${viewerCount} new viewers joined your stream`);
+                        }
+                    }
+                }, 15000);
+            }
+        }
+
+        function stopStream() {
+            if (isStreaming) {
+                isStreaming = false;
+                document.querySelector('.stream-start').disabled = false;
+                document.querySelector('.stream-stop').disabled = true;
+                
+                const streamPreview = document.getElementById('streamPreview');
+                streamPreview.innerHTML = `
+                    <div style="text-align: center;">
+                        <i class="fas fa-video fa-3x" style="margin-bottom: 10px;"></i>
+                        <p>Stream preview will appear here</p>
+                    </div>
+                `;
+                streamPreview.style.background = '#000';
+                
+                showNotification('Live stream ended');
+            }
+        }
+
+        // ============ UTILITY FUNCTIONS ============
+        function formatTimeAgo(timestamp) {
+            const now = new Date();
+            const postTime = new Date(timestamp);
+            const diffInSeconds = Math.floor((now - postTime) / 1000);
+            
+            if (diffInSeconds < 60) return 'Just now';
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
+            if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)}d ago`;
+            
+            return postTime.toLocaleDateString();
+        }
+
+        function savePosts() {
+            localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('totalPosts').textContent = posts.length;
+            document.getElementById('liveStreams').textContent = isStreaming ? '4' : '3';
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = message;
+            notification.style.display = 'flex';
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                    notification.style.animation = 'slideInRight 0.3s ease-out';
+                }, 300);
+            }, 3000);
+        }
+
+        function addNotification(message) {
+            notifications.unshift({
+                id: Date.now().toString(),
+                message: message,
+                timestamp: new Date().toISOString(),
+                read: false
+            });
+            
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationCount();
+        }
+
+        function updateNotificationCount() {
+            const unreadCount = notifications.filter(n => !n.read).length;
+            const badge = document.getElementById('notificationCount');
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = 'inline';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function showNotifications() {
+            let notificationList = 'Unread Notifications:\n\n';
+            notifications.filter(n => !n.read).slice(0, 5).forEach(n => {
+                notificationList += `• ${n.message}\n`;
+            });
+            
+            if (notificationList === 'Unread Notifications:\n\n') {
+                notificationList = 'No new notifications';
+            }
+            
+            alert(notificationList);
+            
+            // Mark as read
+            notifications.forEach(n => n.read = true);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            updateNotificationCount();
+        }
+
+        // ============ SEARCH FUNCTIONS ============
+        function searchPosts() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) {
+                loadPosts();
+                return;
+            }
+            
+            const filteredPosts = posts.filter(post => 
+                post.text.toLowerCase().includes(query) ||
+                (post.username && post.username.toLowerCase().includes(query))
+            );
+            
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '';
+            
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
+                        <i class="fas fa-search fa-3x" style="color: #65676b; margin-bottom: 20px;"></i>
+                        <h3>No posts found</h3>
+                        <p>Try different keywords or create a new post!</p>
+                    </div>
+                `;
+            } else {
+                filteredPosts.forEach(post => {
+                    const postElement = createPostElement(post);
+                    container.appendChild(postElement);
+                });
+            }
+        }
+
+        function searchTrending(tag) {
+            document.getElementById('searchInput').value = tag;
+            searchPosts();
+        }
+
+        // ============ SECTION FUNCTIONS ============
+        function showSection(section) {
+            const feed = document.getElementById('mainFeed');
+            const liveSection = document.getElementById('liveStreamSection');
+            
+            if (section === 'feed') {
+                liveSection.style.display = 'none';
+                document.querySelector('.create-post-card').style.display = 'block';
+                loadPosts();
+            } else if (section === 'live') {
+                liveSection.style.display = 'block';
+                document.querySelector('.create-post-card').style.display = 'none';
+                feed.scrollTop = 0;
+            } else if (section === 'videos') {
+                // Filter to show only video posts
+                const videoPosts = posts.filter(p => p.mediaType === 'video');
+                const container = document.getElementById('postsContainer');
+                container.innerHTML = '';
+                
+                if (videoPosts.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
+                            <i class="fas fa-video fa-3x" style="color: #65676b; margin-bottom: 20px;"></i>
+                            <h3>No videos yet</h3>
+                            <p>Upload your first video!</p>
+                        </div>
+                    `;
+                } else {
+                    videoPosts.forEach(post => {
+                        const postElement = createPostElement(post);
+                        container.appendChild(postElement);
+                    });
+                }
+                
+                liveSection.style.display = 'none';
+                document.querySelector('.create-post-card').style.display = 'block';
+            }
+            
+            // Update active nav
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ============ USER FUNCTIONS ============
+        function changeUsername() {
+            const newUsername = prompt('Enter your new username:', username);
+            if (newUsername && newUsername.trim()) {
+                username = newUsername.trim();
+                localStorage.setItem('username', username);
+                document.getElementById('username').textContent = username;
+                document.getElementById('userAvatar').textContent = username.charAt(0);
+                
+                // Update posts with new username
+                posts.forEach(post => {
+                    if (post.username === localStorage.getItem('oldUsername') || post.username === 'John Doe') {
+                        post.username = username;
+                    }
+                });
+                localStorage.setItem('oldUsername', username);
+                savePosts();
+                
+                showNotification('Username updated!');
+            }
+        }
+
+        function toggleUserMenu() {
+            const menu = confirm(`Logged in as: ${username}\n\nOptions:\n1. Change Username\n2. Clear All Posts\n3. Export Data\n4. Toggle Dark Mode\n\nChoose an option number or Cancel to dismiss.`);
+            
+            if (menu === true) {
+                const option = prompt('Enter option number (1-4):');
+                if (option === '1') changeUsername();
+                if (option === '2') clearAllPosts();
+                if (option === '3') exportPosts();
+                if (option === '4') toggleDarkMode();
+            }
+        }
+
+        // ============ DATA MANAGEMENT ============
+        function clearAllPosts() {
+            if (confirm('Are you sure you want to delete all posts? This cannot be undone.')) {
+                posts = [];
+                savePosts();
+                loadPosts();
+                showNotification('All posts cleared');
+            }
+        }
+
+        function exportPosts() {
+            const dataStr = JSON.stringify(posts, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `socialconnect-posts-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Posts exported successfully!');
+        }
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            localStorage.setItem('darkMode', darkMode.toString());
+            
+            if (darkMode) {
+                enableDarkMode();
+            } else {
+                disableDarkMode();
+            }
+            
+            showNotification(`Dark mode ${darkMode ? 'enabled' : 'disabled'}`);
+        }
+
+        function enableDarkMode() {
+            document.body.style.backgroundColor = '#18191a';
+            document.body.style.color = '#e4e6eb';
+            
+            // Update all white backgrounds
+            const elements = document.querySelectorAll('.sidebar, .create-post-card, .post-card, .modal-content, .live-stream-container');
+            elements.forEach(el => {
+                el.style.backgroundColor = '#242526';
+                el.style.color = '#e4e6eb';
+            });
+            
+            // Update inputs
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.style.backgroundColor = '#3a3b3c';
+                input.style.color = '#e4e6eb';
+                input.style.borderColor = '#3a3b3c';
+            });
+        }
+
+        function disableDarkMode() {
+            document.body.style.backgroundColor = '#f0f2f5';
+            document.body.style.color = '#1c1e21';
+            
+            const elements = document.querySelectorAll('.sidebar, .create-post-card, .post-card, .modal-content, .live-stream-container');
+            elements.forEach(el => {
+                el.style.backgroundColor = 'white';
+                el.style.color = '#1c1e21';
+            });
+            
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.style.backgroundColor = '#f0f2f5';
+                input.style.color = '#1c1e21';
+                input.style.borderColor = '#ddd';
+            });
+        }
+
+        // ============ SCHEDULED POSTS ============
+        function checkScheduledPosts() {
+            const now = new Date();
+            let newPostsAdded = false;
+            
+            for (let i = scheduledPosts.length - 1; i >= 0; i--) {
+                const post = scheduledPosts[i];
+                const postTime = new Date(post.timestamp);
+                
+                if (postTime <= now) {
+                    // Time to post!
+                    post.timestamp = now.toISOString();
+                    posts.unshift(post);
+                    scheduledPosts.splice(i, 1);
+                    newPostsAdded = true;
+                    
+                    addNotification(`Scheduled post published: "${post.text.substring(0, 50)}..."`);
+                }
+            }
+            
+            if (newPostsAdded) {
+                savePosts();
+                localStorage.setItem('scheduledPosts', JSON.stringify(scheduledPosts));
+                loadPosts();
+            }
+        }
+
+        // ============ SIMULATION FUNCTIONS ============
+        function simulateRealTimeUpdate() {
+            // Simulate occasional likes and comments from other users
+            if (posts.length > 0 && Math.random() > 0.7) {
+                const randomPost = posts[Math.floor(Math.random() * posts.length)];
+                if (!randomPost.liked && Math.random() > 0.5) {
+                    randomPost.likes++;
+                    savePosts();
+                    loadPosts();
+                    
+                    if (Math.random() > 0.8) {
+                        addNotification(`${randomPost.username || 'Someone'}'s post got a new like`);
+                    }
+                }
+            }
+        }
+
+        function simulateNewPostFromOthers() {
+            const otherUsers = ['Alice Johnson', 'Bob Smith', 'Charlie Brown', 'Diana Prince', 'Ethan Hunt'];
+            const randomUser = otherUsers[Math.floor(Math.random() * otherUsers.length)];
+            
+            if (Math.random() > 0.5) {
+                const newPost = {
+                    id: (Date.now() + Math.random()).toString(),
+                    text: getRandomPostText(),
+                    username: randomUser,
+                    timestamp: new Date().toISOString(),
+                    likes: Math.floor(Math.random() * 10),
+                    liked: false,
+                    comments: Math.random() > 0.7 ? [{
+                        username: otherUsers[Math.floor(Math.random() * otherUsers.length)],
+                        text: getRandomComment(),
+                        timestamp: new Date(Date.now() - Math.random() * 3600000).toISOString()
+                    }] : [],
+                    shares: Math.floor(Math.random() * 5),
+                    saved: false
+                };
+                
+                posts.unshift(newPost);
+                savePosts();
+                loadPosts();
+                
+                addNotification(`${randomUser} just posted: "${newPost.text.substring(0, 30)}..."`);
+            }
+        }
+
+        function getRandomPostText() {
+            const posts = [
+                "Just had the most amazing coffee! ☕",
+                "Working on my new project, excited to share soon!",
+                "Beautiful sunset today! 🌅",
+                "Learning new things every day! #NeverStopLearning",
+                "Just finished my morning workout! 💪",
+                "Can't wait for the weekend!",
+                "Working from home today, productivity level: 100%",
+                "Just read an amazing book, highly recommend!",
+                "The future is digital! #TechTrends",
+                "Creating content that matters! 📱"
+            ];
+            return posts[Math.floor(Math.random() * posts.length)];
+        }
+
+        function getRandomComment() {
+            const comments = [
+                "Great post!",
+                "I totally agree!",
+                "Thanks for sharing!",
+                "This is amazing!",
+                "Keep up the good work!",
+                "Nice!",
+                "Well said!",
+                "Interesting perspective!",
+                "Love this!",
+                "So true!"
+            ];
+            return comments[Math.floor(Math.random() * comments.length)];
+        }
+
+        function createInitialPosts() {
+            const initialPosts = [
+                {
+                    id: '1',
+                    text: "Welcome to SocialConnect! Share your ideas, photos, and videos with the world! 🚀",
+                    username: "Admin",
+                    timestamp: new Date(Date.now() - 3600000).toISOString(),
+                    likes: 42,
+                    liked: false,
+                    comments: [
+                        { username: "Jane", text: "Great platform!", timestamp: new Date(Date.now() - 1800000).toISOString() },
+                        { username: "Mike", text: "Excited to be here!", timestamp: new Date(Date.now() - 900000).toISOString() }
+                    ],
+                    shares: 5,
+                    saved: false
+                },
+                {
+                    id: '2',
+                    text: "Just uploaded my first video tutorial! Check it out! #WebDevelopment",
+                    username: "Sarah Wilson",
+                    timestamp: new Date(Date.now() - 7200000).toISOString(),
+                    mediaType: 'video',
+                    mediaData: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                    likes: 28,
+                    liked: false,
+                    comments: [
+                        { username: "John", text: "Awesome tutorial!", timestamp: new Date(Date.now() - 3600000).toISOString() }
+                    ],
+                    shares: 3,
+                    saved: false
+                },
+                {
+                    id: '3',
+                    text: "Morning view from my home office! 🌄",
+                    username: "Mike Johnson",
+                    timestamp: new Date(Date.now() - 10800000).toISOString(),
+                    mediaType: 'image',
+                    mediaData: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80',
+                    likes: 56,
+                    liked: true,
+                    comments: [],
+                    shares: 7,
+                    saved: true
+                }
+            ];
+            
+            posts.push(...initialPosts);
+            savePosts();
+            loadPosts();
+        }
+
+        // Initialize
+        window.onload = function() {
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchPosts();
+            });
+        };
     </script>
 </body>
 </html>
