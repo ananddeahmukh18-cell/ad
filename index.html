@@ -3,544 +3,686 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialConnect Pro - AI Social Media</title>
+    <title>SOCIAL CONNECT - The Ultimate Platform</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
     <style>
-        /* --- CSS STYLES --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; }
+        /* ============ THEME & RESET ============ */
         :root {
-            --primary-color: #1877f2; --secondary-color: #45bd62; --danger-color: #f02849;
-            --dark-color: #18191a; --dark-secondary: #242526; --text-primary: #e4e6eb;
+            --primary: #6c5ce7;
+            --primary-dark: #5849be;
+            --primary-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --accent: #fd79a8;
+            --bg-body: #dfe6e9;
+            --surface: #ffffff;
+            --text-main: #2d3436;
+            --text-light: #636e72;
+            --border: #b2bec3;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --radius: 12px;
         }
-        body { background-color: #f0f2f5; color: #1c1e21; min-height: 100vh; overflow-x: hidden; }
-        body.dark-mode { background-color: var(--dark-color); color: var(--text-primary); }
 
-        /* --- AUTH STYLES --- */
-        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .auth-card { background: white; border-radius: 10px; padding: 30px; width: 100%; max-width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .auth-header h1 { text-align: center; color: var(--primary-color); margin-bottom: 20px; }
-        .form-control { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; }
-        .btn-auth { width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        
-        /* --- MAIN APP STYLES --- */
-        .app-container { display: none; }
-        .header { background: white; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .search-bar { position: relative; width: 40%; }
-        .search-bar input { width: 100%; padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; background: #f0f2f5; }
-        
-        /* Search Results Dropdown */
-        .search-results {
-            position: absolute; top: 100%; left: 0; width: 100%; background: white; 
-            border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
-            display: none; max-height: 400px; overflow-y: auto; z-index: 2000; margin-top: 5px;
+        body.dark-mode {
+            --primary: #a29bfe;
+            --primary-dark: #6c5ce7;
+            --bg-body: #1e1e2f;
+            --surface: #2d2d44;
+            --text-main: #dfe6e9;
+            --text-light: #b2bec3;
+            --border: #40405c;
         }
-        .search-result-item { padding: 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f0f2f5; }
-        .search-result-item:hover { background: #f0f2f5; }
-        .search-user-info { flex: 1; }
-        .search-user-name { font-weight: bold; font-size: 14px; }
-        .search-user-idea { font-size: 12px; color: #65676b; }
-        .search-actions { display: flex; gap: 5px; }
-        .btn-sm { padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 12px; }
-        .btn-msg { background: var(--primary-color); color: white; }
-        .btn-call { background: var(--secondary-color); color: white; }
 
-        /* Navigation Icons */
-        .header-actions { display: flex; gap: 20px; align-items: center; }
-        .nav-icon { font-size: 24px; cursor: pointer; color: #65676b; position: relative; }
-        .nav-icon.active { color: var(--primary-color); }
-        .nav-icon:hover { color: var(--primary-color); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); transition: 0.3s; height: 100vh; overflow: hidden; }
+        a { text-decoration: none; color: var(--primary); font-weight: 600; }
+        
+        /* ============ UTILS ============ */
+        .hidden { display: none !important; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .btn { padding: 10px 20px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn-primary { background: var(--primary-gradient); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #ddd; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
 
-        /* Main Layout */
-        .main-content { display: flex; max-width: 1200px; margin: 20px auto; gap: 20px; padding: 0 10px; }
-        .feed-section { flex: 1; max-width: 600px; margin: 0 auto; }
+        /* ============ AUTHENTICATION ============ */
+        .auth-wrapper { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-body); z-index: 5000; display: flex; align-items: center; justify-content: center; }
+        .auth-card { background: var(--surface); padding: 40px; border-radius: 20px; width: 100%; max-width: 400px; box-shadow: var(--shadow); text-align: center; }
+        .auth-logo { font-size: 32px; font-weight: 800; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .auth-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-body); color: var(--text-main); }
+        
+        /* ============ LAYOUT ============ */
+        .app-layout { display: none; height: 100vh; grid-template-rows: 70px 1fr; }
+        
+        /* Header */
+        .header { background: var(--surface); padding: 0 30px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100; }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--primary); }
+        
+        /* Search */
+        .search-container { position: relative; width: 350px; }
+        .search-bar { width: 100%; padding: 10px 20px; border-radius: 30px; border: none; background: var(--bg-body); color: var(--text-main); }
+        .search-results { position: absolute; top: 110%; left: 0; width: 100%; background: var(--surface); border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); padding: 10px; display: none; z-index: 1000; }
+        .search-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; cursor: pointer; }
+        .search-item:hover { background: var(--bg-body); }
+        
+        /* Nav Icons */
+        .nav-icons { display: flex; gap: 25px; font-size: 22px; color: var(--text-light); }
+        .nav-item { cursor: pointer; position: relative; transition: 0.2s; }
+        .nav-item:hover, .nav-item.active { color: var(--primary); }
+        .notification-dot { position: absolute; top: -5px; right: -5px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; }
+
+        /* Main Body */
+        .main-container { display: grid; grid-template-columns: 280px 1fr 300px; gap: 30px; max-width: 1600px; margin: 0 auto; padding: 30px; width: 100%; overflow: hidden; }
+        
+        /* Sidebar Left */
+        .sidebar-left .menu-item { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 10px; color: var(--text-main); font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .sidebar-left .menu-item:hover, .sidebar-left .menu-item.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
+        
+        /* Feed Area */
+        .feed-area { overflow-y: auto; padding-right: 10px; scrollbar-width: none; }
+        .feed-area::-webkit-scrollbar { display: none; }
 
         /* Stories */
-        .story-container { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
-        .story-card { 
-            width: 110px; height: 190px; border-radius: 10px; position: relative; overflow: hidden; 
-            cursor: pointer; flex-shrink: 0; background: #000;
-        }
-        .story-card img, .story-card video { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.3s; }
-        .story-card:hover img { opacity: 1; transform: scale(1.05); }
-        .story-card .avatar { 
-            position: absolute; top: 10px; left: 10px; width: 35px; height: 35px; 
-            border-radius: 50%; border: 3px solid var(--primary-color); z-index: 2; 
-        }
-        .add-story-card { display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border: 1px dashed #ccc; }
+        .stories-wrapper { display: flex; gap: 15px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 10px; }
+        .story-card { min-width: 120px; height: 200px; border-radius: 15px; position: relative; overflow: hidden; cursor: pointer; box-shadow: var(--shadow); }
+        .story-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .story-card:hover img { transform: scale(1.05); }
+        .story-card.add-story { background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed var(--border); }
+        .story-user { position: absolute; bottom: 10px; left: 10px; color: white; font-weight: 600; font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
 
-        /* Story Viewer Modal */
-        .story-viewer {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 5000;
-            display: none; flex-direction: column;
-        }
-        .story-progress-bar { display: flex; gap: 5px; padding: 10px; }
-        .progress-segment { height: 3px; background: rgba(255,255,255,0.3); flex: 1; border-radius: 2px; overflow: hidden; }
-        .progress-fill { height: 100%; background: white; width: 0%; }
-        .story-content { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
-        .story-content img, .story-content video { max-width: 100%; max-height: 90vh; }
-        .story-close { position: absolute; top: 20px; right: 20px; color: white; font-size: 30px; cursor: pointer; z-index: 10; }
+        /* Create Post */
+        .create-post-box { background: var(--surface); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 25px; }
+        .post-input-area { display: flex; gap: 15px; margin-bottom: 15px; }
+        .post-input { width: 100%; border: none; background: var(--bg-body); padding: 12px 20px; border-radius: 30px; outline: none; color: var(--text-main); }
+        .post-options { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 15px; }
+        .post-option-btn { background: none; border: none; cursor: pointer; color: var(--text-light); display: flex; align-items: center; gap: 8px; font-weight: 500; }
+        .post-option-btn:hover { color: var(--primary); }
 
-        /* Posts */
-        .create-post { background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
-        .post-card { background: white; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; }
-        .post-header { padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }
-        .post-media { width: 100%; max-height: 500px; object-fit: cover; background: black; }
-        .post-actions { padding: 10px 15px; display: flex; justify-content: space-between; border-top: 1px solid #eee; }
-        .action-btn { background: none; border: none; font-size: 16px; cursor: pointer; color: #65676b; display: flex; align-items: center; gap: 5px; }
-        .action-btn:hover { color: var(--primary-color); }
+        /* Post Card */
+        .post { background: var(--surface); border-radius: var(--radius); margin-bottom: 25px; box-shadow: var(--shadow); overflow: hidden; animation: fadeIn 0.5s; }
+        .post-header { padding: 15px; display: flex; align-items: center; justify-content: space-between; }
+        .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .post-content { padding: 0 15px 15px; font-size: 15px; line-height: 1.5; }
+        .post-image { width: 100%; max-height: 500px; object-fit: cover; display: block; }
+        .post-actions { padding: 15px; display: flex; justify-content: space-around; border-top: 1px solid var(--border); }
+        .action-icon { cursor: pointer; color: var(--text-light); font-size: 18px; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .action-icon:hover { color: var(--primary); }
+        .action-icon.liked { color: var(--danger-color); }
 
-        /* Reels Section (TikTok Style) */
-        .reels-fullscreen {
-            display: none; height: calc(100vh - 60px); overflow-y: scroll; scroll-snap-type: y mandatory;
-            background: #000; position: relative;
-        }
-        .reel-item {
-            width: 100%; height: 100%; scroll-snap-align: start; position: relative; display: flex; justify-content: center; background: #111;
-        }
-        .reel-video { height: 100%; max-width: 100%; object-fit: cover; }
-        .reel-overlay {
-            position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; display: flex; justify-content: space-between; align-items: flex-end;
-        }
-        .reel-info h4 { margin-bottom: 5px; text-shadow: 1px 1px 2px black; }
-        .reel-buttons { display: flex; flex-direction: column; gap: 15px; align-items: center; }
-        .reel-btn { background: rgba(255,255,255,0.1); border-radius: 50%; width: 45px; height: 45px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
+        /* Right Sidebar */
+        .right-sidebar { background: var(--surface); padding: 20px; border-radius: var(--radius); height: fit-content; box-shadow: var(--shadow); }
+        .section-title { font-weight: 700; margin-bottom: 15px; color: var(--text-light); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
         
-        /* Live Interface */
-        .live-interface {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 4000;
-        }
-        .live-preview { width: 100%; height: 100%; object-fit: cover; }
-        .live-overlay { position: absolute; top: 20px; left: 20px; background: red; color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
-        .live-chat { position: absolute; bottom: 80px; left: 20px; height: 200px; width: 300px; overflow-y: auto; mask-image: linear-gradient(to top, black 80%, transparent 100%); }
-        .chat-msg { color: white; margin-bottom: 5px; text-shadow: 1px 1px 2px black; }
-        .live-controls { position: absolute; bottom: 20px; width: 100%; display: flex; justify-content: center; gap: 20px; }
-        .btn-live-action { width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; font-size: 20px; }
+        /* ============ FULLSCREEN VIEWS (Reels/Live) ============ */
+        .fullscreen-view { position: fixed; top: 70px; left: 0; width: 100%; height: calc(100vh - 70px); background: #000; z-index: 500; display: none; }
+        
+        /* Reels */
+        .reels-container { width: 100%; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; display: flex; flex-direction: column; align-items: center; }
+        .reel { width: 100%; max-width: 500px; height: 100%; scroll-snap-align: start; position: relative; flex-shrink: 0; background: #111; }
+        .reel video { width: 100%; height: 100%; object-fit: cover; }
+        .reel-ui { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; display: flex; justify-content: space-between; align-items: flex-end; }
+        .reel-actions { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+        .reel-btn { font-size: 24px; cursor: pointer; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
 
-        /* Utils */
-        .hidden { display: none !important; }
-        .show { display: block !important; }
+        /* Live */
+        .live-overlay { position: absolute; top: 20px; left: 20px; background: #e74c3c; padding: 5px 12px; border-radius: 4px; color: white; font-weight: bold; font-size: 14px; animation: pulse 2s infinite; }
+        .live-chat { position: absolute; bottom: 20px; left: 20px; width: 300px; max-height: 200px; overflow-y: auto; -webkit-mask-image: linear-gradient(to top, black 80%, transparent 100%); }
+        .chat-message { color: white; margin-bottom: 8px; text-shadow: 0 1px 2px black; font-size: 14px; }
+
+        /* Story Viewer */
+        .story-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 6000; display: none; align-items: center; justify-content: center; }
+        .story-content { width: 100%; max-width: 450px; height: 90vh; position: relative; border-radius: 10px; overflow: hidden; }
+        .progress-bar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 5px; z-index: 10; }
+        .progress-segment { height: 3px; background: rgba(255,255,255,0.3); flex: 1; border-radius: 2px; overflow: hidden; }
+        .progress-fill { height: 100%; background: white; width: 0%; transition: width 0.1s linear; }
+
+        /* Call Modal */
+        .call-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 7000; display: none; align-items: center; justify-content: center; flex-direction: column; color: white; }
+        .call-avatar { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--primary); margin-bottom: 20px; animation: pulse 1.5s infinite; }
+        
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Mobile Responsive */
+        @media (max-width: 1000px) { .main-container { grid-template-columns: 1fr; padding: 10px; } .sidebar-left, .right-sidebar { display: none; } }
     </style>
 </head>
 <body>
 
-    <div class="auth-container" id="authContainer">
+    <div class="auth-wrapper" id="authScreen">
         <div class="auth-card">
-            <div class="auth-header">
-                <h1>SocialConnect AI</h1>
-                <p>Search ideas, connect friends & watch AI Reels</p>
-            </div>
+            <div class="auth-logo">SOCIAL CONNECT</div>
+            <p style="color: var(--text-light); margin-bottom: 20px;">Connect, Share, and Discover Ideas.</p>
             
             <div id="loginForm">
-                <input type="text" id="loginId" class="form-control" placeholder="Username or Email" value="demo">
-                <input type="password" id="loginPass" class="form-control" placeholder="Password" value="demo">
-                <button class="btn-auth" onclick="login()">Log In</button>
-                <p style="text-align: center; margin-top: 10px; font-size: 14px;">
-                    Don't have an account? <a href="#" onclick="toggleAuth('signup')" style="color: var(--primary-color);">Sign Up</a>
-                </p>
+                <input type="text" class="auth-input" id="loginUser" placeholder="Username or Email">
+                <input type="password" class="auth-input" id="loginPass" placeholder="Password">
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="login()">Log In</button>
+                <div style="margin-top: 15px; font-size: 14px;">
+                    <span style="color: var(--primary); cursor: pointer;" onclick="showForgotPass()">Forgot Password?</span>
+                    <br><br>
+                    Don't have an account? <span style="color: var(--primary); cursor: pointer; font-weight: bold;" onclick="toggleAuthMode()">Sign Up</span>
+                </div>
             </div>
 
             <div id="signupForm" class="hidden">
-                <input type="text" id="regName" class="form-control" placeholder="Full Name">
-                <input type="text" id="regUser" class="form-control" placeholder="Username">
-                <input type="email" id="regEmail" class="form-control" placeholder="Email">
-                <input type="password" id="regPass" class="form-control" placeholder="Password">
-                <button class="btn-auth" onclick="signup()">Sign Up</button>
-                <p style="text-align: center; margin-top: 10px; font-size: 14px;">
-                    Already have an account? <a href="#" onclick="toggleAuth('login')" style="color: var(--primary-color);">Log In</a>
-                </p>
+                <input type="text" class="auth-input" id="regName" placeholder="Full Name">
+                <input type="text" class="auth-input" id="regUser" placeholder="Username">
+                <input type="email" class="auth-input" id="regEmail" placeholder="Email">
+                <input type="password" class="auth-input" id="regPass" placeholder="Password">
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="signup()">Create Account</button>
+                <div style="margin-top: 15px; font-size: 14px;">
+                    Already have an account? <span style="color: var(--primary); cursor: pointer; font-weight: bold;" onclick="toggleAuthMode()">Log In</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="app-container" id="appContainer">
+    <div class="app-layout" id="appLayout">
+        
         <header class="header">
-            <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">SocialAI</div>
+            <div class="logo-area"><i class="fas fa-globe"></i> SOCIAL CONNECT</div>
             
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="Search friends, ideas..." onkeyup="handleSearch()">
+            <div class="search-container">
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search friends & ideas..." onkeyup="searchUsers()">
                 <div class="search-results" id="searchResults"></div>
             </div>
 
-            <div class="header-actions">
-                <i class="fas fa-home nav-icon active" onclick="switchTab('feed')"></i>
-                <i class="fas fa-film nav-icon" onclick="switchTab('reels')"></i> <i class="fas fa-plus-square nav-icon" onclick="openCreatePost()"></i>
-                <i class="fas fa-video nav-icon" style="color: red;" onclick="startLive()"></i> <div class="avatar" id="headerAvatar" onclick="alert('Profile Settings')">U</div>
+            <div class="nav-icons">
+                <div class="nav-item active" onclick="switchView('feed')"><i class="fas fa-home"></i></div>
+                <div class="nav-item" onclick="switchView('reels')"><i class="fas fa-video"></i></div>
+                <div class="nav-item" onclick="switchView('watch')"><i class="fab fa-youtube"></i></div>
+                <div class="nav-item" onclick="switchView('messages')">
+                    <i class="fas fa-comment-dots"></i>
+                    <div class="notification-dot"></div>
+                </div>
+                <div class="nav-item" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></div>
+                <div class="avatar" id="headerAvatar" style="width: 35px; height: 35px; font-size: 14px;">U</div>
+                <div class="nav-item" onclick="logout()" style="font-size: 18px;"><i class="fas fa-sign-out-alt"></i></div>
             </div>
         </header>
 
-        <div class="main-content">
-            <div class="feed-section" id="feedSection">
+        <div class="main-container" id="mainContainer">
+            
+            <aside class="sidebar-left">
+                <div class="menu-item active" onclick="switchView('feed')"><i class="fas fa-newspaper" style="color: #6c5ce7;"></i> News Feed</div>
+                <div class="menu-item" onclick="switchView('friends')"><i class="fas fa-user-friends" style="color: #fd79a8;"></i> Friends</div>
+                <div class="menu-item" onclick="switchView('messages')"><i class="fas fa-comments" style="color: #00b894;"></i> Messenger</div>
+                <div class="menu-item" onclick="switchView('watch')"><i class="fas fa-play-circle" style="color: #d63031;"></i> Watch</div>
+                <div class="menu-item" onclick="switchView('reels')"><i class="fab fa-tiktok" style="color: #2d3436;"></i> Reels</div>
+                <div class="menu-item" onclick="startLive()"><i class="fas fa-broadcast-tower" style="color: #e17055;"></i> Go Live</div>
+                <hr style="margin: 15px 0; border-color: var(--border);">
+                <div class="section-title">Your Shortcuts</div>
+                <div class="menu-item"><i class="fas fa-gamepad"></i> Gaming</div>
+                <div class="menu-item"><i class="fas fa-calendar-alt"></i> Events</div>
+            </aside>
+
+            <main class="feed-area" id="feedArea">
                 
-                <div class="story-container" id="storyContainer">
-                    <div class="story-card add-story-card" onclick="document.getElementById('storyInput').click()">
-                        <i class="fas fa-plus-circle" style="font-size: 30px; color: var(--primary-color);"></i>
-                        <span style="font-size: 12px; margin-top: 5px;">Add Story</span>
-                        <input type="file" id="storyInput" hidden accept="image/*,video/*" onchange="uploadStory(this)">
+                <div class="stories-wrapper" id="storiesWrapper">
+                    <div class="story-card add-story" onclick="document.getElementById('storyUpload').click()">
+                        <i class="fas fa-plus-circle" style="font-size: 30px; color: var(--primary);"></i>
+                        <span style="font-weight: 600; font-size: 12px; margin-top: 5px;">Create Story</span>
+                        <input type="file" id="storyUpload" hidden accept="image/*,video/*" onchange="uploadStory(this)">
                     </div>
                     </div>
 
-                <div class="create-post">
-                    <div style="display: flex; gap: 10px;">
+                <div class="create-post-box">
+                    <div class="post-input-area">
                         <div class="avatar" id="postAvatar">U</div>
-                        <input type="text" id="postText" placeholder="Share your ideas..." style="flex: 1; border: none; outline: none; background: #f0f2f5; padding: 10px; border-radius: 20px;">
+                        <input type="text" class="post-input" id="postText" placeholder="What's on your mind? Share your ideas...">
                     </div>
-                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-                        <button class="action-btn" onclick="document.getElementById('postImgInput').click()"><i class="fas fa-image" style="color: green;"></i> Photo</button>
-                        <input type="file" id="postImgInput" hidden accept="image/*" onchange="previewPostImage(this)">
-                        <button class="btn-auth" style="width: auto; padding: 5px 20px;" onclick="createPost()">Post</button>
+                    <div class="post-options">
+                        <button class="post-option-btn" onclick="document.getElementById('postImgUpload').click()">
+                            <i class="fas fa-image" style="color: #00b894;"></i> Photo/Video
+                        </button>
+                        <input type="file" id="postImgUpload" hidden accept="image/*" onchange="handleFileSelect(this)">
+                        <button class="post-option-btn" onclick="startLive()">
+                            <i class="fas fa-video" style="color: #e17055;"></i> Live Video
+                        </button>
+                        <button class="btn btn-primary" style="padding: 8px 25px;" onclick="createPost()">Post</button>
                     </div>
                 </div>
 
                 <div id="postsFeed"></div>
-            </div>
+            </main>
 
-            <div class="reels-fullscreen" id="reelsSection">
+            <aside class="right-sidebar" id="rightSidebar">
+                <div class="section-title">Sponsored</div>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+                
+                <div class="section-title">Trending Ideas</div>
+                <div class="menu-item">#ArtificialIntelligence</div>
+                <div class="menu-item">#SocialConnectLaunch</div>
+                <div class="menu-item">#WebDevelopment</div>
+            </aside>
+        </div>
+
+        <div class="fullscreen-view" id="reelsView">
+            <div style="position: absolute; top: 20px; left: 20px; z-index: 100; cursor: pointer; color: white; font-size: 24px;" onclick="closeFullscreen()"><i class="fas fa-arrow-left"></i> Back to Feed</div>
+            <div class="reels-container" id="reelsContainer">
                 </div>
         </div>
-    </div>
 
-    <div class="story-viewer" id="storyViewer">
-        <div class="story-progress-bar" id="storyProgress"></div>
-        <div class="story-close" onclick="closeStory()">&times;</div>
-        <div class="story-content" id="storyContent">
+        <div class="fullscreen-view" id="liveView" style="background: #2d3436;">
+            <div class="live-overlay">🔴 LIVE</div>
+            <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?w=1000" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.6;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 24px; text-align: center;">
+                <i class="fas fa-camera fa-3x"></i><br><br>Broadcasting to your friends...
             </div>
-    </div>
-
-    <div class="live-interface" id="liveInterface">
-        <div class="live-overlay">🔴 LIVE</div>
-        <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="live-preview" id="livePreview">
-        
-        <div class="live-chat" id="liveChat">
-            <div class="chat-msg"><b>User1:</b> Hello! 👋</div>
-            <div class="chat-msg"><b>User2:</b> Cool stream!</div>
+            <div class="live-chat" id="liveChatBox"></div>
+            <div style="position: absolute; bottom: 20px; width: 100%; display: flex; justify-content: center;">
+                <button class="btn" style="background: #e74c3c; color: white;" onclick="closeFullscreen()">End Broadcast</button>
+            </div>
         </div>
 
-        <div class="live-controls">
-            <button class="btn-live-action" style="background: red; color: white;" onclick="endLive()"><i class="fas fa-times"></i></button>
-            <button class="btn-live-action" style="background: #333; color: white;" onclick="switchCamera()"><i class="fas fa-sync"></i></button>
+        <div class="story-modal" id="storyModal">
+            <div class="story-content">
+                <div class="progress-bar" id="storyProgress"></div>
+                <img id="storyImage" src="" style="width: 100%; height: 100%; object-fit: cover;">
+                <div style="position: absolute; top: 20px; right: 20px; color: white; font-size: 24px; cursor: pointer;" onclick="closeStory()">&times;</div>
+            </div>
         </div>
+
+        <div class="call-modal" id="callModal">
+            <img src="" class="call-avatar" id="callAvatarImg">
+            <h2 id="callName">Friend Name</h2>
+            <p id="callStatus">Calling...</p>
+            <div style="margin-top: 50px; display: flex; gap: 30px;">
+                <div class="btn" style="background: #e74c3c; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;" onclick="endCall()"><i class="fas fa-phone-slash"></i></div>
+                <div class="btn" style="background: #00b894; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;" onclick="alert('Connected!')"><i class="fas fa-video"></i></div>
+            </div>
+        </div>
+
+        <div class="feed-area hidden" id="messageView" style="padding: 20px;">
+            <h2 style="margin-bottom: 20px;">Messages</h2>
+            <div id="conversationList"></div>
+        </div>
+
     </div>
 
     <script>
-        // --- DATA & STATE ---
+        // ============ INITIAL CONFIG ============
+        // EmailJS setup (Optional/Placeholder for real implementation)
+        (function() {
+            // emailjs.init("YOUR_PUBLIC_KEY"); // Uncomment and add key if using real emails
+        })();
+
+        // State
         let currentUser = null;
         let users = [
-            { id: 'u1', name: 'AI Generator', idea: 'Creating the future of art', avatar: '#ff0055' },
-            { id: 'u2', name: 'Tech Insider', idea: 'Latest gadget reviews', avatar: '#00ccff' },
-            { id: 'u3', name: 'Travel Buddy', idea: 'Backpacking across Europe', avatar: '#44bb44' }
+            { id: 'u1', name: 'John Doe', idea: 'Looking for startup partners', avatar: 'https://randomuser.me/api/portraits/men/32.jpg' },
+            { id: 'u2', name: 'Sarah Smith', idea: 'Traveling to Bali next week!', avatar: 'https://randomuser.me/api/portraits/women/44.jpg' },
+            { id: 'u3', name: 'Tech Guru', idea: 'AI is the future.', avatar: 'https://randomuser.me/api/portraits/men/85.jpg' }
         ];
-        
         let posts = [
-            { id: 1, user: 'AI Generator', text: 'Just generated this landscape! 🎨', image: 'https://images.unsplash.com/photo-1618331835717-801e976710b2?w=600', likes: 120 },
-            { id: 2, user: 'Tech Insider', text: 'The new VR headset is insane.', image: null, likes: 45 }
+            { id: 1, user: 'John Doe', avatar: 'https://randomuser.me/api/portraits/men/32.jpg', text: 'Welcome to SOCIAL CONNECT! This is the best place to share ideas.', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600', likes: 124, comments: 12 },
+            { id: 2, user: 'Sarah Smith', avatar: 'https://randomuser.me/api/portraits/women/44.jpg', text: 'Loving the new interface update! #SocialConnect', image: null, likes: 89, comments: 5 }
         ];
-
         let stories = [
-            { id: 's1', user: 'Tech Insider', type: 'image', src: 'https://images.unsplash.com/photo-1531297461136-82lw9z211793?w=400', viewed: false },
-            { id: 's2', user: 'Travel Buddy', type: 'image', src: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400', viewed: false }
+            { id: 's1', user: 'Tech Guru', img: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=400', viewed: false },
+            { id: 's2', user: 'Sarah Smith', img: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400', viewed: false }
         ];
-
-        // AI Reels Data (Mock Videos)
         let reels = [
-            { id: 'r1', user: 'FutureAI', desc: 'AI Robot walking smoothly 🤖 #future #ai', src: 'https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fd273d2c6d9a064f3ae35579b2bbdf&profile_id=164&oauth2_token_id=57447761' },
-            { id: 'r2', user: 'NatureLover', desc: 'Cyberpunk Cityscape 🌃 #art', src: 'https://player.vimeo.com/external/494227845.sd.mp4?s=2377b63f27f062776c9632363760a92024b4f3b7&profile_id=165&oauth2_token_id=57447761' },
-            { id: 'r3', user: 'CodeMaster', desc: 'Coding workspace setup 💻 #setup', src: 'https://player.vimeo.com/external/477062402.sd.mp4?s=97c9b0c7937397b96044733324d6736270387498&profile_id=165&oauth2_token_id=57447761' },
-            { id: 'r4', user: 'SpaceX', desc: 'Galaxy animation ✨ #space', src: 'https://player.vimeo.com/external/394663363.sd.mp4?s=01375d3362094c97966974972e3940263f339f4e&profile_id=164&oauth2_token_id=57447761' }
+            { id: 'r1', user: 'NatureLife', desc: 'Beautiful waterfall 🌊', src: 'https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fd273d2c6d9a064f3ae35579b2bbdf&profile_id=164&oauth2_token_id=57447761' },
+            { id: 'r2', user: 'CityVibes', desc: 'Night drive 🚗', src: 'https://player.vimeo.com/external/494227845.sd.mp4?s=2377b63f27f062776c9632363760a92024b4f3b7&profile_id=165&oauth2_token_id=57447761' },
+            { id: 'r3', user: 'TechDaily', desc: 'Coding setup 💻', src: 'https://player.vimeo.com/external/477062402.sd.mp4?s=97c9b0c7937397b96044733324d6736270387498&profile_id=165&oauth2_token_id=57447761' }
         ];
 
-        // --- INIT ---
+        // ============ AUTHENTICATION ============
         window.onload = function() {
-            if(localStorage.getItem('sc_user')) {
-                currentUser = JSON.parse(localStorage.getItem('sc_user'));
-                showApp();
+            const savedUser = localStorage.getItem('socialConnectUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                loadApp();
             }
         };
 
-        // --- AUTHENTICATION ---
-        function toggleAuth(type) {
+        function toggleAuthMode() {
             document.getElementById('loginForm').classList.toggle('hidden');
             document.getElementById('signupForm').classList.toggle('hidden');
         }
 
         function login() {
-            // Simplified login - no password check for demo
-            let user = document.getElementById('loginId').value;
-            if(user) {
-                currentUser = { name: user, avatar: '#'+Math.floor(Math.random()*16777215).toString(16) };
-                localStorage.setItem('sc_user', JSON.stringify(currentUser));
-                showApp();
+            const user = document.getElementById('loginUser').value;
+            if (user) {
+                // Bypass OTP for smooth demo
+                currentUser = { name: user, username: '@'+user.toLowerCase().replace(' ', ''), avatar: 'https://ui-avatars.com/api/?name='+user+'&background=6c5ce7&color=fff' };
+                localStorage.setItem('socialConnectUser', JSON.stringify(currentUser));
+                loadApp();
+            } else {
+                alert("Please enter a username");
             }
         }
 
         function signup() {
-            let name = document.getElementById('regName').value;
-            if(name) {
-                currentUser = { name: name, avatar: '#'+Math.floor(Math.random()*16777215).toString(16) };
-                users.push({ id: 'u'+Date.now(), name: name, idea: 'New User', avatar: currentUser.avatar });
-                localStorage.setItem('sc_user', JSON.stringify(currentUser));
-                showApp();
+            const name = document.getElementById('regName').value;
+            if (name) {
+                currentUser = { name: name, username: '@'+name.toLowerCase().replace(' ', ''), avatar: 'https://ui-avatars.com/api/?name='+name+'&background=6c5ce7&color=fff' };
+                users.push({ id: 'u'+Date.now(), name: name, idea: 'Just joined!', avatar: currentUser.avatar });
+                localStorage.setItem('socialConnectUser', JSON.stringify(currentUser));
+                loadApp();
             }
         }
 
-        function showApp() {
-            document.getElementById('authContainer').classList.add('hidden');
-            document.getElementById('appContainer').classList.add('show');
-            document.getElementById('headerAvatar').innerText = currentUser.name[0].toUpperCase();
-            document.getElementById('headerAvatar').style.background = currentUser.avatar;
-            document.getElementById('postAvatar').innerText = currentUser.name[0].toUpperCase();
-            document.getElementById('postAvatar').style.background = currentUser.avatar;
+        function logout() {
+            localStorage.removeItem('socialConnectUser');
+            location.reload();
+        }
+
+        function showForgotPass() {
+            // Simplified logic as OTP was requested to be removed from login flow
+            const email = prompt("Enter your email to reset password:");
+            if(email) alert("Password reset link sent to " + email);
+        }
+
+        function loadApp() {
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('appLayout').style.display = 'grid';
+            
+            // Set User Data
+            document.getElementById('headerAvatar').innerHTML = `<img src="${currentUser.avatar}" style="width:100%;height:100%;border-radius:50%">`;
+            document.getElementById('postAvatar').innerHTML = `<img src="${currentUser.avatar}" style="width:100%;height:100%;border-radius:50%">`;
             
             renderStories();
             renderPosts();
             renderReels();
+            renderMessages();
         }
 
-        // --- SEARCH FRIENDS FUNCTIONALITY ---
-        function handleSearch() {
-            let query = document.getElementById('searchInput').value.toLowerCase();
-            let resultsDiv = document.getElementById('searchResults');
-            resultsDiv.innerHTML = '';
-
-            if (query.length < 1) {
-                resultsDiv.style.display = 'none';
-                return;
-            }
-
-            let matches = users.filter(u => u.name.toLowerCase().includes(query) || u.idea.toLowerCase().includes(query));
-
-            if (matches.length > 0) {
-                resultsDiv.style.display = 'block';
-                matches.forEach(u => {
-                    let item = document.createElement('div');
-                    item.className = 'search-result-item';
-                    item.innerHTML = `
-                        <div class="avatar" style="background:${u.avatar}">${u.name[0]}</div>
-                        <div class="search-user-info">
-                            <div class="search-user-name">${u.name}</div>
-                            <div class="search-user-idea">💡 ${u.idea}</div>
-                        </div>
-                        <div class="search-actions">
-                            <button class="btn-sm btn-msg" onclick="alert('Chat with ${u.name}')"><i class="fas fa-comment"></i></button>
-                            <button class="btn-sm btn-call" onclick="alert('Calling ${u.name}...')"><i class="fas fa-phone"></i></button>
-                        </div>
-                    `;
-                    resultsDiv.appendChild(item);
-                });
-            } else {
-                resultsDiv.style.display = 'none';
+        // ============ NAVIGATION & VIEWS ============
+        function switchView(view) {
+            // Reset Views
+            document.getElementById('feedArea').classList.remove('hidden');
+            document.getElementById('messageView').classList.add('hidden');
+            document.getElementById('reelsView').style.display = 'none';
+            document.getElementById('liveView').style.display = 'none';
+            
+            // Highlight Icon
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            if (view === 'feed') {
+                document.querySelector('.nav-item:nth-child(1)').classList.add('active');
+            } else if (view === 'reels') {
+                document.querySelector('.nav-item:nth-child(2)').classList.add('active');
+                document.getElementById('reelsView').style.display = 'block';
+                // Auto play first reel
+                const firstVideo = document.querySelector('.reel video');
+                if(firstVideo) firstVideo.play();
+            } else if (view === 'watch') {
+                document.querySelector('.nav-item:nth-child(3)').classList.add('active');
+                alert("Watch Section: Use Reels for vertical video or Feed for standard posts!");
+            } else if (view === 'messages') {
+                document.querySelector('.nav-item:nth-child(4)').classList.add('active');
+                document.getElementById('feedArea').classList.add('hidden');
+                document.getElementById('messageView').classList.remove('hidden');
             }
         }
 
-        // --- STORIES SYSTEM ---
-        function renderStories() {
-            let container = document.getElementById('storyContainer');
-            // Keep the 'Add Story' card
-            let addCard = container.firstElementChild;
+        function closeFullscreen() {
+            document.getElementById('reelsView').style.display = 'none';
+            document.getElementById('liveView').style.display = 'none';
+            // Stop all videos
+            document.querySelectorAll('video').forEach(v => v.pause());
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // ============ FEED & POSTS ============
+        let selectedFile = null;
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) { selectedFile = e.target.result; alert("Photo selected!"); }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function createPost() {
+            const text = document.getElementById('postText').value;
+            if (!text && !selectedFile) return alert("Write something or add a photo!");
+
+            const newPost = {
+                id: Date.now(),
+                user: currentUser.name,
+                avatar: currentUser.avatar,
+                text: text,
+                image: selectedFile,
+                likes: 0,
+                comments: 0
+            };
+
+            posts.unshift(newPost);
+            renderPosts();
+            
+            // Reset Inputs
+            document.getElementById('postText').value = '';
+            document.getElementById('postImgUpload').value = '';
+            selectedFile = null;
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('postsFeed');
             container.innerHTML = '';
-            container.appendChild(addCard);
-
-            stories.forEach((s, index) => {
-                let card = document.createElement('div');
-                card.className = 'story-card';
-                card.onclick = () => openStoryViewer(index);
-                card.innerHTML = `
-                    <div class="avatar" style="background:orange">${s.user[0]}</div>
-                    ${s.type === 'video' ? `<video src="${s.src}"></video>` : `<img src="${s.src}">`}
-                    <div style="position:absolute; bottom:5px; left:5px; color:white; font-size:12px; font-weight:bold;">${s.user}</div>
+            
+            posts.forEach(post => {
+                const postHTML = `
+                    <div class="post">
+                        <div class="post-header">
+                            <div class="user-info">
+                                <img src="${post.avatar}" class="avatar">
+                                <div>${post.user}<br><span style="font-size:12px;color:var(--text-light);font-weight:400">Just now</span></div>
+                            </div>
+                            <i class="fas fa-ellipsis-h" style="color:var(--text-light)"></i>
+                        </div>
+                        <div class="post-content">${post.text}</div>
+                        ${post.image ? `<img src="${post.image}" class="post-image">` : ''}
+                        <div class="post-actions">
+                            <div class="action-icon" onclick="toggleLike(this)"><i class="far fa-heart"></i> ${post.likes} Likes</div>
+                            <div class="action-icon"><i class="far fa-comment"></i> ${post.comments} Comments</div>
+                            <div class="action-icon"><i class="fas fa-share"></i> Share</div>
+                        </div>
+                    </div>
                 `;
-                container.appendChild(card);
+                container.innerHTML += postHTML;
+            });
+        }
+
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('liked')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+            }
+        }
+
+        // ============ STORIES ============
+        function renderStories() {
+            const container = document.getElementById('storiesWrapper');
+            // Keep Add Story button
+            let addBtn = container.firstElementChild;
+            container.innerHTML = '';
+            container.appendChild(addBtn);
+
+            stories.forEach((story, index) => {
+                const html = `
+                    <div class="story-card" onclick="viewStory(${index})">
+                        <img src="${story.img}">
+                        <div class="story-user">${story.user}</div>
+                    </div>
+                `;
+                container.innerHTML += html;
             });
         }
 
         function uploadStory(input) {
-            if(input.files && input.files[0]) {
-                let reader = new FileReader();
-                reader.onload = function(e) {
-                    let type = input.files[0].type.startsWith('video') ? 'video' : 'image';
-                    stories.unshift({ id: 's'+Date.now(), user: currentUser.name, type: type, src: e.target.result });
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) { 
+                    stories.unshift({ id: Date.now(), user: currentUser.name, img: e.target.result, viewed: false });
                     renderStories();
                 }
                 reader.readAsDataURL(input.files[0]);
             }
         }
 
-        let currentStoryIndex = 0;
-        let storyInterval;
-
-        function openStoryViewer(index) {
-            currentStoryIndex = index;
-            let viewer = document.getElementById('storyViewer');
-            viewer.style.display = 'flex';
-            showStorySlide();
-        }
-
-        function showStorySlide() {
-            let story = stories[currentStoryIndex];
-            let content = document.getElementById('storyContent');
-            let progress = document.getElementById('storyProgress');
+        let storyTimer;
+        function viewStory(index) {
+            const story = stories[index];
+            document.getElementById('storyImage').src = story.img;
+            document.getElementById('storyModal').style.display = 'flex';
             
-            // Render Content
-            if(story.type === 'video') {
-                content.innerHTML = `<video src="${story.src}" autoplay style="width:100%"></video>`;
-            } else {
-                content.innerHTML = `<img src="${story.src}">`;
-            }
+            // Progress Bar Animation
+            const bar = document.getElementById('storyProgress');
+            bar.innerHTML = '<div class="progress-segment"><div class="progress-fill" style="width:0%"></div></div>';
+            
+            setTimeout(() => {
+                document.querySelector('.progress-fill').style.width = '100%';
+                document.querySelector('.progress-fill').style.transition = 'width 3s linear';
+            }, 50);
 
-            // Render Progress Bar
-            progress.innerHTML = '';
-            stories.forEach((_, i) => {
-                let seg = document.createElement('div');
-                seg.className = 'progress-segment';
-                let fill = document.createElement('div');
-                fill.className = 'progress-fill';
-                // Simple logic: filled if past, empty if future, animating if current
-                if (i < currentStoryIndex) fill.style.width = '100%';
-                else if (i === currentStoryIndex) {
-                    fill.style.width = '0%'; 
-                    setTimeout(() => fill.style.width = '100%', 50); // animate CSS
-                    fill.style.transition = 'width 3s linear';
-                }
-                seg.appendChild(fill);
-                progress.appendChild(seg);
-            });
-
-            // Auto advance
-            clearTimeout(storyInterval);
-            storyInterval = setTimeout(() => {
-                if(currentStoryIndex < stories.length - 1) {
-                    currentStoryIndex++;
-                    showStorySlide();
-                } else {
-                    closeStory();
-                }
+            storyTimer = setTimeout(() => {
+                closeStory();
             }, 3000);
         }
 
         function closeStory() {
-            clearTimeout(storyInterval);
-            document.getElementById('storyViewer').style.display = 'none';
+            clearTimeout(storyTimer);
+            document.getElementById('storyModal').style.display = 'none';
         }
 
-        // --- REELS SYSTEM (AI REELS) ---
-        function renderReels() {
-            let container = document.getElementById('reelsSection');
-            container.innerHTML = '';
-            reels.forEach(reel => {
-                let div = document.createElement('div');
-                div.className = 'reel-item';
-                div.innerHTML = `
-                    <video class="reel-video" src="${reel.src}" loop onclick="this.paused ? this.play() : this.pause()"></video>
-                    <div class="reel-overlay">
-                        <div class="reel-info">
-                            <h4>@${reel.user}</h4>
-                            <p>${reel.desc}</p>
-                        </div>
-                        <div class="reel-buttons">
-                            <div class="reel-btn" onclick="alert('Liked!')"><i class="fas fa-heart"></i></div>
-                            <div class="reel-btn" onclick="alert('Comment!')"><i class="fas fa-comment"></i></div>
-                            <div class="reel-btn" onclick="alert('Shared!')"><i class="fas fa-share"></i></div>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
+        // ============ FRIEND SEARCH ============
+        function searchUsers() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultBox = document.getElementById('searchResults');
+            resultBox.innerHTML = '';
+            
+            if (!query) {
+                resultBox.style.display = 'none';
+                return;
+            }
 
-            // Auto-play observer
-            let observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    let video = entry.target.querySelector('video');
-                    if(entry.isIntersecting) video.play();
-                    else { video.pause(); video.currentTime = 0; }
+            const matches = users.filter(u => u.name.toLowerCase().includes(query) || u.idea.toLowerCase().includes(query));
+            
+            if (matches.length > 0) {
+                resultBox.style.display = 'block';
+                matches.forEach(u => {
+                    const div = document.createElement('div');
+                    div.className = 'search-item';
+                    div.innerHTML = `
+                        <img src="${u.avatar}" class="avatar">
+                        <div style="flex:1">
+                            <div style="font-weight:600">${u.name}</div>
+                            <div style="font-size:12px;color:var(--text-light)">💡 ${u.idea}</div>
+                        </div>
+                        <i class="fas fa-comment-dots" style="color:var(--primary)" onclick="startChat('${u.name}')"></i>
+                        <i class="fas fa-phone" style="color:var(--accent)" onclick="startCall('${u.name}', '${u.avatar}')"></i>
+                    `;
+                    resultBox.appendChild(div);
                 });
-            }, { threshold: 0.6 });
-
-            document.querySelectorAll('.reel-item').forEach(item => observer.observe(item));
-        }
-
-        // --- LIVE SYSTEM ---
-        function startLive() {
-            document.getElementById('liveInterface').style.display = 'block';
-            // Start mock chat
-            setInterval(() => {
-                let chat = document.getElementById('liveChat');
-                let msgs = ['Cool!', 'Hi there!', 'Awesome quality', 'Hello from India', '❤️', '🔥'];
-                let msg = document.createElement('div');
-                msg.className = 'chat-msg';
-                msg.innerHTML = `<b>User${Math.floor(Math.random()*100)}:</b> ${msgs[Math.floor(Math.random()*msgs.length)]}`;
-                chat.appendChild(msg);
-                chat.scrollTop = chat.scrollHeight;
-            }, 2000);
-        }
-
-        function endLive() {
-            document.getElementById('liveInterface').style.display = 'none';
-        }
-
-        function switchCamera() {
-            alert('Switching camera (simulated)');
-        }
-
-        // --- POST SYSTEM ---
-        function createPost() {
-            let text = document.getElementById('postText').value;
-            if(!text) return;
-            let post = {
-                id: Date.now(),
-                user: currentUser.name,
-                text: text,
-                image: null, // Basic text post for demo
-                likes: 0
-            };
-            posts.unshift(post);
-            renderPosts();
-            document.getElementById('postText').value = '';
-        }
-
-        function renderPosts() {
-            let container = document.getElementById('postsFeed');
-            container.innerHTML = '';
-            posts.forEach(p => {
-                let div = document.createElement('div');
-                div.className = 'post-card';
-                div.innerHTML = `
-                    <div class="post-header">
-                        <div class="avatar" style="background:${stringToColor(p.user)}">${p.user[0]}</div>
-                        <div style="font-weight:bold">${p.user}</div>
-                    </div>
-                    ${p.image ? `<img src="${p.image}" class="post-media">` : ''}
-                    <div style="padding:10px">${p.text}</div>
-                    <div class="post-actions">
-                        <button class="action-btn" onclick="alert('Liked')"><i class="far fa-heart"></i> ${p.likes}</button>
-                        <button class="action-btn"><i class="far fa-comment"></i> Comment</button>
-                        <button class="action-btn"><i class="far fa-share-square"></i> Share</button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        // --- UTILS ---
-        function switchTab(tab) {
-            document.querySelectorAll('.nav-icon').forEach(i => i.classList.remove('active'));
-            if(tab === 'feed') {
-                document.getElementById('feedSection').classList.remove('hidden');
-                document.getElementById('reelsSection').style.display = 'none';
-            } else if (tab === 'reels') {
-                document.getElementById('feedSection').classList.add('hidden');
-                document.getElementById('reelsSection').style.display = 'block';
-                // Trigger play on first reel
-                let firstReel = document.querySelector('.reel-video');
-                if(firstReel) firstReel.play();
+            } else {
+                resultBox.style.display = 'none';
             }
         }
 
-        function stringToColor(str) {
-            let hash = 0;
-            for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
-            let c = (hash & 0x00FFFFFF).toString(16).toUpperCase();
-            return '#' + "00000".substring(0, 6 - c.length) + c;
+        // ============ MESSAGING & CALLS ============
+        function renderMessages() {
+            const container = document.getElementById('conversationList');
+            container.innerHTML = '';
+            users.forEach(u => {
+                container.innerHTML += `
+                    <div class="search-item" onclick="startChat('${u.name}')" style="background:var(--bg-body); margin-bottom:10px;">
+                        <img src="${u.avatar}" class="avatar">
+                        <div style="flex:1">
+                            <div style="font-weight:600">${u.name}</div>
+                            <div style="font-size:13px;color:var(--text-light)">Tap to chat...</div>
+                        </div>
+                        <i class="fas fa-phone" onclick="event.stopPropagation(); startCall('${u.name}', '${u.avatar}')"></i>
+                    </div>
+                `;
+            });
+        }
+
+        function startChat(name) {
+            alert(`Opening chat with ${name}... (Feature simulated)`);
+            switchView('messages');
+        }
+
+        function startCall(name, avatar) {
+            document.getElementById('callName').innerText = name;
+            document.getElementById('callAvatarImg').src = avatar;
+            document.getElementById('callModal').style.display = 'flex';
+        }
+
+        function endCall() {
+            document.getElementById('callModal').style.display = 'none';
+        }
+
+        // ============ REELS & LIVE ============
+        function renderReels() {
+            const container = document.getElementById('reelsContainer');
+            container.innerHTML = '';
+            reels.forEach(reel => {
+                const html = `
+                    <div class="reel">
+                        <video src="${reel.src}" loop onclick="this.paused ? this.play() : this.pause()"></video>
+                        <div class="reel-ui">
+                            <div>
+                                <h3>@${reel.user}</h3>
+                                <p>${reel.desc}</p>
+                            </div>
+                            <div class="reel-actions">
+                                <div class="reel-btn"><i class="fas fa-heart"></i></div>
+                                <div class="reel-btn"><i class="fas fa-comment"></i></div>
+                                <div class="reel-btn"><i class="fas fa-share"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            // Intersection Observer for Auto Play
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target.querySelector('video');
+                    if (entry.isIntersecting) {
+                        video.currentTime = 0;
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, { threshold: 0.6 });
+
+            document.querySelectorAll('.reel').forEach(reel => observer.observe(reel));
+        }
+
+        function startLive() {
+            document.getElementById('liveView').style.display = 'block';
+            const chatBox = document.getElementById('liveChatBox');
+            chatBox.innerHTML = '';
+            
+            // Simulating Chat
+            setInterval(() => {
+                const names = ['User1', 'FanGirl', 'Techie', 'CoolDude'];
+                const msgs = ['Hello!', 'Awesome stream!', 'Nice quality', 'Love this app!'];
+                const name = names[Math.floor(Math.random() * names.length)];
+                const msg = msgs[Math.floor(Math.random() * msgs.length)];
+                
+                const div = document.createElement('div');
+                div.className = 'chat-message';
+                div.innerHTML = `<b>${name}:</b> ${msg}`;
+                chatBox.appendChild(div);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 2000);
         }
     </script>
 </body>
