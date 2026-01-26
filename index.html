@@ -3,3453 +3,544 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SocialConnect Pro - Complete Social Media Platform</title>
+    <title>SocialConnect Pro - AI Social Media</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-        }
-
+        /* --- CSS STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; }
         :root {
-            --primary-color: #1877f2;
-            --secondary-color: #45bd62;
-            --danger-color: #f02849;
-            --warning-color: #f7b928;
-            --purple-color: #8a3ab9;
-            --pink-color: #e1306c;
-            --red-color: #ff0000;
-            --blue-color: #1da1f2;
-            --dark-color: #18191a;
-            --dark-secondary: #242526;
-            --dark-tertiary: #3a3b3c;
-            --text-primary: #e4e6eb;
-            --text-secondary: #b0b3b8;
-            --border-color: #3a3b3c;
-        }
-
-        body {
-            background-color: #f0f2f5;
-            color: #1c1e21;
-            min-height: 100vh;
-            transition: all 0.3s;
-        }
-
-        body.dark-mode {
-            background-color: var(--dark-color);
-            color: var(--text-primary);
-        }
-
-        /* Authentication Pages */
-        .auth-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .auth-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-        }
-
-        body.dark-mode .auth-card {
-            background: var(--dark-secondary);
-        }
-
-        .auth-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .auth-header h1 {
-            font-size: 32px;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--pink-color), var(--red-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 300% 300%;
-            animation: gradient 5s ease infinite;
-            margin-bottom: 10px;
-        }
-
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .auth-tabs {
-            display: flex;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #f0f2f5;
-        }
-
-        body.dark-mode .auth-tabs {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .auth-tab {
-            flex: 1;
-            padding: 15px;
-            text-align: center;
-            cursor: pointer;
-            font-weight: 600;
-            color: #65676b;
-            transition: all 0.3s;
-            border-bottom: 3px solid transparent;
-        }
-
-        body.dark-mode .auth-tab {
-            color: var(--text-secondary);
-        }
-
-        .auth-tab.active {
-            color: var(--primary-color);
-            border-bottom-color: var(--primary-color);
-        }
-
-        .auth-form {
-            display: none;
-        }
-
-        .auth-form.active {
-            display: block;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #1c1e21;
-        }
-
-        body.dark-mode .form-group label {
-            color: var(--text-primary);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 16px;
-            transition: border 0.3s;
-        }
-
-        body.dark-mode .form-control {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
-        }
-
-        .input-with-icon {
-            position: relative;
-        }
-
-        .input-with-icon i {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #65676b;
-        }
-
-        .password-toggle {
-            cursor: pointer;
-        }
-
-        .btn-auth {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-auth:hover {
-            background: #166fe5;
-        }
-
-        .btn-auth:disabled {
-            background: #65676b;
-            cursor: not-allowed;
-        }
-
-        .auth-divider {
-            text-align: center;
-            margin: 20px 0;
-            position: relative;
-        }
-
-        .auth-divider::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 50%;
-            width: 100%;
-            height: 1px;
-            background: #ddd;
-        }
-
-        body.dark-mode .auth-divider::before {
-            background: var(--border-color);
-        }
-
-        .auth-divider span {
-            background: white;
-            padding: 0 10px;
-            color: #65676b;
-        }
-
-        body.dark-mode .auth-divider span {
-            background: var(--dark-secondary);
-        }
-
-        .forgot-password {
-            text-align: center;
-            margin-top: 15px;
-        }
-
-        .forgot-password a {
-            color: var(--primary-color);
-            text-decoration: none;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        /* Main App */
-        .app-container {
-            display: none;
-            min-height: 100vh;
-        }
-
-        /* Header */
-        .header {
-            background: white;
-            padding: 0 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 60px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        body.dark-mode .header {
-            background: var(--dark-secondary);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo i {
-            font-size: 28px;
-            color: var(--primary-color);
-        }
-
-        .logo h1 {
-            font-size: 24px;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--pink-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% 200%;
-            animation: gradient 3s ease infinite;
-        }
-
-        .search-bar {
-            display: flex;
-            flex: 0.5;
-            max-width: 600px;
-        }
-
-        .search-bar input {
-            flex: 1;
-            padding: 10px 15px;
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            font-size: 14px;
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .search-bar input {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .header-action {
-            position: relative;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 50%;
-            transition: background 0.3s;
-        }
-
-        .header-action:hover {
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .header-action:hover {
-            background: var(--dark-tertiary);
-        }
-
-        .notification-badge {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--danger-color);
-            color: white;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .user-menu {
-            position: relative;
-        }
-
-        .user-avatar {
-            width: 36px;
-            height: 36px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .dropdown-menu {
-            position: absolute;
-            top: 50px;
-            right: 0;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            min-width: 200px;
-            display: none;
-            z-index: 1001;
-        }
-
-        body.dark-mode .dropdown-menu {
-            background: var(--dark-secondary);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        .dropdown-menu.show {
-            display: block;
-        }
-
-        .dropdown-item {
-            padding: 12px 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: background 0.3s;
-            border-bottom: 1px solid #f0f2f5;
-        }
-
-        body.dark-mode .dropdown-item {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .dropdown-item:last-child {
-            border-bottom: none;
-        }
-
-        .dropdown-item:hover {
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .dropdown-item:hover {
-            background: var(--dark-tertiary);
-        }
-
-        /* Main Content */
-        .main-content {
-            display: flex;
-            padding: 20px;
-            gap: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        /* Sidebars */
-        .sidebar {
-            width: 250px;
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            height: calc(100vh - 100px);
-            position: sticky;
-            top: 80px;
-            overflow-y: auto;
-        }
-
-        body.dark-mode .sidebar {
-            background: var(--dark-secondary);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-
-        .user-profile {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e4e6eb;
-        }
-
-        body.dark-mode .user-profile {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .avatar-large {
-            width: 80px;
-            height: 80px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 32px;
-            font-weight: bold;
-            margin: 0 auto 15px;
-        }
-
-        .sidebar-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            margin-top: 20px;
-        }
-
-        .sidebar-nav a {
-            padding: 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #1c1e21;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: background 0.3s;
-        }
-
-        body.dark-mode .sidebar-nav a {
-            color: var(--text-primary);
-        }
-
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            background: #f0f2f5;
-            color: var(--primary-color);
-        }
-
-        body.dark-mode .sidebar-nav a:hover,
-        body.dark-mode .sidebar-nav a.active {
-            background: var(--dark-tertiary);
-        }
-
-        .sidebar-nav a .badge {
-            margin-left: auto;
-            background: var(--danger-color);
-            color: white;
-            border-radius: 10px;
-            padding: 2px 8px;
-            font-size: 12px;
-        }
-
-        /* Feed - Facebook/Instagram Style */
-        .feed {
-            flex: 1;
-            max-width: 680px;
-            height: calc(100vh - 100px);
-            overflow-y: auto;
-        }
-
-        .story-container {
-            background: white;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-        }
-
-        body.dark-mode .story-container {
-            background: var(--dark-secondary);
-        }
-
-        .story-item {
-            flex: 0 0 auto;
-            width: 100px;
-            text-align: center;
-            cursor: pointer;
-        }
-
-        .story-avatar {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-            padding: 3px;
-            margin: 0 auto 5px;
-        }
-
-        .story-avatar img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 2px solid white;
-        }
-
-        .story-avatar .add-story {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: var(--primary-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            border: 2px solid white;
-        }
-
-        .story-name {
-            font-size: 12px;
-            color: #65676b;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Create Post Card */
-        .create-post-card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        body.dark-mode .create-post-card {
-            background: var(--dark-secondary);
-        }
-
-        .post-input {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .post-input .avatar {
-            width: 40px;
-            height: 40px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-
-        .post-input input {
-            flex: 1;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            font-size: 16px;
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .post-input input {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .post-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .action-btn {
-            background: none;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #65676b;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-
-        body.dark-mode .action-btn {
-            color: var(--text-secondary);
-        }
-
-        .action-btn:hover {
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .action-btn:hover {
-            background: var(--dark-tertiary);
-        }
-
-        .btn-post {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 30px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-
-        .btn-post:hover {
-            background: #166fe5;
-        }
+            --primary-color: #1877f2; --secondary-color: #45bd62; --danger-color: #f02849;
+            --dark-color: #18191a; --dark-secondary: #242526; --text-primary: #e4e6eb;
+        }
+        body { background-color: #f0f2f5; color: #1c1e21; min-height: 100vh; overflow-x: hidden; }
+        body.dark-mode { background-color: var(--dark-color); color: var(--text-primary); }
+
+        /* --- AUTH STYLES --- */
+        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .auth-card { background: white; border-radius: 10px; padding: 30px; width: 100%; max-width: 400px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .auth-header h1 { text-align: center; color: var(--primary-color); margin-bottom: 20px; }
+        .form-control { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; }
+        .btn-auth { width: 100%; padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        
+        /* --- MAIN APP STYLES --- */
+        .app-container { display: none; }
+        .header { background: white; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .search-bar { position: relative; width: 40%; }
+        .search-bar input { width: 100%; padding: 10px 15px; border-radius: 20px; border: 1px solid #ddd; background: #f0f2f5; }
+        
+        /* Search Results Dropdown */
+        .search-results {
+            position: absolute; top: 100%; left: 0; width: 100%; background: white; 
+            border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            display: none; max-height: 400px; overflow-y: auto; z-index: 2000; margin-top: 5px;
+        }
+        .search-result-item { padding: 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f0f2f5; }
+        .search-result-item:hover { background: #f0f2f5; }
+        .search-user-info { flex: 1; }
+        .search-user-name { font-weight: bold; font-size: 14px; }
+        .search-user-idea { font-size: 12px; color: #65676b; }
+        .search-actions { display: flex; gap: 5px; }
+        .btn-sm { padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 12px; }
+        .btn-msg { background: var(--primary-color); color: white; }
+        .btn-call { background: var(--secondary-color); color: white; }
+
+        /* Navigation Icons */
+        .header-actions { display: flex; gap: 20px; align-items: center; }
+        .nav-icon { font-size: 24px; cursor: pointer; color: #65676b; position: relative; }
+        .nav-icon.active { color: var(--primary-color); }
+        .nav-icon:hover { color: var(--primary-color); }
+
+        /* Main Layout */
+        .main-content { display: flex; max-width: 1200px; margin: 20px auto; gap: 20px; padding: 0 10px; }
+        .feed-section { flex: 1; max-width: 600px; margin: 0 auto; }
+
+        /* Stories */
+        .story-container { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+        .story-card { 
+            width: 110px; height: 190px; border-radius: 10px; position: relative; overflow: hidden; 
+            cursor: pointer; flex-shrink: 0; background: #000;
+        }
+        .story-card img, .story-card video { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.3s; }
+        .story-card:hover img { opacity: 1; transform: scale(1.05); }
+        .story-card .avatar { 
+            position: absolute; top: 10px; left: 10px; width: 35px; height: 35px; 
+            border-radius: 50%; border: 3px solid var(--primary-color); z-index: 2; 
+        }
+        .add-story-card { display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border: 1px dashed #ccc; }
+
+        /* Story Viewer Modal */
+        .story-viewer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 5000;
+            display: none; flex-direction: column;
+        }
+        .story-progress-bar { display: flex; gap: 5px; padding: 10px; }
+        .progress-segment { height: 3px; background: rgba(255,255,255,0.3); flex: 1; border-radius: 2px; overflow: hidden; }
+        .progress-fill { height: 100%; background: white; width: 0%; }
+        .story-content { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+        .story-content img, .story-content video { max-width: 100%; max-height: 90vh; }
+        .story-close { position: absolute; top: 20px; right: 20px; color: white; font-size: 30px; cursor: pointer; z-index: 10; }
 
         /* Posts */
-        .posts-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+        .create-post { background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .post-card { background: white; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); overflow: hidden; }
+        .post-header { padding: 10px 15px; display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }
+        .post-media { width: 100%; max-height: 500px; object-fit: cover; background: black; }
+        .post-actions { padding: 10px 15px; display: flex; justify-content: space-between; border-top: 1px solid #eee; }
+        .action-btn { background: none; border: none; font-size: 16px; cursor: pointer; color: #65676b; display: flex; align-items: center; gap: 5px; }
+        .action-btn:hover { color: var(--primary-color); }
 
-        .post-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            animation: slideIn 0.3s ease-out;
+        /* Reels Section (TikTok Style) */
+        .reels-fullscreen {
+            display: none; height: calc(100vh - 60px); overflow-y: scroll; scroll-snap-type: y mandatory;
+            background: #000; position: relative;
         }
-
-        body.dark-mode .post-card {
-            background: var(--dark-secondary);
+        .reel-item {
+            width: 100%; height: 100%; scroll-snap-align: start; position: relative; display: flex; justify-content: center; background: #111;
         }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .post-header {
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .post-user-info {
-            flex: 1;
-        }
-
-        .post-user-info h4 {
-            margin: 0;
-            color: #1c1e21;
-            cursor: pointer;
-        }
-
-        body.dark-mode .post-user-info h4 {
-            color: var(--text-primary);
-        }
-
-        .post-user-info h4:hover {
-            text-decoration: underline;
-        }
-
-        .post-time {
-            color: #65676b;
-            font-size: 12px;
-        }
-
-        body.dark-mode .post-time {
-            color: var(--text-secondary);
-        }
-
-        .post-content {
-            padding: 0 15px 15px;
-        }
-
-        .post-text {
-            margin-bottom: 15px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-        }
-
-        .post-media {
-            width: 100%;
-            max-height: 500px;
-            object-fit: contain;
-            border-radius: 8px;
-            background: #000;
-        }
-
-        .post-stats {
-            padding: 10px 15px;
-            border-top: 1px solid #e4e6eb;
-            border-bottom: 1px solid #e4e6eb;
-            display: flex;
-            justify-content: space-between;
-            color: #65676b;
-            font-size: 14px;
-        }
-
-        body.dark-mode .post-stats {
-            border-top-color: var(--dark-tertiary);
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .post-actions-bar {
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 15px;
-        }
-
-        .post-action {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            color: #65676b;
-            background: none;
-            border: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-
-        body.dark-mode .post-action {
-            color: var(--text-secondary);
-        }
-
-        .post-action:hover {
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .post-action:hover {
-            background: var(--dark-tertiary);
-        }
-
-        .post-action.liked {
-            color: var(--danger-color);
-        }
-
-        .post-action.retweeted {
-            color: var(--secondary-color);
-        }
-
-        .comments-section {
-            padding: 15px;
-            border-top: 1px solid #e4e6eb;
-        }
-
-        body.dark-mode .comments-section {
-            border-top-color: var(--dark-tertiary);
-        }
-
-        .comment-input {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .comment-input input {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            font-size: 14px;
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .comment-input input {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        /* Reels/TikTok Style */
-        .reels-container {
-            display: none;
-            flex: 1;
-            height: calc(100vh - 100px);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .reel-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
+        .reel-video { height: 100%; max-width: 100%; object-fit: cover; }
         .reel-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 20px;
-            background: linear-gradient(transparent, rgba(0,0,0,0.7));
-            color: white;
-        }
-
-        .reel-actions {
-            position: absolute;
-            right: 20px;
-            bottom: 100px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .reel-action-btn {
-            background: none;
-            border: none;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            font-size: 24px;
-        }
-
-        .reel-action-btn span {
-            font-size: 12px;
-        }
-
-        /* YouTube Style Videos */
-        .videos-container {
-            display: none;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-            overflow-y: auto;
-            height: calc(100vh - 100px);
-        }
-
-        .video-card {
-            width: calc(33.333% - 14px);
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        body.dark-mode .video-card {
-            background: var(--dark-secondary);
-        }
-
-        @media (max-width: 1200px) {
-            .video-card {
-                width: calc(50% - 10px);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .video-card {
-                width: 100%;
-            }
-        }
-
-        .video-thumbnail {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            position: relative;
-        }
-
-        .video-duration {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 12px;
-        }
-
-        .video-info {
-            padding: 15px;
-        }
-
-        .video-title {
-            font-weight: 600;
-            margin-bottom: 8px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .video-stats {
-            display: flex;
-            justify-content: space-between;
-            color: #65676b;
-            font-size: 14px;
-            margin-top: 10px;
-        }
-
-        /* Snapchat Streaks */
-        .streaks-container {
-            display: none;
-            padding: 20px;
-            overflow-y: auto;
-            height: calc(100vh - 100px);
-        }
-
-        .streak-card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        body.dark-mode .streak-card {
-            background: var(--dark-secondary);
-        }
-
-        .streak-emoji {
-            font-size: 48px;
-        }
-
-        .streak-info h3 {
-            margin-bottom: 5px;
-        }
-
-        .streak-days {
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        /* Twitter Style */
-        .tweet-container {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        body.dark-mode .tweet-container {
-            background: var(--dark-secondary);
-        }
-
-        .tweet-input {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .tweet-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .tweet-action-btn {
-            color: var(--blue-color);
-        }
-
-        .trending-topics {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        body.dark-mode .trending-topics {
-            background: var(--dark-secondary);
-        }
-
-        .trending-item {
-            padding: 10px 0;
-            border-bottom: 1px solid #f0f2f5;
-            cursor: pointer;
-        }
-
-        body.dark-mode .trending-item {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .trending-item:hover {
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .trending-item:hover {
-            background: var(--dark-tertiary);
-        }
-
-        .trending-category {
-            font-size: 12px;
-            color: #65676b;
-        }
-
-        .trending-topic {
-            font-weight: 600;
-            margin: 5px 0;
-        }
-
-        .trending-tweets {
-            font-size: 12px;
-            color: #65676b;
-        }
-
-        /* Messaging System */
-        .messaging-container {
-            display: none;
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            height: calc(100vh - 100px);
-        }
-
-        body.dark-mode .messaging-container {
-            background: var(--dark-secondary);
-        }
-
-        .messaging-sidebar {
-            width: 300px;
-            border-right: 1px solid #e4e6eb;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        body.dark-mode .messaging-sidebar {
-            border-right-color: var(--dark-tertiary);
-        }
-
-        .messaging-header {
-            padding: 20px;
-            border-bottom: 1px solid #e4e6eb;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        body.dark-mode .messaging-header {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .messaging-search {
-            padding: 10px 20px;
-            border-bottom: 1px solid #e4e6eb;
-        }
-
-        body.dark-mode .messaging-search {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .messaging-search input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .messaging-search input {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .conversation-list {
-            flex: 1;
-            overflow-y: auto;
-        }
-
-        .conversation-item {
-            padding: 15px 20px;
-            border-bottom: 1px solid #f0f2f5;
-            cursor: pointer;
-            transition: background 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        body.dark-mode .conversation-item {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .conversation-item:hover,
-        .conversation-item.active {
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .conversation-item:hover,
-        body.dark-mode .conversation-item.active {
-            background: var(--dark-tertiary);
-        }
-
-        .conversation-info {
-            flex: 1;
-        }
-
-        .conversation-name {
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .conversation-preview {
-            color: #65676b;
-            font-size: 14px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        body.dark-mode .conversation-preview {
-            color: var(--text-secondary);
-        }
-
-        .conversation-time {
-            font-size: 12px;
-            color: #65676b;
-        }
-
-        body.dark-mode .conversation-time {
-            color: var(--text-secondary);
-        }
-
-        .unread-badge {
-            background: var(--primary-color);
-            color: white;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .chat-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .chat-header {
-            padding: 20px;
-            border-bottom: 1px solid #e4e6eb;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        body.dark-mode .chat-header {
-            border-bottom-color: var(--dark-tertiary);
-        }
-
-        .chat-user-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .chat-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .chat-action-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: #f0f2f5;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        body.dark-mode .chat-action-btn {
-            background: var(--dark-tertiary);
-            color: var(--text-primary);
-        }
-
-        .chat-messages {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .message {
-            max-width: 60%;
-            padding: 12px 16px;
-            border-radius: 18px;
-            position: relative;
-            animation: fadeIn 0.3s;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .message.sent {
-            align-self: flex-end;
-            background: var(--primary-color);
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
-
-        .message.received {
-            align-self: flex-start;
-            background: #f0f2f5;
-            border-bottom-left-radius: 4px;
-        }
-
-        body.dark-mode .message.received {
-            background: var(--dark-tertiary);
-            color: var(--text-primary);
-        }
-
-        .message-time {
-            font-size: 11px;
-            opacity: 0.8;
-            margin-top: 4px;
-            text-align: right;
-        }
-
-        .chat-input-container {
-            padding: 20px;
-            border-top: 1px solid #e4e6eb;
-            display: flex;
-            gap: 10px;
-        }
-
-        body.dark-mode .chat-input-container {
-            border-top-color: var(--dark-tertiary);
-        }
-
-        .chat-input {
-            flex: 1;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 24px;
-            background: #f0f2f5;
-        }
-
-        body.dark-mode .chat-input {
-            background: var(--dark-tertiary);
-            border-color: var(--border-color);
-            color: var(--text-primary);
-        }
-
-        .send-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: none;
-            background: var(--primary-color);
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Call Interface */
-        .call-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.9);
-            z-index: 3000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .call-container.active {
-            display: flex;
-        }
-
-        .call-window {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-        }
-
-        body.dark-mode .call-window {
-            background: var(--dark-secondary);
-        }
-
-        .call-avatar {
-            width: 120px;
-            height: 120px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 48px;
-            font-weight: bold;
-        }
-
-        .call-status {
-            font-size: 18px;
-            margin-bottom: 30px;
-            color: #65676b;
-        }
-
-        body.dark-mode .call-status {
-            color: var(--text-secondary);
-        }
-
-        .call-timer {
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 30px;
-            color: var(--primary-color);
-        }
-
-        .call-controls {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .call-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-
-        .call-accept {
-            background: var(--secondary-color);
-            color: white;
-        }
-
-        .call-reject {
-            background: var(--danger-color);
-            color: white;
-        }
-
-        .call-end {
-            background: var(--danger-color);
-            color: white;
-        }
-
-        .call-mute {
-            background: #65676b;
-            color: white;
-        }
-
-        .call-speaker {
-            background: #65676b;
-            color: white;
-        }
-
-        /* Notification */
-        .notification {
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            background: var(--primary-color);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-            z-index: 3000;
-            animation: slideInRight 0.3s ease-out;
-            display: none;
-        }
-
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        @keyframes slideOutRight {
-            from { transform: translateX(0); opacity: 1; }
-            to { transform: translateX(100%); opacity: 0; }
-        }
-
-        /* Typing Indicator */
-        .typing-indicator {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            padding: 10px;
-            color: #65676b;
-            font-size: 14px;
-        }
-
-        .typing-dots {
-            display: flex;
-            gap: 3px;
-        }
-
-        .typing-dots span {
-            width: 6px;
-            height: 6px;
-            background: #65676b;
-            border-radius: 50%;
-            animation: typing 1.4s infinite;
-        }
-
-        .typing-dots span:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .typing-dots span:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        @keyframes typing {
-            0%, 60%, 100% {
-                transform: translateY(0);
-            }
-            30% {
-                transform: translateY(-5px);
-            }
-        }
-
-        /* Loading Spinner */
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #f0f2f5;
-            border-top: 4px solid var(--primary-color);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .sidebar {
-                display: none;
-            }
-            
-            .feed {
-                max-width: 100%;
-            }
-            
-            .messaging-container {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .main-content {
-                padding: 10px;
-                flex-direction: column;
-            }
-            
-            .search-bar {
-                display: none;
-            }
-            
-            .header {
-                padding: 0 10px;
-            }
-            
-            .logo h1 {
-                font-size: 20px;
-            }
-            
-            .messaging-sidebar {
-                width: 100%;
-            }
-            
-            .messaging-container {
-                flex-direction: column;
-            }
-            
-            .video-card {
-                width: 100%;
-            }
-        }
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; display: flex; justify-content: space-between; align-items: flex-end;
+        }
+        .reel-info h4 { margin-bottom: 5px; text-shadow: 1px 1px 2px black; }
+        .reel-buttons { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .reel-btn { background: rgba(255,255,255,0.1); border-radius: 50%; width: 45px; height: 45px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
+        
+        /* Live Interface */
+        .live-interface {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 4000;
+        }
+        .live-preview { width: 100%; height: 100%; object-fit: cover; }
+        .live-overlay { position: absolute; top: 20px; left: 20px; background: red; color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+        .live-chat { position: absolute; bottom: 80px; left: 20px; height: 200px; width: 300px; overflow-y: auto; mask-image: linear-gradient(to top, black 80%, transparent 100%); }
+        .chat-msg { color: white; margin-bottom: 5px; text-shadow: 1px 1px 2px black; }
+        .live-controls { position: absolute; bottom: 20px; width: 100%; display: flex; justify-content: center; gap: 20px; }
+        .btn-live-action { width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; font-size: 20px; }
+
+        /* Utils */
+        .hidden { display: none !important; }
+        .show { display: block !important; }
     </style>
 </head>
 <body>
+
     <div class="auth-container" id="authContainer">
         <div class="auth-card">
             <div class="auth-header">
-                <h1><i class="fas fa-globe"></i> SocialConnect Pro</h1>
-                <p>Connect with friends and the world around you</p>
+                <h1>SocialConnect AI</h1>
+                <p>Search ideas, connect friends & watch AI Reels</p>
             </div>
             
-            <div class="auth-tabs">
-                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
-                <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+            <div id="loginForm">
+                <input type="text" id="loginId" class="form-control" placeholder="Username or Email" value="demo">
+                <input type="password" id="loginPass" class="form-control" placeholder="Password" value="demo">
+                <button class="btn-auth" onclick="login()">Log In</button>
+                <p style="text-align: center; margin-top: 10px; font-size: 14px;">
+                    Don't have an account? <a href="#" onclick="toggleAuth('signup')" style="color: var(--primary-color);">Sign Up</a>
+                </p>
             </div>
-            
-            <form id="loginForm" class="auth-form active">
-                <div class="form-group">
-                    <label for="loginEmail">Email or Phone Number</label>
-                    <input type="text" id="loginEmail" class="form-control" placeholder="Enter email or phone" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="loginPassword">Password</label>
-                    <div class="input-with-icon">
-                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required>
-                        <i class="fas fa-eye password-toggle" onclick="togglePassword('loginPassword')"></i>
-                    </div>
-                </div>
-                
-                <button type="button" class="btn-auth" onclick="login()">Log In</button>
-                
-                <div class="forgot-password">
-                    <a onclick="showForgotPassword()">Forgot Password?</a>
-                </div>
-            </form>
-            
-            <form id="signupForm" class="auth-form">
-                <div class="form-group">
-                    <label for="signupFullName">Full Name</label>
-                    <input type="text" id="signupFullName" class="form-control" placeholder="Enter your full name" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="signupUsername">Username</label>
-                    <input type="text" id="signupUsername" class="form-control" placeholder="Choose a username" required>
-                    <small style="color: #65676b;">This will be your unique identifier</small>
-                </div>
-                
-                <div class="form-group">
-                    <label for="signupEmail">Email Address</label>
-                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="signupPhone">Phone Number</label>
-                    <input type="tel" id="signupPhone" class="form-control" placeholder="Enter phone number" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="signupPassword">Password</label>
-                    <div class="input-with-icon">
-                        <input type="password" id="signupPassword" class="form-control" placeholder="Create password" required>
-                        <i class="fas fa-eye password-toggle" onclick="togglePassword('signupPassword')"></i>
-                    </div>
-                    <small style="color: #65676b;">Must be at least 8 characters</small>
-                </div>
-                
-                <div class="form-group">
-                    <label for="signupConfirmPassword">Confirm Password</label>
-                    <div class="input-with-icon">
-                        <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm password" required>
-                        <i class="fas fa-eye password-toggle" onclick="togglePassword('signupConfirmPassword')"></i>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label>
-                        <input type="checkbox" id="termsAgreement" required>
-                        I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>
-                    </label>
-                </div>
-                
-                <button type="button" class="btn-auth" onclick="signup()">Create Account</button>
-            </form>
-        </div>
-    </div>
 
-    <div class="modal" id="forgotPasswordModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
-        <div class="modal-content" style="background: white; width: 90%; max-width: 400px; border-radius: 10px; overflow: hidden;">
-            <div class="modal-header" style="padding: 20px; border-bottom: 1px solid #e4e6eb; display: flex; justify-content: space-between; align-items: center;">
-                <h2 style="margin: 0;">Reset Password</h2>
-                <button class="close-btn" onclick="closeForgotPasswordModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
-            </div>
-            <div class="modal-body" style="padding: 20px;">
-                <div id="forgotPasswordStep1">
-                    <div class="form-group">
-                        <label for="forgotEmail">Email Address</label>
-                        <input type="email" id="forgotEmail" class="form-control" placeholder="Enter your email">
-                    </div>
-                    <button class="btn-auth" onclick="simulatePasswordResetStep1()">Next</button>
-                </div>
-                
-                <div id="forgotPasswordStep3" style="display: none;">
-                    <div class="form-group">
-                        <label for="newPassword">New Password</label>
-                        <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
-                    </div>
-                    <div class="form-group">
-                        <label for="confirmNewPassword">Confirm New Password</label>
-                        <input type="password" id="confirmNewPassword" class="form-control" placeholder="Confirm new password">
-                    </div>
-                    <button class="btn-auth" onclick="resetPassword()">Reset Password</button>
-                </div>
+            <div id="signupForm" class="hidden">
+                <input type="text" id="regName" class="form-control" placeholder="Full Name">
+                <input type="text" id="regUser" class="form-control" placeholder="Username">
+                <input type="email" id="regEmail" class="form-control" placeholder="Email">
+                <input type="password" id="regPass" class="form-control" placeholder="Password">
+                <button class="btn-auth" onclick="signup()">Sign Up</button>
+                <p style="text-align: center; margin-top: 10px; font-size: 14px;">
+                    Already have an account? <a href="#" onclick="toggleAuth('login')" style="color: var(--primary-color);">Log In</a>
+                </p>
             </div>
         </div>
     </div>
 
     <div class="app-container" id="appContainer">
         <header class="header">
-            <div class="logo">
-                <i class="fas fa-globe"></i>
-                <h1>SocialConnect</h1>
-            </div>
+            <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">SocialAI</div>
             
             <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="Search people, posts, or groups...">
+                <input type="text" id="searchInput" placeholder="Search friends, ideas..." onkeyup="handleSearch()">
+                <div class="search-results" id="searchResults"></div>
             </div>
-            
+
             <div class="header-actions">
-                <div class="header-action" onclick="showSection('feed')">
-                    <i class="fas fa-home fa-lg"></i>
-                </div>
-                
-                <div class="header-action" onclick="showSection('reels')">
-                    <i class="fas fa-play-circle fa-lg"></i>
-                </div>
-                
-                <div class="header-action" onclick="showSection('videos')">
-                    <i class="fab fa-youtube fa-lg"></i>
-                </div>
-                
-                <div class="header-action" onclick="showSection('messages')">
-                    <i class="fas fa-comments fa-lg"></i>
-                    <span id="messageBadge" class="notification-badge" style="display: none;">0</span>
-                </div>
-                
-                <div class="header-action" onclick="showNotifications()">
-                    <i class="fas fa-bell fa-lg"></i>
-                    <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
-                </div>
-                
-                <div class="user-menu">
-                    <div class="user-avatar" id="userAvatar" onclick="toggleUserMenu()"></div>
-                    <div class="dropdown-menu" id="userDropdown">
-                        <div class="dropdown-item" onclick="showProfile()">
-                            <i class="fas fa-user"></i>
-                            <span>My Profile</span>
-                        </div>
-                        <div class="dropdown-item" onclick="showSection('streaks')">
-                            <i class="fas fa-fire"></i>
-                            <span>Streaks</span>
-                        </div>
-                        <div class="dropdown-item" onclick="showSection('twitter')">
-                            <i class="fab fa-twitter"></i>
-                            <span>Twitter Feed</span>
-                        </div>
-                        <div class="dropdown-item" onclick="showSettings()">
-                            <i class="fas fa-cog"></i>
-                            <span>Settings</span>
-                        </div>
-                        <div class="dropdown-item" onclick="toggleDarkMode()">
-                            <i class="fas fa-moon"></i>
-                            <span id="darkModeText">Dark Mode</span>
-                        </div>
-                        <div class="dropdown-item" onclick="logout()">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <span>Logout</span>
-                        </div>
-                    </div>
-                </div>
+                <i class="fas fa-home nav-icon active" onclick="switchTab('feed')"></i>
+                <i class="fas fa-film nav-icon" onclick="switchTab('reels')"></i> <i class="fas fa-plus-square nav-icon" onclick="openCreatePost()"></i>
+                <i class="fas fa-video nav-icon" style="color: red;" onclick="startLive()"></i> <div class="avatar" id="headerAvatar" onclick="alert('Profile Settings')">U</div>
             </div>
         </header>
 
         <div class="main-content">
-            <aside class="sidebar">
-                <div class="user-profile">
-                    <div class="avatar-large" id="mainUserAvatar"></div>
-                    <h3 id="mainUsername">Loading...</h3>
-                    <p id="mainUserEmail">Loading...</p>
-                    <button class="btn-auth" style="margin-top: 10px; width: 100%;" onclick="showProfile()">
-                        <i class="fas fa-edit"></i> Edit Profile
-                    </button>
-                </div>
+            <div class="feed-section" id="feedSection">
                 
-                <nav class="sidebar-nav">
-                    <a href="#" class="active" onclick="showSection('feed')">
-                        <i class="fas fa-home"></i> News Feed
-                    </a>
-                    <a href="#" onclick="showSection('profile')">
-                        <i class="fas fa-user"></i> My Profile
-                    </a>
-                    <a href="#" onclick="showSection('friends')">
-                        <i class="fas fa-user-friends"></i> Friends
-                        <span id="sidebarFriendRequestBadge" class="badge" style="display: none;">0</span>
-                    </a>
-                    <a href="#" onclick="showSection('messages')">
-                        <i class="fas fa-comments"></i> Messages
-                        <span id="sidebarMessageBadge" class="badge" style="display: none;">0</span>
-                    </a>
-                    <a href="#" onclick="showSection('groups')">
-                        <i class="fas fa-users"></i> Groups
-                    </a>
-                    <a href="#" onclick="showSection('marketplace')">
-                        <i class="fas fa-store"></i> Marketplace
-                    </a>
-                    <a href="#" onclick="showSection('events')">
-                        <i class="fas fa-calendar"></i> Events
-                    </a>
-                    <a href="#" onclick="showSection('saved')">
-                        <i class="fas fa-bookmark"></i> Saved Posts
-                    </a>
-                    <a href="#" onclick="showSection('watch')">
-                        <i class="fas fa-tv"></i> Watch
-                    </a>
-                    <a href="#" onclick="showSection('memories')">
-                        <i class="fas fa-history"></i> Memories
-                    </a>
-                </nav>
-                
-                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e4e6eb;">
-                    <h4><i class="fas fa-hashtag"></i> Shortcuts</h4>
-                    <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 5px;">
-                        <a href="#" onclick="showSection('gaming')" style="padding: 8px; border-radius: 6px; color: #65676b; text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-gamepad"></i> Gaming
-                        </a>
-                        <a href="#" onclick="showSection('weather')" style="padding: 8px; border-radius: 6px; color: #65676b; text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-cloud-sun"></i> Weather
-                        </a>
-                        <a href="#" onclick="showSection('covid')" style="padding: 8px; border-radius: 6px; color: #65676b; text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                            <i class="fas fa-head-side-mask"></i> COVID-19 Info Center
-                        </a>
+                <div class="story-container" id="storyContainer">
+                    <div class="story-card add-story-card" onclick="document.getElementById('storyInput').click()">
+                        <i class="fas fa-plus-circle" style="font-size: 30px; color: var(--primary-color);"></i>
+                        <span style="font-size: 12px; margin-top: 5px;">Add Story</span>
+                        <input type="file" id="storyInput" hidden accept="image/*,video/*" onchange="uploadStory(this)">
                     </div>
-                </div>
-            </aside>
-
-            <main class="feed" id="feedSection">
-                <div class="story-container" id="storiesContainer">
                     </div>
 
-                <div class="create-post-card">
-                    <div class="post-input">
-                        <div class="avatar" id="postUserAvatar"></div>
-                        <input type="text" id="postText" placeholder="What's on your mind?" onkeypress="if(event.key === 'Enter') createPost()">
+                <div class="create-post">
+                    <div style="display: flex; gap: 10px;">
+                        <div class="avatar" id="postAvatar">U</div>
+                        <input type="text" id="postText" placeholder="Share your ideas..." style="flex: 1; border: none; outline: none; background: #f0f2f5; padding: 10px; border-radius: 20px;">
                     </div>
-                    <div class="post-actions">
-                        <button onclick="openFilePicker('image')" class="action-btn">
-                            <i class="fas fa-image" style="color: var(--secondary-color);"></i> Photo
-                        </button>
-                        <button onclick="openFilePicker('video')" class="action-btn">
-                            <i class="fas fa-video" style="color: var(--danger-color);"></i> Video
-                        </button>
-                        <button onclick="createLiveStream()" class="action-btn">
-                            <i class="fas fa-broadcast-tower" style="color: var(--purple-color);"></i> Go Live
-                        </button>
-                        <button onclick="createPost()" class="btn-post">
-                            <i class="fas fa-paper-plane"></i> Post
-                        </button>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <button class="action-btn" onclick="document.getElementById('postImgInput').click()"><i class="fas fa-image" style="color: green;"></i> Photo</button>
+                        <input type="file" id="postImgInput" hidden accept="image/*" onchange="previewPostImage(this)">
+                        <button class="btn-auth" style="width: auto; padding: 5px 20px;" onclick="createPost()">Post</button>
                     </div>
                 </div>
 
-                <input type="file" id="fileInput" accept="image/*,video/*" style="display: none;" onchange="handleFileUpload(event)">
-
-                <div id="postsContainer" class="posts-container">
-                    <div class="spinner"></div>
-                </div>
-            </main>
-
-            <div class="reels-container" id="reelsSection">
-                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
-                    <i class="fas fa-play-circle fa-5x" style="margin-bottom: 20px;"></i>
-                    <h2>Reels Coming Soon</h2>
-                    <p>Short vertical videos feature</p>
-                </div>
+                <div id="postsFeed"></div>
             </div>
 
-            <div class="videos-container" id="videosSection">
+            <div class="reels-fullscreen" id="reelsSection">
                 </div>
-
-            <div class="feed" id="twitterSection" style="display: none;">
-                <div class="tweet-container">
-                    <div class="tweet-input">
-                        <div class="avatar" id="tweetUserAvatar"></div>
-                        <input type="text" id="tweetText" placeholder="What's happening?" onkeypress="if(event.key === 'Enter') createTweet()">
-                    </div>
-                    <div class="tweet-actions">
-                        <button onclick="openFilePicker('image')" class="action-btn tweet-action-btn">
-                            <i class="fas fa-image"></i>
-                        </button>
-                        <button onclick="openFilePicker('video')" class="action-btn tweet-action-btn">
-                            <i class="fas fa-video"></i>
-                        </button>
-                        <button onclick="createTweet()" class="btn-post" style="background: var(--blue-color);">
-                            <i class="fab fa-twitter"></i> Tweet
-                        </button>
-                    </div>
-                </div>
-
-                <div class="trending-topics">
-                    <h3>Trending in India</h3>
-                    <div class="trending-item" onclick="searchTrending('#WebDevelopment')">
-                        <div class="trending-category">Technology · Trending</div>
-                        <div class="trending-topic">#WebDevelopment</div>
-                        <div class="trending-tweets">25.6K Tweets</div>
-                    </div>
-                    <div class="trending-item" onclick="searchTrending('AI')">
-                        <div class="trending-category">Technology · Trending</div>
-                        <div class="trending-topic">AI Revolution</div>
-                        <div class="trending-tweets">18.9K Tweets</div>
-                    </div>
-                    <div class="trending-item" onclick="searchTrending('#StartupIndia')">
-                        <div class="trending-category">Business · Trending</div>
-                        <div class="trending-topic">#StartupIndia</div>
-                        <div class="trending-tweets">12.4K Tweets</div>
-                    </div>
-                </div>
-
-                <div id="tweetsContainer" class="posts-container">
-                    </div>
-            </div>
-
-            <div class="streaks-container" id="streaksSection" style="display: none;">
-                <div class="streak-card">
-                    <div class="streak-emoji">🔥</div>
-                    <div class="streak-info">
-                        <h3>Snapchat-style Streaks</h3>
-                        <p>Keep your conversations going daily!</p>
-                        <div class="streak-days">0 days</div>
-                    </div>
-                </div>
-                <div id="streaksList">
-                    </div>
-            </div>
-
-            <div class="messaging-container" id="messagingSection" style="display: none;">
-                <div class="messaging-sidebar">
-                    <div class="messaging-header">
-                        <h3>Messages</h3>
-                        <button class="action-btn" onclick="createNewConversation()">
-                            <i class="fas fa-edit"></i> New
-                        </button>
-                    </div>
-                    
-                    <div class="messaging-search">
-                        <input type="text" id="messageSearch" placeholder="Search messages...">
-                    </div>
-                    
-                    <div class="conversation-list" id="conversationList">
-                        </div>
-                </div>
-
-                <div class="chat-container" id="chatContainer">
-                    <div class="chat-header" id="chatHeader" style="display: none;">
-                        <div class="chat-user-info">
-                            <div class="avatar" id="chatAvatar"></div>
-                            <div>
-                                <div id="chatUserName"></div>
-                                <div id="chatUserStatus" style="font-size: 12px; color: #65676b;">Online</div>
-                            </div>
-                        </div>
-                        <div class="chat-actions">
-                            <button class="chat-action-btn" onclick="startVoiceCall()">
-                                <i class="fas fa-phone"></i>
-                            </button>
-                            <button class="chat-action-btn" onclick="startVideoCall()">
-                                <i class="fas fa-video"></i>
-                            </button>
-                            <button class="chat-action-btn" onclick="showUserInfo()">
-                                <i class="fas fa-info-circle"></i>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="chat-messages" id="chatMessages">
-                        <div style="text-align: center; padding: 40px; color: #65676b;">
-                            <i class="fas fa-comments fa-3x" style="margin-bottom: 20px;"></i>
-                            <h3>Select a conversation</h3>
-                            <p>Start a new conversation or select an existing one</p>
-                        </div>
-                    </div>
-                    
-                    <div class="chat-input-container" id="chatInputContainer" style="display: none;">
-                        <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key === 'Enter') sendMessage()">
-                        <button class="send-btn" onclick="sendMessage()">
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
-    <div class="call-container" id="callContainer">
-        <div class="call-window">
-            <div class="call-avatar" id="callAvatar"></div>
-            <div class="call-status" id="callStatus">Calling...</div>
-            <div class="call-timer" id="callTimer" style="display: none;">00:00</div>
-            
-            <div class="call-controls" id="incomingCallControls" style="display: none;">
-                <button class="call-btn call-accept" onclick="acceptCall()">
-                    <i class="fas fa-phone"></i>
-                </button>
-                <button class="call-btn call-reject" onclick="rejectCall()">
-                    <i class="fas fa-phone-slash"></i>
-                </button>
+    <div class="story-viewer" id="storyViewer">
+        <div class="story-progress-bar" id="storyProgress"></div>
+        <div class="story-close" onclick="closeStory()">&times;</div>
+        <div class="story-content" id="storyContent">
             </div>
-            
-            <div class="call-controls" id="ongoingCallControls" style="display: none;">
-                <button class="call-btn call-mute" onclick="toggleMute()">
-                    <i class="fas fa-microphone"></i>
-                </button>
-                <button class="call-btn call-speaker" onclick="toggleSpeaker()">
-                    <i class="fas fa-volume-up"></i>
-                </button>
-                <button class="call-btn call-end" onclick="endCall()">
-                    <i class="fas fa-phone-slash"></i>
-                </button>
-            </div>
-            
-            <div class="call-controls" id="outgoingCallControls" style="display: none;">
-                <button class="call-btn call-end" onclick="endCall()">
-                    <i class="fas fa-phone-slash"></i>
-                </button>
-            </div>
-        </div>
     </div>
 
-    <div class="notification" id="notificationToast">
-        <i class="fas fa-bell" style="margin-right: 10px;"></i>
-        <span id="notificationMessage">New notification!</span>
+    <div class="live-interface" id="liveInterface">
+        <div class="live-overlay">🔴 LIVE</div>
+        <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="live-preview" id="livePreview">
+        
+        <div class="live-chat" id="liveChat">
+            <div class="chat-msg"><b>User1:</b> Hello! 👋</div>
+            <div class="chat-msg"><b>User2:</b> Cool stream!</div>
+        </div>
+
+        <div class="live-controls">
+            <button class="btn-live-action" style="background: red; color: white;" onclick="endLive()"><i class="fas fa-times"></i></button>
+            <button class="btn-live-action" style="background: #333; color: white;" onclick="switchCamera()"><i class="fas fa-sync"></i></button>
+        </div>
     </div>
 
     <script>
-        // ============ GLOBAL VARIABLES ============
+        // --- DATA & STATE ---
         let currentUser = null;
-        let currentSection = 'feed';
-        let currentConversation = null;
-        let currentCall = null;
-        let callTimer = null;
-        let callStartTime = null;
-        let isMuted = false;
-        let isSpeakerOn = false;
-        let darkMode = false;
-        let stories = [];
-        let reels = [];
-        let videos = [];
-        let tweets = [];
-        let streaks = [];
+        let users = [
+            { id: 'u1', name: 'AI Generator', idea: 'Creating the future of art', avatar: '#ff0055' },
+            { id: 'u2', name: 'Tech Insider', idea: 'Latest gadget reviews', avatar: '#00ccff' },
+            { id: 'u3', name: 'Travel Buddy', idea: 'Backpacking across Europe', avatar: '#44bb44' }
+        ];
+        
+        let posts = [
+            { id: 1, user: 'AI Generator', text: 'Just generated this landscape! 🎨', image: 'https://images.unsplash.com/photo-1618331835717-801e976710b2?w=600', likes: 120 },
+            { id: 2, user: 'Tech Insider', text: 'The new VR headset is insane.', image: null, likes: 45 }
+        ];
 
-        // ============ INITIALIZATION ============
-        document.addEventListener('DOMContentLoaded', function() {
-            // Check if user is already logged in
-            const savedUser = localStorage.getItem('socialConnectUser');
-            if (savedUser) {
-                try {
-                    currentUser = JSON.parse(savedUser);
-                    showApp();
-                    initializeApp();
-                } catch (error) {
-                    localStorage.removeItem('socialConnectUser');
-                }
-            }
-            
-            // Setup event listeners
-            document.addEventListener('click', closeAllDropdowns);
-            
-            // Create demo data
-            createDemoData();
-        });
+        let stories = [
+            { id: 's1', user: 'Tech Insider', type: 'image', src: 'https://images.unsplash.com/photo-1531297461136-82lw9z211793?w=400', viewed: false },
+            { id: 's2', user: 'Travel Buddy', type: 'image', src: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400', viewed: false }
+        ];
 
-        // ============ AUTHENTICATION FUNCTIONS ============
-        function switchAuthTab(tab) {
-            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
-            
-            if (tab === 'login') {
-                document.querySelector('.auth-tab:nth-child(1)').classList.add('active');
-                document.getElementById('loginForm').classList.add('active');
-            } else {
-                document.querySelector('.auth-tab:nth-child(2)').classList.add('active');
-                document.getElementById('signupForm').classList.add('active');
-            }
-        }
+        // AI Reels Data (Mock Videos)
+        let reels = [
+            { id: 'r1', user: 'FutureAI', desc: 'AI Robot walking smoothly 🤖 #future #ai', src: 'https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c0fd273d2c6d9a064f3ae35579b2bbdf&profile_id=164&oauth2_token_id=57447761' },
+            { id: 'r2', user: 'NatureLover', desc: 'Cyberpunk Cityscape 🌃 #art', src: 'https://player.vimeo.com/external/494227845.sd.mp4?s=2377b63f27f062776c9632363760a92024b4f3b7&profile_id=165&oauth2_token_id=57447761' },
+            { id: 'r3', user: 'CodeMaster', desc: 'Coding workspace setup 💻 #setup', src: 'https://player.vimeo.com/external/477062402.sd.mp4?s=97c9b0c7937397b96044733324d6736270387498&profile_id=165&oauth2_token_id=57447761' },
+            { id: 'r4', user: 'SpaceX', desc: 'Galaxy animation ✨ #space', src: 'https://player.vimeo.com/external/394663363.sd.mp4?s=01375d3362094c97966974972e3940263f339f4e&profile_id=164&oauth2_token_id=57447761' }
+        ];
 
-        function togglePassword(inputId) {
-            const input = document.getElementById(inputId);
-            const icon = input.parentElement.querySelector('i');
-            
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
+        // --- INIT ---
+        window.onload = function() {
+            if(localStorage.getItem('sc_user')) {
+                currentUser = JSON.parse(localStorage.getItem('sc_user'));
+                showApp();
             }
+        };
+
+        // --- AUTHENTICATION ---
+        function toggleAuth(type) {
+            document.getElementById('loginForm').classList.toggle('hidden');
+            document.getElementById('signupForm').classList.toggle('hidden');
         }
 
         function login() {
-            const identifier = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            
-            if (!identifier || !password) {
-                showNotification('Please fill in all fields', 'error');
-                return;
-            }
-            
-            const users = JSON.parse(localStorage.getItem('socialConnectUsers')) || [];
-            const user = users.find(u => 
-                u.email === identifier || u.phone === identifier
-            );
-            
-            if (!user) {
-                showNotification('User not found', 'error');
-                return;
-            }
-            
-            if (user.password !== password) {
-                showNotification('Incorrect password', 'error');
-                return;
-            }
-            
-            // Proceed directly to login, verification check removed
-            currentUser = user;
-            localStorage.setItem('socialConnectUser', JSON.stringify(user));
-            showApp();
-            initializeApp();
-            showNotification('Login successful!', 'success');
-        }
-
-        async function signup() {
-            const fullName = document.getElementById('signupFullName').value.trim();
-            const username = document.getElementById('signupUsername').value.trim();
-            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
-            const phone = document.getElementById('signupPhone').value.trim();
-            const password = document.getElementById('signupPassword').value;
-            const confirmPassword = document.getElementById('signupConfirmPassword').value;
-            const termsAgreed = document.getElementById('termsAgreement').checked;
-            
-            if (!fullName || !username || !email || !phone || !password || !confirmPassword) {
-                showNotification('Please fill in all fields', 'error');
-                return;
-            }
-            
-            if (!termsAgreed) {
-                showNotification('Please agree to the terms and conditions', 'error');
-                return;
-            }
-            
-            if (password !== confirmPassword) {
-                showNotification('Passwords do not match', 'error');
-                return;
-            }
-            
-            if (password.length < 8) {
-                showNotification('Password must be at least 8 characters', 'error');
-                return;
-            }
-            
-            if (!isValidEmail(email)) {
-                showNotification('Please enter a valid email address', 'error');
-                return;
-            }
-            
-            if (!isValidPhone(phone)) {
-                showNotification('Please enter a valid phone number', 'error');
-                return;
-            }
-            
-            const users = JSON.parse(localStorage.getItem('socialConnectUsers')) || [];
-            
-            if (users.some(u => u.username === username)) {
-                showNotification('Username already taken', 'error');
-                return;
-            }
-            
-            if (users.some(u => u.email === email)) {
-                showNotification('Email already registered', 'error');
-                return;
-            }
-            
-            if (users.some(u => u.phone === phone)) {
-                showNotification('Phone number already registered', 'error');
-                return;
-            }
-            
-            // Create user object - set verified to true automatically
-            const user = {
-                id: generateId(),
-                fullName,
-                username,
-                email,
-                phone,
-                password,
-                emailVerified: true, // Automatically verified
-                phoneVerified: true, // Automatically verified
-                profilePic: null,
-                bio: '',
-                friends: [],
-                groups: [],
-                followers: [],
-                following: [],
-                posts: [],
-                stories: [],
-                reels: [],
-                videos: [],
-                tweets: [],
-                streaks: [],
-                settings: {
-                    darkMode: false,
-                    notifications: true,
-                    privacy: 'public',
-                    theme: 'default'
-                },
-                createdAt: new Date().toISOString(),
-                lastLogin: new Date().toISOString()
-            };
-            
-            users.push(user);
-            localStorage.setItem('socialConnectUsers', JSON.stringify(users));
-            
-            // Auto login user
-            currentUser = user;
-            localStorage.setItem('socialConnectUser', JSON.stringify(user));
-            
-            showApp();
-            initializeApp();
-            showNotification('Account created successfully!', 'success');
-        }
-
-        function isValidEmail(email) {
-            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return re.test(email);
-        }
-
-        function isValidPhone(phone) {
-            const re = /^[\+]?[1-9][\d]{0,15}$/;
-            return re.test(phone.replace(/[\s\-\(\)]/g, ''));
-        }
-
-        function generateId() {
-            return Date.now().toString(36) + Math.random().toString(36).substr(2);
-        }
-
-        // ============ FORGOT PASSWORD FUNCTIONS ============
-        function showForgotPassword() {
-            document.getElementById('forgotPasswordModal').style.display = 'flex';
-            document.getElementById('forgotPasswordStep1').style.display = 'block';
-            document.getElementById('forgotPasswordStep3').style.display = 'none';
-        }
-
-        function closeForgotPasswordModal() {
-            document.getElementById('forgotPasswordModal').style.display = 'none';
-        }
-
-        function simulatePasswordResetStep1() {
-            const email = document.getElementById('forgotEmail').value.trim();
-            
-            if (!email) {
-                showNotification('Please enter email address', 'error');
-                return;
-            }
-            
-            if (!isValidEmail(email)) {
-                showNotification('Please enter a valid email', 'error');
-                return;
-            }
-            
-            const users = JSON.parse(localStorage.getItem('socialConnectUsers')) || [];
-            const user = users.find(u => u.email === email);
-            
-            if (!user) {
-                showNotification('User not found', 'error');
-                return;
-            }
-            
-            currentUser = user;
-            
-            // Skip OTP step and go directly to password reset
-            document.getElementById('forgotPasswordStep1').style.display = 'none';
-            document.getElementById('forgotPasswordStep3').style.display = 'block';
-            
-            showNotification('Identity verified. Please enter new password.', 'success');
-        }
-
-        function resetPassword() {
-            const newPassword = document.getElementById('newPassword').value;
-            const confirmPassword = document.getElementById('confirmNewPassword').value;
-            
-            if (!newPassword || !confirmPassword) {
-                showNotification('Please fill in all fields', 'error');
-                return;
-            }
-            
-            if (newPassword !== confirmPassword) {
-                showNotification('Passwords do not match', 'error');
-                return;
-            }
-            
-            if (newPassword.length < 8) {
-                showNotification('Password must be at least 8 characters', 'error');
-                return;
-            }
-            
-            const users = JSON.parse(localStorage.getItem('socialConnectUsers')) || [];
-            const userIndex = users.findIndex(u => u.id === currentUser.id);
-            
-            if (userIndex !== -1) {
-                users[userIndex].password = newPassword;
-                localStorage.setItem('socialConnectUsers', JSON.stringify(users));
-                
-                showNotification('Password reset successfully!', 'success');
-                closeForgotPasswordModal();
-                
-                switchAuthTab('login');
-                document.getElementById('loginEmail').value = currentUser.email;
+            // Simplified login - no password check for demo
+            let user = document.getElementById('loginId').value;
+            if(user) {
+                currentUser = { name: user, avatar: '#'+Math.floor(Math.random()*16777215).toString(16) };
+                localStorage.setItem('sc_user', JSON.stringify(currentUser));
+                showApp();
             }
         }
 
-        // ============ UI FUNCTIONS ============
+        function signup() {
+            let name = document.getElementById('regName').value;
+            if(name) {
+                currentUser = { name: name, avatar: '#'+Math.floor(Math.random()*16777215).toString(16) };
+                users.push({ id: 'u'+Date.now(), name: name, idea: 'New User', avatar: currentUser.avatar });
+                localStorage.setItem('sc_user', JSON.stringify(currentUser));
+                showApp();
+            }
+        }
+
         function showApp() {
-            document.getElementById('authContainer').style.display = 'none';
-            document.getElementById('appContainer').style.display = 'block';
+            document.getElementById('authContainer').classList.add('hidden');
+            document.getElementById('appContainer').classList.add('show');
+            document.getElementById('headerAvatar').innerText = currentUser.name[0].toUpperCase();
+            document.getElementById('headerAvatar').style.background = currentUser.avatar;
+            document.getElementById('postAvatar').innerText = currentUser.name[0].toUpperCase();
+            document.getElementById('postAvatar').style.background = currentUser.avatar;
+            
+            renderStories();
+            renderPosts();
+            renderReels();
         }
 
-        function showAuth() {
-            document.getElementById('appContainer').style.display = 'none';
-            document.getElementById('authContainer').style.display = 'flex';
+        // --- SEARCH FRIENDS FUNCTIONALITY ---
+        function handleSearch() {
+            let query = document.getElementById('searchInput').value.toLowerCase();
+            let resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = '';
+
+            if (query.length < 1) {
+                resultsDiv.style.display = 'none';
+                return;
+            }
+
+            let matches = users.filter(u => u.name.toLowerCase().includes(query) || u.idea.toLowerCase().includes(query));
+
+            if (matches.length > 0) {
+                resultsDiv.style.display = 'block';
+                matches.forEach(u => {
+                    let item = document.createElement('div');
+                    item.className = 'search-result-item';
+                    item.innerHTML = `
+                        <div class="avatar" style="background:${u.avatar}">${u.name[0]}</div>
+                        <div class="search-user-info">
+                            <div class="search-user-name">${u.name}</div>
+                            <div class="search-user-idea">💡 ${u.idea}</div>
+                        </div>
+                        <div class="search-actions">
+                            <button class="btn-sm btn-msg" onclick="alert('Chat with ${u.name}')"><i class="fas fa-comment"></i></button>
+                            <button class="btn-sm btn-call" onclick="alert('Calling ${u.name}...')"><i class="fas fa-phone"></i></button>
+                        </div>
+                    `;
+                    resultsDiv.appendChild(item);
+                });
+            } else {
+                resultsDiv.style.display = 'none';
+            }
         }
 
-        function toggleUserMenu() {
-            document.getElementById('userDropdown').classList.toggle('show');
-        }
+        // --- STORIES SYSTEM ---
+        function renderStories() {
+            let container = document.getElementById('storyContainer');
+            // Keep the 'Add Story' card
+            let addCard = container.firstElementChild;
+            container.innerHTML = '';
+            container.appendChild(addCard);
 
-        function closeAllDropdowns() {
-            document.querySelectorAll('.dropdown-menu').forEach(dropdown => {
-                dropdown.classList.remove('show');
+            stories.forEach((s, index) => {
+                let card = document.createElement('div');
+                card.className = 'story-card';
+                card.onclick = () => openStoryViewer(index);
+                card.innerHTML = `
+                    <div class="avatar" style="background:orange">${s.user[0]}</div>
+                    ${s.type === 'video' ? `<video src="${s.src}"></video>` : `<img src="${s.src}">`}
+                    <div style="position:absolute; bottom:5px; left:5px; color:white; font-size:12px; font-weight:bold;">${s.user}</div>
+                `;
+                container.appendChild(card);
             });
         }
 
-        function showSection(section) {
-            currentSection = section;
-            
-            // Hide all sections
-            document.getElementById('feedSection').style.display = 'none';
-            document.getElementById('reelsSection').style.display = 'none';
-            document.getElementById('videosSection').style.display = 'none';
-            document.getElementById('twitterSection').style.display = 'none';
-            document.getElementById('streaksSection').style.display = 'none';
-            document.getElementById('messagingSection').style.display = 'none';
-            
-            // Show selected section
-            if (section === 'feed') {
-                document.getElementById('feedSection').style.display = 'block';
-                loadStories();
-                loadPosts();
-            } else if (section === 'reels') {
-                document.getElementById('reelsSection').style.display = 'block';
-                loadReels();
-            } else if (section === 'videos') {
-                document.getElementById('videosSection').style.display = 'flex';
-                loadVideos();
-            } else if (section === 'twitter') {
-                document.getElementById('twitterSection').style.display = 'block';
-                loadTweets();
-            } else if (section === 'streaks') {
-                document.getElementById('streaksSection').style.display = 'block';
-                loadStreaks();
-            } else if (section === 'messages') {
-                document.getElementById('messagingSection').style.display = 'flex';
-                loadConversations();
+        function uploadStory(input) {
+            if(input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    let type = input.files[0].type.startsWith('video') ? 'video' : 'image';
+                    stories.unshift({ id: 's'+Date.now(), user: currentUser.name, type: type, src: e.target.result });
+                    renderStories();
+                }
+                reader.readAsDataURL(input.files[0]);
             }
         }
 
-        function showNotification(message, type = 'info') {
-            const toast = document.getElementById('notificationToast');
-            const messageEl = document.getElementById('notificationMessage');
+        let currentStoryIndex = 0;
+        let storyInterval;
+
+        function openStoryViewer(index) {
+            currentStoryIndex = index;
+            let viewer = document.getElementById('storyViewer');
+            viewer.style.display = 'flex';
+            showStorySlide();
+        }
+
+        function showStorySlide() {
+            let story = stories[currentStoryIndex];
+            let content = document.getElementById('storyContent');
+            let progress = document.getElementById('storyProgress');
             
-            let backgroundColor = 'var(--primary-color)';
-            if (type === 'error') backgroundColor = 'var(--danger-color)';
-            if (type === 'success') backgroundColor = 'var(--secondary-color)';
-            if (type === 'warning') backgroundColor = 'var(--warning-color)';
-            
-            toast.style.background = backgroundColor;
-            messageEl.textContent = message;
-            toast.style.display = 'flex';
-            
-            setTimeout(() => {
-                toast.style.animation = 'slideOutRight 0.3s ease-out';
-                setTimeout(() => {
-                    toast.style.display = 'none';
-                    toast.style.animation = 'slideInRight 0.3s ease-out';
-                }, 300);
+            // Render Content
+            if(story.type === 'video') {
+                content.innerHTML = `<video src="${story.src}" autoplay style="width:100%"></video>`;
+            } else {
+                content.innerHTML = `<img src="${story.src}">`;
+            }
+
+            // Render Progress Bar
+            progress.innerHTML = '';
+            stories.forEach((_, i) => {
+                let seg = document.createElement('div');
+                seg.className = 'progress-segment';
+                let fill = document.createElement('div');
+                fill.className = 'progress-fill';
+                // Simple logic: filled if past, empty if future, animating if current
+                if (i < currentStoryIndex) fill.style.width = '100%';
+                else if (i === currentStoryIndex) {
+                    fill.style.width = '0%'; 
+                    setTimeout(() => fill.style.width = '100%', 50); // animate CSS
+                    fill.style.transition = 'width 3s linear';
+                }
+                seg.appendChild(fill);
+                progress.appendChild(seg);
+            });
+
+            // Auto advance
+            clearTimeout(storyInterval);
+            storyInterval = setTimeout(() => {
+                if(currentStoryIndex < stories.length - 1) {
+                    currentStoryIndex++;
+                    showStorySlide();
+                } else {
+                    closeStory();
+                }
             }, 3000);
         }
 
-        function toggleDarkMode() {
-            darkMode = !darkMode;
-            document.body.classList.toggle('dark-mode', darkMode);
-            document.getElementById('darkModeText').textContent = darkMode ? 'Light Mode' : 'Dark Mode';
-            
-            if (currentUser) {
-                currentUser.settings.darkMode = darkMode;
-                localStorage.setItem('socialConnectUser', JSON.stringify(currentUser));
-            }
+        function closeStory() {
+            clearTimeout(storyInterval);
+            document.getElementById('storyViewer').style.display = 'none';
         }
 
-        function logout() {
-            if (currentCall) {
-                endCall();
-            }
-            
-            currentUser = null;
-            localStorage.removeItem('socialConnectUser');
-            showAuth();
-            showNotification('Logged out successfully', 'success');
-        }
-
-        // ============ APP INITIALIZATION ============
-        function initializeApp() {
-            if (!currentUser) return;
-            
-            updateUserUI();
-            
-            loadStories();
-            loadPosts();
-            loadVideos();
-            loadTweets();
-            loadStreaks();
-            loadConversations();
-            
-            if (currentUser.settings?.darkMode) {
-                darkMode = true;
-                document.body.classList.add('dark-mode');
-                document.getElementById('darkModeText').textContent = 'Light Mode';
-            }
-            
-            startRealTimeSimulation();
-        }
-
-        function updateUserUI() {
-            if (!currentUser) return;
-            
-            const avatarText = getAvatarText(currentUser.fullName);
-            
-            document.getElementById('userAvatar').textContent = avatarText;
-            document.getElementById('mainUserAvatar').textContent = avatarText;
-            document.getElementById('postUserAvatar').textContent = avatarText;
-            document.getElementById('tweetUserAvatar').textContent = avatarText;
-            
-            document.getElementById('mainUsername').textContent = currentUser.fullName;
-            document.getElementById('mainUserEmail').textContent = currentUser.email;
-            document.getElementById('postText').placeholder = `What's on your mind, ${currentUser.fullName.split(' ')[0]}?`;
-        }
-
-        function getAvatarText(name) {
-            if (!name) return '?';
-            return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
-        }
-
-        // ============ STORIES SYSTEM (Instagram/Snapchat) ============
-        function loadStories() {
-            const container = document.getElementById('storiesContainer');
-            stories = JSON.parse(localStorage.getItem('socialConnectStories')) || [];
-            
-            if (stories.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 20px; width: 100%; color: #65676b;">
-                        <p>No stories yet. Be the first to share!</p>
-                    </div>
-                `;
-                return;
-            }
-            
+        // --- REELS SYSTEM (AI REELS) ---
+        function renderReels() {
+            let container = document.getElementById('reelsSection');
             container.innerHTML = '';
-            
-            // Add "Create Story" button
-            const createStory = document.createElement('div');
-            createStory.className = 'story-item';
-            createStory.innerHTML = `
-                <div class="story-avatar">
-                    <div class="add-story" onclick="createNewStory()">
-                        <i class="fas fa-plus"></i>
-                    </div>
-                </div>
-                <div class="story-name">Your Story</div>
-            `;
-            container.appendChild(createStory);
-            
-            // Add other stories
-            stories.forEach(story => {
-                const storyItem = document.createElement('div');
-                storyItem.className = 'story-item';
-                storyItem.onclick = () => viewStory(story.id);
-                
-                storyItem.innerHTML = `
-                    <div class="story-avatar">
-                        <div style="width: 100%; height: 100%; border-radius: 50%; background: ${stringToColor(story.userName)}; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border: 2px solid white;">
-                            ${getAvatarText(story.userName)}
+            reels.forEach(reel => {
+                let div = document.createElement('div');
+                div.className = 'reel-item';
+                div.innerHTML = `
+                    <video class="reel-video" src="${reel.src}" loop onclick="this.paused ? this.play() : this.pause()"></video>
+                    <div class="reel-overlay">
+                        <div class="reel-info">
+                            <h4>@${reel.user}</h4>
+                            <p>${reel.desc}</p>
+                        </div>
+                        <div class="reel-buttons">
+                            <div class="reel-btn" onclick="alert('Liked!')"><i class="fas fa-heart"></i></div>
+                            <div class="reel-btn" onclick="alert('Comment!')"><i class="fas fa-comment"></i></div>
+                            <div class="reel-btn" onclick="alert('Shared!')"><i class="fas fa-share"></i></div>
                         </div>
                     </div>
-                    <div class="story-name">${story.userName}</div>
                 `;
-                container.appendChild(storyItem);
+                container.appendChild(div);
             });
+
+            // Auto-play observer
+            let observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    let video = entry.target.querySelector('video');
+                    if(entry.isIntersecting) video.play();
+                    else { video.pause(); video.currentTime = 0; }
+                });
+            }, { threshold: 0.6 });
+
+            document.querySelectorAll('.reel-item').forEach(item => observer.observe(item));
         }
 
-        function createNewStory() {
-            showNotification('Stories feature coming soon!', 'info');
+        // --- LIVE SYSTEM ---
+        function startLive() {
+            document.getElementById('liveInterface').style.display = 'block';
+            // Start mock chat
+            setInterval(() => {
+                let chat = document.getElementById('liveChat');
+                let msgs = ['Cool!', 'Hi there!', 'Awesome quality', 'Hello from India', '❤️', '🔥'];
+                let msg = document.createElement('div');
+                msg.className = 'chat-msg';
+                msg.innerHTML = `<b>User${Math.floor(Math.random()*100)}:</b> ${msgs[Math.floor(Math.random()*msgs.length)]}`;
+                chat.appendChild(msg);
+                chat.scrollTop = chat.scrollHeight;
+            }, 2000);
         }
 
-        function viewStory(storyId) {
-            showNotification('Viewing story...', 'info');
+        function endLive() {
+            document.getElementById('liveInterface').style.display = 'none';
         }
 
-        // ============ POST SYSTEM (Facebook) ============
-        function loadPosts() {
-            const container = document.getElementById('postsContainer');
-            const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-            
-            if (posts.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 40px; background: white; border-radius: 10px;">
-                        <i class="fas fa-newspaper fa-3x" style="color: #65676b; margin-bottom: 20px;"></i>
-                        <h3>No posts yet</h3>
-                        <p>Be the first to post something!</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            container.innerHTML = '';
-            
-            posts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            
-            posts.forEach(post => {
-                const postElement = createPostElement(post);
-                container.appendChild(postElement);
-            });
+        function switchCamera() {
+            alert('Switching camera (simulated)');
         }
 
-        function createPostElement(post) {
-            const div = document.createElement('div');
-            div.className = 'post-card';
-            
-            const user = post.user || { fullName: 'Unknown User' };
-            const avatarText = getAvatarText(user.fullName);
-            const timeAgo = getTimeAgo(post.timestamp);
-            
-            div.innerHTML = `
-                <div class="post-header">
-                    <div class="avatar" style="background: ${stringToColor(user.fullName)};">${avatarText}</div>
-                    <div class="post-user-info">
-                        <h4>${user.fullName}</h4>
-                        <div class="post-time">${timeAgo}</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    ${post.text ? `<div class="post-text">${post.text}</div>` : ''}
-                    ${post.media ? `<img src="${post.media}" class="post-media">` : ''}
-                </div>
-                <div class="post-stats">
-                    <span>${post.likes || 0} likes</span>
-                    <span>${post.comments || 0} comments</span>
-                    <span>${post.shares || 0} shares</span>
-                </div>
-                <div class="post-actions-bar">
-                    <button class="post-action" onclick="likePost(this, '${post.id}')">
-                        <i class="fas fa-thumbs-up"></i>
-                        <span>Like</span>
-                    </button>
-                    <button class="post-action" onclick="commentOnPost(this, '${post.id}')">
-                        <i class="fas fa-comment"></i>
-                        <span>Comment</span>
-                    </button>
-                    <button class="post-action" onclick="sharePost('${post.id}')">
-                        <i class="fas fa-share"></i>
-                        <span>Share</span>
-                    </button>
-                </div>
-            `;
-            
-            return div;
-        }
-
+        // --- POST SYSTEM ---
         function createPost() {
-            const text = document.getElementById('postText').value.trim();
-            
-            if (!text && !currentFileData) {
-                showNotification('Please add some text or a file', 'error');
-                return;
-            }
-            
-            const post = {
-                id: generateId(),
-                userId: currentUser.id,
-                user: {
-                    fullName: currentUser.fullName,
-                    username: currentUser.username
-                },
-                text,
-                media: currentFileData,
-                timestamp: new Date().toISOString(),
-                likes: 0,
-                comments: 0,
-                shares: 0,
-                reactions: []
+            let text = document.getElementById('postText').value;
+            if(!text) return;
+            let post = {
+                id: Date.now(),
+                user: currentUser.name,
+                text: text,
+                image: null, // Basic text post for demo
+                likes: 0
             };
-            
-            const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-            posts.push(post);
-            localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
-            
+            posts.unshift(post);
+            renderPosts();
             document.getElementById('postText').value = '';
-            currentFileData = null;
-            
-            loadPosts();
-            showNotification('Post created successfully!', 'success');
         }
 
-        function likePost(button, postId) {
-            const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-            const postIndex = posts.findIndex(p => p.id === postId);
-            
-            if (postIndex !== -1) {
-                posts[postIndex].likes = (posts[postIndex].likes || 0) + 1;
-                localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
-                
-                button.classList.add('liked');
-                showNotification('Post liked!', 'success');
-            }
-        }
-
-        // ============ REELS/TIKTOK SYSTEM ============
-        function loadReels() {
-            reels = JSON.parse(localStorage.getItem('socialConnectReels')) || [];
-            
-            if (reels.length === 0) {
-                // Add some demo reels
-                reels = [
-                    {
-                        id: 'reel1',
-                        userId: 'demo1',
-                        userName: 'John Smith',
-                        videoUrl: 'https://example.com/reel1.mp4',
-                        likes: 1500,
-                        comments: 45,
-                        shares: 12,
-                        caption: 'Fun day at the beach! 🏖️',
-                        timestamp: new Date(Date.now() - 3600000).toISOString()
-                    },
-                    {
-                        id: 'reel2',
-                        userId: 'demo2',
-                        userName: 'Sarah Johnson',
-                        videoUrl: 'https://example.com/reel2.mp4',
-                        likes: 2800,
-                        comments: 89,
-                        shares: 34,
-                        caption: 'New dance moves! 💃',
-                        timestamp: new Date(Date.now() - 7200000).toISOString()
-                    }
-                ];
-                localStorage.setItem('socialConnectReels', JSON.stringify(reels));
-            }
-        }
-
-        // ============ YOUTUBE STYLE VIDEOS ============
-        function loadVideos() {
-            const container = document.getElementById('videosSection');
-            videos = JSON.parse(localStorage.getItem('socialConnectVideos')) || [];
-            
-            if (videos.length === 0) {
-                // Add demo videos
-                videos = [
-                    {
-                        id: 'video1',
-                        userId: 'demo1',
-                        userName: 'Tech Tutorials',
-                        title: 'Learn JavaScript in 1 Hour',
-                        description: 'Complete JavaScript tutorial for beginners',
-                        thumbnail: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-                        duration: '1:05:23',
-                        views: '125K',
-                        timestamp: new Date(Date.now() - 86400000).toISOString(),
-                        likes: 4500,
-                        comments: 234
-                    },
-                    {
-                        id: 'video2',
-                        userId: 'demo2',
-                        userName: 'Cooking Channel',
-                        title: '5 Minute Healthy Breakfast',
-                        description: 'Quick and healthy breakfast ideas',
-                        thumbnail: 'https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-                        duration: '4:56',
-                        views: '89K',
-                        timestamp: new Date(Date.now() - 172800000).toISOString(),
-                        likes: 3200,
-                        comments: 156
-                    },
-                    {
-                        id: 'video3',
-                        userId: 'demo3',
-                        userName: 'Travel Vlogs',
-                        title: 'Bali Travel Guide 2024',
-                        description: 'Complete travel guide to Bali',
-                        thumbnail: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-                        duration: '12:34',
-                        views: '256K',
-                        timestamp: new Date(Date.now() - 259200000).toISOString(),
-                        likes: 8900,
-                        comments: 456
-                    }
-                ];
-                localStorage.setItem('socialConnectVideos', JSON.stringify(videos));
-            }
-            
+        function renderPosts() {
+            let container = document.getElementById('postsFeed');
             container.innerHTML = '';
-            
-            videos.forEach(video => {
-                const videoCard = createVideoCard(video);
-                container.appendChild(videoCard);
-            });
-        }
-
-        function createVideoCard(video) {
-            const div = document.createElement('div');
-            div.className = 'video-card';
-            
-            div.innerHTML = `
-                <div style="position: relative;">
-                    <img src="${video.thumbnail}" class="video-thumbnail" style="width: 100%; height: 180px; object-fit: cover;">
-                    <div class="video-duration">${video.duration}</div>
-                </div>
-                <div class="video-info">
-                    <div class="video-title">${video.title}</div>
-                    <div style="color: #65676b; font-size: 14px; margin-top: 5px;">${video.userName}</div>
-                    <div class="video-stats">
-                        <span>${video.views} views</span>
-                        <span>${getTimeAgo(video.timestamp)}</span>
-                    </div>
-                </div>
-            `;
-            
-            return div;
-        }
-
-        // ============ TWITTER STYLE TWEETS ============
-        function loadTweets() {
-            const container = document.getElementById('tweetsContainer');
-            tweets = JSON.parse(localStorage.getItem('socialConnectTweets')) || [];
-            
-            if (tweets.length === 0) {
-                // Add demo tweets
-                tweets = [
-                    {
-                        id: 'tweet1',
-                        userId: 'demo1',
-                        userName: 'John Smith',
-                        handle: '@johnsmith',
-                        text: 'Just launched my new website! Check it out! #webdev #coding',
-                        likes: 45,
-                        retweets: 12,
-                        comments: 8,
-                        timestamp: new Date(Date.now() - 1800000).toISOString()
-                    },
-                    {
-                        id: 'tweet2',
-                        userId: 'demo2',
-                        userName: 'Sarah Johnson',
-                        handle: '@sarahj',
-                        text: 'The future of AI is amazing! Can\'t wait to see what comes next. #AI #technology',
-                        likes: 89,
-                        retweets: 34,
-                        comments: 23,
-                        timestamp: new Date(Date.now() - 3600000).toISOString()
-                    }
-                ];
-                localStorage.setItem('socialConnectTweets', JSON.stringify(tweets));
-            }
-            
-            container.innerHTML = '';
-            
-            tweets.forEach(tweet => {
-                const tweetElement = createTweetElement(tweet);
-                container.appendChild(tweetElement);
-            });
-        }
-
-        function createTweetElement(tweet) {
-            const div = document.createElement('div');
-            div.className = 'post-card';
-            
-            const timeAgo = getTimeAgo(tweet.timestamp);
-            const avatarText = getAvatarText(tweet.userName);
-            
-            div.innerHTML = `
-                <div class="post-header">
-                    <div class="avatar" style="background: ${stringToColor(tweet.userName)};">${avatarText}</div>
-                    <div class="post-user-info">
-                        <h4>${tweet.userName}</h4>
-                        <div class="post-time">${tweet.handle} · ${timeAgo}</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    <div class="post-text">${tweet.text}</div>
-                </div>
-                <div class="post-stats">
-                    <span>${tweet.retweets || 0} Retweets</span>
-                    <span>${tweet.likes || 0} Likes</span>
-                    <span>${tweet.comments || 0} Comments</span>
-                </div>
-                <div class="post-actions-bar">
-                    <button class="post-action" onclick="likeTweet('${tweet.id}')">
-                        <i class="far fa-heart"></i>
-                        <span>Like</span>
-                    </button>
-                    <button class="post-action" onclick="retweet('${tweet.id}')">
-                        <i class="fas fa-retweet"></i>
-                        <span>Retweet</span>
-                    </button>
-                    <button class="post-action" onclick="commentOnTweet('${tweet.id}')">
-                        <i class="far fa-comment"></i>
-                        <span>Comment</span>
-                    </button>
-                </div>
-            `;
-            
-            return div;
-        }
-
-        function createTweet() {
-            const text = document.getElementById('tweetText').value.trim();
-            
-            if (!text) {
-                showNotification('Please write something to tweet', 'error');
-                return;
-            }
-            
-            const tweet = {
-                id: generateId(),
-                userId: currentUser.id,
-                userName: currentUser.fullName,
-                handle: '@' + currentUser.username,
-                text,
-                likes: 0,
-                retweets: 0,
-                comments: 0,
-                timestamp: new Date().toISOString()
-            };
-            
-            tweets.unshift(tweet);
-            localStorage.setItem('socialConnectTweets', JSON.stringify(tweets));
-            
-            document.getElementById('tweetText').value = '';
-            loadTweets();
-            
-            showNotification('Tweet posted!', 'success');
-        }
-
-        // ============ SNAPCHAT STREAKS ============
-        function loadStreaks() {
-            const container = document.getElementById('streaksList');
-            streaks = JSON.parse(localStorage.getItem('socialConnectStreaks')) || [];
-            
-            if (streaks.length === 0) {
-                // Add demo streaks
-                streaks = [
-                    {
-                        id: 'streak1',
-                        userId: 'demo1',
-                        userName: 'John Smith',
-                        emoji: '🔥',
-                        days: 15,
-                        lastInteraction: new Date(Date.now() - 86400000).toISOString()
-                    },
-                    {
-                        id: 'streak2',
-                        userId: 'demo2',
-                        userName: 'Sarah Johnson',
-                        emoji: '⚡',
-                        days: 7,
-                        lastInteraction: new Date(Date.now() - 86400000).toISOString()
-                    }
-                ];
-                localStorage.setItem('socialConnectStreaks', JSON.stringify(streaks));
-            }
-            
-            container.innerHTML = '';
-            
-            streaks.forEach(streak => {
-                const streakElement = createStreakElement(streak);
-                container.appendChild(streakElement);
-            });
-        }
-
-        function createStreakElement(streak) {
-            const div = document.createElement('div');
-            div.className = 'streak-card';
-            
-            div.innerHTML = `
-                <div class="streak-emoji">${streak.emoji}</div>
-                <div class="streak-info">
-                    <h3>${streak.userName}</h3>
-                    <p>${streak.days} day streak</p>
-                    <div class="streak-days">${streak.days} days</div>
-                </div>
-            `;
-            
-            return div;
-        }
-
-        // ============ MESSAGING SYSTEM ============
-        function loadConversations() {
-            const container = document.getElementById('conversationList');
-            const conversations = JSON.parse(localStorage.getItem('socialConnectConversations')) || [];
-            
-            if (conversations.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align: center; padding: 20px; color: #65676b;">
-                        <i class="fas fa-comments fa-2x" style="margin-bottom: 10px;"></i>
-                        <p>No conversations yet</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            container.innerHTML = '';
-            
-            conversations.forEach(conversation => {
-                const lastMessage = conversation.messages[conversation.messages.length - 1];
-                const timeAgo = getTimeAgo(lastMessage?.timestamp || conversation.timestamp);
-                const unreadCount = conversation.unread || 0;
-                
-                const div = document.createElement('div');
-                div.className = 'conversation-item';
-                div.onclick = () => openConversation(conversation);
-                
+            posts.forEach(p => {
+                let div = document.createElement('div');
+                div.className = 'post-card';
                 div.innerHTML = `
-                    <div class="avatar" style="background: ${stringToColor(conversation.name)};">
-                        ${getAvatarText(conversation.name)}
+                    <div class="post-header">
+                        <div class="avatar" style="background:${stringToColor(p.user)}">${p.user[0]}</div>
+                        <div style="font-weight:bold">${p.user}</div>
                     </div>
-                    <div class="conversation-info">
-                        <div class="conversation-name">${conversation.name}</div>
-                        <div class="conversation-preview">${lastMessage?.text || 'No messages yet'}</div>
+                    ${p.image ? `<img src="${p.image}" class="post-media">` : ''}
+                    <div style="padding:10px">${p.text}</div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="alert('Liked')"><i class="far fa-heart"></i> ${p.likes}</button>
+                        <button class="action-btn"><i class="far fa-comment"></i> Comment</button>
+                        <button class="action-btn"><i class="far fa-share-square"></i> Share</button>
                     </div>
-                    <div class="conversation-time">${timeAgo}</div>
-                    ${unreadCount > 0 ? `<div class="unread-badge">${unreadCount}</div>` : ''}
                 `;
-                
                 container.appendChild(div);
             });
         }
 
-        function openConversation(conversation) {
-            currentConversation = conversation;
-            
-            document.getElementById('chatHeader').style.display = 'flex';
-            document.getElementById('chatAvatar').textContent = getAvatarText(conversation.name);
-            document.getElementById('chatAvatar').style.background = stringToColor(conversation.name);
-            document.getElementById('chatUserName').textContent = conversation.name;
-            document.getElementById('chatInputContainer').style.display = 'flex';
-            
-            loadMessages(conversation);
-            
-            if (conversation.unread > 0) {
-                conversation.unread = 0;
-                updateConversation(conversation);
+        // --- UTILS ---
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-icon').forEach(i => i.classList.remove('active'));
+            if(tab === 'feed') {
+                document.getElementById('feedSection').classList.remove('hidden');
+                document.getElementById('reelsSection').style.display = 'none';
+            } else if (tab === 'reels') {
+                document.getElementById('feedSection').classList.add('hidden');
+                document.getElementById('reelsSection').style.display = 'block';
+                // Trigger play on first reel
+                let firstReel = document.querySelector('.reel-video');
+                if(firstReel) firstReel.play();
             }
-        }
-
-        function loadMessages(conversation) {
-            const container = document.getElementById('chatMessages');
-            container.innerHTML = '';
-            
-            conversation.messages.forEach(message => {
-                const messageDiv = document.createElement('div');
-                messageDiv.className = `message ${message.senderId === currentUser.id ? 'sent' : 'received'}`;
-                
-                const time = new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                
-                messageDiv.innerHTML = `
-                    <div>${message.text}</div>
-                    <div class="message-time">${time}</div>
-                `;
-                
-                container.appendChild(messageDiv);
-            });
-            
-            container.scrollTop = container.scrollHeight;
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const text = input.value.trim();
-            
-            if (!text || !currentConversation) return;
-            
-            const message = {
-                id: generateId(),
-                senderId: currentUser.id,
-                senderName: currentUser.fullName,
-                text,
-                timestamp: new Date().toISOString()
-            };
-            
-            currentConversation.messages.push(message);
-            currentConversation.lastMessage = text;
-            currentConversation.timestamp = new Date().toISOString();
-            
-            updateConversation(currentConversation);
-            input.value = '';
-            loadMessages(currentConversation);
-        }
-
-        function createNewConversation() {
-            const demoUsers = [
-                { id: 'demo1', name: 'John Smith' },
-                { id: 'demo2', name: 'Sarah Johnson' },
-                { id: 'demo3', name: 'Mike Wilson' }
-            ];
-            
-            const randomUser = demoUsers[Math.floor(Math.random() * demoUsers.length)];
-            
-            const conversation = {
-                id: `${currentUser.id}_${randomUser.id}`,
-                name: randomUser.name,
-                type: 'private',
-                participants: [currentUser.id, randomUser.id],
-                messages: [],
-                timestamp: new Date().toISOString(),
-                unread: 0
-            };
-            
-            updateConversation(conversation);
-            openConversation(conversation);
-            
-            showNotification(`Started conversation with ${randomUser.name}`, 'success');
-        }
-
-        function updateConversation(conversation) {
-            const conversations = JSON.parse(localStorage.getItem('socialConnectConversations')) || [];
-            const index = conversations.findIndex(c => c.id === conversation.id);
-            
-            if (index !== -1) {
-                conversations[index] = conversation;
-            } else {
-                conversations.push(conversation);
-            }
-            
-            localStorage.setItem('socialConnectConversations', JSON.stringify(conversations));
-            loadConversations();
-        }
-
-        // ============ CALL SYSTEM ============
-        function startVoiceCall() {
-            if (!currentConversation) {
-                showNotification('Select a conversation first', 'error');
-                return;
-            }
-            
-            currentCall = {
-                id: generateId(),
-                type: 'voice',
-                participants: [currentUser.id, currentConversation.id.replace(currentUser.id, '').replace('_', '')],
-                status: 'calling',
-                startTime: null,
-                endTime: null
-            };
-            
-            document.getElementById('callContainer').classList.add('active');
-            document.getElementById('callAvatar').textContent = getAvatarText(currentConversation.name);
-            document.getElementById('callStatus').textContent = 'Calling...';
-            document.getElementById('outgoingCallControls').style.display = 'flex';
-            document.getElementById('incomingCallControls').style.display = 'none';
-            document.getElementById('ongoingCallControls').style.display = 'none';
-            document.getElementById('callTimer').style.display = 'none';
-            
-            setTimeout(() => {
-                if (currentCall && currentCall.status === 'calling') {
-                    simulateIncomingCall();
-                }
-            }, 3000);
-        }
-
-        function startVideoCall() {
-            showNotification('Video calls coming soon!', 'info');
-        }
-
-        function simulateIncomingCall() {
-            currentCall.status = 'ringing';
-            
-            document.getElementById('callStatus').textContent = 'Incoming Call...';
-            document.getElementById('outgoingCallControls').style.display = 'none';
-            document.getElementById('incomingCallControls').style.display = 'flex';
-            document.getElementById('ongoingCallControls').style.display = 'none';
-        }
-
-        function acceptCall() {
-            currentCall.status = 'connected';
-            currentCall.startTime = new Date();
-            callStartTime = new Date();
-            
-            document.getElementById('callStatus').textContent = 'Connected';
-            document.getElementById('callTimer').style.display = 'block';
-            document.getElementById('incomingCallControls').style.display = 'none';
-            document.getElementById('ongoingCallControls').style.display = 'flex';
-            
-            updateCallTimer();
-            callTimer = setInterval(updateCallTimer, 1000);
-        }
-
-        function rejectCall() {
-            endCall();
-            showNotification('Call rejected', 'info');
-        }
-
-        function endCall() {
-            if (currentCall) {
-                currentCall.status = 'ended';
-                currentCall.endTime = new Date();
-                
-                const calls = JSON.parse(localStorage.getItem('socialConnectCalls')) || [];
-                calls.push(currentCall);
-                localStorage.setItem('socialConnectCalls', JSON.stringify(calls));
-                
-                currentCall = null;
-            }
-            
-            clearInterval(callTimer);
-            document.getElementById('callContainer').classList.remove('active');
-        }
-
-        function toggleMute() {
-            isMuted = !isMuted;
-            const button = document.querySelector('.call-mute i');
-            button.className = isMuted ? 'fas fa-microphone-slash' : 'fas fa-microphone';
-            showNotification(isMuted ? 'Microphone muted' : 'Microphone unmuted', 'info');
-        }
-
-        function toggleSpeaker() {
-            isSpeakerOn = !isSpeakerOn;
-            const button = document.querySelector('.call-speaker i');
-            button.className = isSpeakerOn ? 'fas fa-volume-mute' : 'fas fa-volume-up';
-            showNotification(isSpeakerOn ? 'Speaker off' : 'Speaker on', 'info');
-        }
-
-        function updateCallTimer() {
-            if (!callStartTime) return;
-            
-            const now = new Date();
-            const diff = Math.floor((now - callStartTime) / 1000);
-            const minutes = Math.floor(diff / 60);
-            const seconds = diff % 60;
-            
-            document.getElementById('callTimer').textContent = 
-                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        }
-
-        // ============ UTILITY FUNCTIONS ============
-        function getTimeAgo(timestamp) {
-            const now = new Date();
-            const date = new Date(timestamp);
-            const diff = Math.floor((now - date) / 1000);
-            
-            if (diff < 60) return 'Just now';
-            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-            if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
-            
-            return date.toLocaleDateString();
         }
 
         function stringToColor(str) {
             let hash = 0;
-            for (let i = 0; i < str.length; i++) {
-                hash = str.charCodeAt(i) + ((hash << 5) - hash);
-            }
-            
-            const colors = [
-                '#1877f2', '#45bd62', '#f02849', '#f7b928', 
-                '#8a3ab9', '#ff7a00', '#00a400', '#ff0080'
-            ];
-            
-            return colors[Math.abs(hash) % colors.length];
-        }
-
-        // ============ FILE UPLOAD ============
-        let currentFileData = null;
-
-        function openFilePicker(type) {
-            document.getElementById('fileInput').click();
-        }
-
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                currentFileData = e.target.result;
-                showNotification('File ready to upload!', 'success');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // ============ DEMO DATA CREATION ============
-        function createDemoData() {
-            const users = JSON.parse(localStorage.getItem('socialConnectUsers')) || [];
-            
-            if (users.length === 0) {
-                const demoUsers = [
-                    {
-                        id: 'demo1',
-                        fullName: 'John Smith',
-                        username: 'johnsmith',
-                        email: 'john@example.com',
-                        phone: '1234567890',
-                        password: 'password123',
-                        emailVerified: true,
-                        phoneVerified: true,
-                        profilePic: null,
-                        bio: 'Software Developer',
-                        friends: [],
-                        groups: [],
-                        followers: [],
-                        following: [],
-                        settings: { darkMode: false, notifications: true, privacy: 'public' },
-                        createdAt: new Date().toISOString()
-                    },
-                    {
-                        id: 'demo2',
-                        fullName: 'Sarah Johnson',
-                        username: 'sarahj',
-                        email: 'sarah@example.com',
-                        phone: '0987654321',
-                        password: 'password123',
-                        emailVerified: true,
-                        phoneVerified: true,
-                        profilePic: null,
-                        bio: 'Graphic Designer',
-                        friends: [],
-                        groups: [],
-                        followers: [],
-                        following: [],
-                        settings: { darkMode: false, notifications: true, privacy: 'public' },
-                        createdAt: new Date().toISOString()
-                    }
-                ];
-                
-                localStorage.setItem('socialConnectUsers', JSON.stringify(demoUsers));
-            }
-            
-            const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-            
-            if (posts.length === 0) {
-                const demoPosts = [
-                    {
-                        id: 'post1',
-                        userId: 'demo1',
-                        user: { fullName: 'John Smith', username: 'johnsmith' },
-                        text: "Welcome to SocialConnect Pro! 🚀\n\nThis platform combines the best features of Facebook, Instagram, Twitter, YouTube, TikTok, and Snapchat all in one place!",
-                        timestamp: new Date(Date.now() - 3600000).toISOString(),
-                        likes: 25,
-                        comments: 5,
-                        shares: 3,
-                        reactions: []
-                    },
-                    {
-                        id: 'post2',
-                        userId: 'demo2',
-                        user: { fullName: 'Sarah Johnson', username: 'sarahj' },
-                        text: "Just finished working on a new design project! Can't wait to share it with everyone! 🎨✨",
-                        timestamp: new Date(Date.now() - 7200000).toISOString(),
-                        likes: 42,
-                        comments: 8,
-                        shares: 2,
-                        reactions: []
-                    }
-                ];
-                
-                localStorage.setItem('socialConnectPosts', JSON.stringify(demoPosts));
-            }
-        }
-
-        // ============ REAL-TIME SIMULATION ============
-        function startRealTimeSimulation() {
-            // Simulate new messages
-            setInterval(() => {
-                if (Math.random() > 0.8 && currentUser) {
-                    const conversations = JSON.parse(localStorage.getItem('socialConnectConversations')) || [];
-                    
-                    if (conversations.length > 0) {
-                        const randomConv = conversations[Math.floor(Math.random() * conversations.length)];
-                        
-                        if (randomConv.participants.includes(currentUser.id) && randomConv.id !== currentConversation?.id) {
-                            const message = {
-                                id: generateId(),
-                                senderId: randomConv.participants.find(id => id !== currentUser.id) || 'demo1',
-                                senderName: randomConv.name,
-                                text: getRandomMessage(),
-                                timestamp: new Date().toISOString()
-                            };
-                            
-                            randomConv.messages.push(message);
-                            randomConv.lastMessage = message.text;
-                            randomConv.timestamp = new Date().toISOString();
-                            randomConv.unread = (randomConv.unread || 0) + 1;
-                            
-                            updateConversation(randomConv);
-                            
-                            showNotification(`New message from ${randomConv.name}`, 'info');
-                        }
-                    }
-                }
-            }, 30000);
-            
-            // Simulate new posts
-            setInterval(() => {
-                if (Math.random() > 0.9 && currentUser) {
-                    const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-                    const demoUsers = [
-                        { id: 'demo1', fullName: 'John Smith' },
-                        { id: 'demo2', fullName: 'Sarah Johnson' }
-                    ];
-                    
-                    const randomUser = demoUsers[Math.floor(Math.random() * demoUsers.length)];
-                    
-                    const post = {
-                        id: generateId(),
-                        userId: randomUser.id,
-                        user: { fullName: randomUser.fullName, username: randomUser.id },
-                        text: getRandomPost(),
-                        timestamp: new Date().toISOString(),
-                        likes: 0,
-                        comments: 0,
-                        shares: 0,
-                        reactions: []
-                    };
-                    
-                    posts.push(post);
-                    localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
-                    
-                    if (currentSection === 'feed') {
-                        loadPosts();
-                    }
-                    
-                    showNotification(`${randomUser.fullName} posted something new!`, 'info');
-                }
-            }, 60000);
-        }
-
-        function getRandomMessage() {
-            const messages = [
-                "Hey there! 👋",
-                "How are you doing?",
-                "Check out this cool thing I found!",
-                "Can we schedule a call tomorrow?",
-                "Thanks for your help!",
-                "What do you think about this?",
-                "Have a great day! 😊",
-                "Let's catch up soon!",
-                "Did you see the latest update?",
-                "Looking forward to meeting you!"
-            ];
-            return messages[Math.floor(Math.random() * messages.length)];
-        }
-
-        function getRandomPost() {
-            const posts = [
-                "Beautiful day today! ☀️",
-                "Working on something exciting! Stay tuned! 🚀",
-                "Just learned something new today! 📚",
-                "Grateful for amazing friends and family! ❤️",
-                "The future is digital! 🌐",
-                "Coffee is life! ☕",
-                "Weekend vibes! 🎉",
-                "Working hard towards my goals! 💪",
-                "Nature is beautiful! 🌿",
-                "Creating content that matters! ✨"
-            ];
-            return posts[Math.floor(Math.random() * posts.length)];
-        }
-
-        // ============ MISC FUNCTIONS ============
-        function showSettings() {
-            showNotification('Settings feature coming soon!', 'info');
-        }
-
-        function showProfile() {
-            showNotification('Profile feature coming soon!', 'info');
-        }
-
-        function showNotifications() {
-            showNotification('No new notifications', 'info');
-        }
-
-        function showTerms() {
-            alert('Terms of Service:\n\n1. Be respectful to all users\n2. No harassment or bullying\n3. Keep content appropriate\n4. Respect intellectual property\n5. Report suspicious activity\n6. Use features responsibly\n7. Protect your account\n8. Follow community guidelines');
-        }
-
-        function showPrivacy() {
-            alert('Privacy Policy:\n\n1. We value your privacy\n2. Data is stored locally in your browser\n3. We don\'t collect personal information\n4. Your content belongs to you\n5. We use encryption for security\n6. You control your data\n7. Transparent data practices\n8. Contact us for concerns');
-        }
-
-        function createLiveStream() {
-            showNotification('Live streaming feature coming soon!', 'info');
-        }
-
-        function searchTrending(topic) {
-            document.getElementById('searchInput').value = topic;
-            showNotification(`Searching for: ${topic}`, 'info');
-        }
-
-        function likeTweet(tweetId) {
-            const tweets = JSON.parse(localStorage.getItem('socialConnectTweets')) || [];
-            const tweetIndex = tweets.findIndex(t => t.id === tweetId);
-            
-            if (tweetIndex !== -1) {
-                tweets[tweetIndex].likes = (tweets[tweetIndex].likes || 0) + 1;
-                localStorage.setItem('socialConnectTweets', JSON.stringify(tweets));
-                loadTweets();
-                showNotification('Tweet liked!', 'success');
-            }
-        }
-
-        function retweet(tweetId) {
-            const tweets = JSON.parse(localStorage.getItem('socialConnectTweets')) || [];
-            const tweetIndex = tweets.findIndex(t => t.id === tweetId);
-            
-            if (tweetIndex !== -1) {
-                tweets[tweetIndex].retweets = (tweets[tweetIndex].retweets || 0) + 1;
-                localStorage.setItem('socialConnectTweets', JSON.stringify(tweets));
-                loadTweets();
-                showNotification('Retweeted!', 'success');
-            }
-        }
-
-        function commentOnTweet(tweetId) {
-            const comment = prompt('Enter your comment:');
-            if (comment) {
-                const tweets = JSON.parse(localStorage.getItem('socialConnectTweets')) || [];
-                const tweetIndex = tweets.findIndex(t => t.id === tweetId);
-                
-                if (tweetIndex !== -1) {
-                    tweets[tweetIndex].comments = (tweets[tweetIndex].comments || 0) + 1;
-                    localStorage.setItem('socialConnectTweets', JSON.stringify(tweets));
-                    loadTweets();
-                    showNotification('Comment added!', 'success');
-                }
-            }
-        }
-
-        function commentOnPost(button, postId) {
-            const comment = prompt('Enter your comment:');
-            if (comment) {
-                const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-                const postIndex = posts.findIndex(p => p.id === postId);
-                
-                if (postIndex !== -1) {
-                    posts[postIndex].comments = (posts[postIndex].comments || 0) + 1;
-                    localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
-                    loadPosts();
-                    showNotification('Comment added!', 'success');
-                }
-            }
-        }
-
-        function sharePost(postId) {
-            const posts = JSON.parse(localStorage.getItem('socialConnectPosts')) || [];
-            const postIndex = posts.findIndex(p => p.id === postId);
-            
-            if (postIndex !== -1) {
-                posts[postIndex].shares = (posts[postIndex].shares || 0) + 1;
-                localStorage.setItem('socialConnectPosts', JSON.stringify(posts));
-                showNotification('Post shared!', 'success');
-            }
-        }
-
-        function showUserInfo() {
-            if (currentConversation) {
-                showNotification(`User info for ${currentConversation.name}`, 'info');
-            }
+            for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            let c = (hash & 0x00FFFFFF).toString(16).toUpperCase();
+            return '#' + "00000".substring(0, 6 - c.length) + c;
         }
     </script>
 </body>
